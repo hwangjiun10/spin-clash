@@ -384,6 +384,59 @@ html,body{background:#f4f7fb;color:#17263b}
 @media(max-width:700px){.admin-view-switch{gap:6px}.admin-view-switch button{flex:1;padding:8px 6px;font-size:10px}.admin-part-actions button{font-size:9px}.admin-part-card{padding:7px}}
 
 .custom-part-option{grid-template-columns:76px minmax(0,1fr) auto 30px;touch-action:pan-y}.part-drag-handle{touch-action:none;display:grid;place-items:center;align-self:stretch;min-height:34px;border-radius:7px;background:#e3edf4;color:#34546d;font-size:21px;cursor:grab;user-select:none}.custom-part-list{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}.part-drag-handle:active{cursor:grabbing;background:#bde9f5}@media(max-width:760px){.custom-part-option{grid-template-columns:60px minmax(0,1fr) auto 30px}}
+
+/* Persistent lobby display themes */
+.theme-setting{margin:15px 0 8px;padding:11px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08}
+.theme-setting>b{display:block;margin-bottom:8px;font-size:11px;color:#c9d8eb}
+.theme-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-choice{border:1px solid #59738f;border-radius:9px;padding:10px 8px;background:#14243a;color:#dceaff;font-size:11px;font-weight:900}
+.theme-choice.active{border-color:#51dfff;background:linear-gradient(90deg,#164f68,#1d3855);box-shadow:0 0 0 2px #51dfff24}
+html[data-theme="light"]{color-scheme:light;--bg:#edf2f7;--panel:#ffffff;--line:#d6e0ea;--cyan:#087f9b;--pink:#c93e68;--gold:#93620b;--ink:#1c2b3d;--muted:#64778d}
+html[data-theme="light"] body{background:#edf2f7;color:#1c2b3d}
+html[data-theme="light"] #game{background:#edf2f7}
+html[data-theme="light"] .lobby{background:radial-gradient(ellipse at 50% -20%,#ffffff 0,#edf3f8 48%,#dce6ef 100%);color:#1c2b3d}
+html[data-theme="light"] .brand{text-shadow:none}
+html[data-theme="light"] .lobby-title h1,html[data-theme="light"] .player-head b{color:#21364d}
+html[data-theme="light"] .lobby-title p,html[data-theme="light"] .collection-mini{color:#687d94}
+html[data-theme="light"] .coin-pill,html[data-theme="light"] .small-btn{border-color:#cbd8e5;background:#ffffff;color:#2c4259;box-shadow:0 2px 8px #314b6410}
+html[data-theme="light"] .pill-note{border-color:#d3deea;background:#ffffff;color:#4b6078}
+html[data-theme="light"] .mode-chip{border-color:#cbd8e5;color:#50657c;background:#ffffff}
+html[data-theme="light"] .mode-chip.active{color:#073344;background:linear-gradient(90deg,#7de7fb,#baf4ff)}
+html[data-theme="light"] .player-card,html[data-theme="light"] .showcase{border-color:#d0dce8;background:linear-gradient(145deg,#ffffff,#f2f6fa);box-shadow:0 9px 25px #203c5815}
+html[data-theme="light"] .type-btn{border-color:#d5e0eb;background:#f4f7fa;color:#536a82}
+html[data-theme="light"] .type-btn.active{background:#dff6fc;color:#07566b;border-color:#54cce5}
+html[data-theme="light"] .slot{background:#edf2f7;border-color:#d5e0ea}
+html[data-theme="light"] .slot label{color:#536b83}
+html[data-theme="light"] .slot select{background:#ffffff;color:#263b51;border:1px solid #d5e0ea}
+html[data-theme="light"] .slot select option{background:#ffffff;color:#263b51}
+html[data-theme="light"] .slot small,html[data-theme="light"] .stat span{color:#6d8197}
+html[data-theme="light"] .stat{background:#edf3f8}
+html[data-theme="light"] .stat b{color:#233b52}
+html[data-theme="light"] .showcase h2{color:#344e67}
+html[data-theme="light"] .preview-side{color:#536a82}
+html[data-theme="light"] .preview-grade{background:#ffffff;border-color:#d1dce7}
+html[data-theme="light"] .preview-grade.r-common{color:#546b83}
+html[data-theme="light"] .build-name{color:#233a51}
+html[data-theme="light"] .build-desc{color:#667c93}
+html[data-theme="light"] .lobby-foot{color:#647991}
+html[data-theme="light"] .secondary-btn{background:#e7eef5;border-color:#cbd8e5;color:#304961}
+html[data-theme="light"] .dialog{border-color:#d2deea;background:linear-gradient(145deg,#ffffff,#eef3f8);color:#21364b;box-shadow:0 25px 80px #122c4533}
+html[data-theme="light"] .dialog h2{color:#20364d}
+html[data-theme="light"] .dialog p{color:#60758b}
+html[data-theme="light"] .x-btn{border-color:#cad7e3;background:#f1f5f9;color:#354d65}
+html[data-theme="light"] .rate{border-color:#d5e0ea;background:#f6f9fc}
+html[data-theme="light"] .rate span{color:#62778e}
+html[data-theme="light"] .part-card,html[data-theme="light"] .status-line{border-color:#d6e1eb;background:#f4f7fa;color:#344c63}
+html[data-theme="light"] .part-card small{color:#5c7188}
+html[data-theme="light"] .form-row input{border-color:#cbd8e5;background:#ffffff;color:#243a50}
+html[data-theme="light"] .room-code{background:#e5edf5;color:#8b5e0b}
+html[data-theme="light"] .settings-dialog .admin-pin{border-color:#c4d2df;background:#f4f7fa;color:#20364d}
+html[data-theme="light"] .theme-setting{border-color:#d2deea;background:#f4f7fa}
+html[data-theme="light"] .theme-setting>b{color:#344d66}
+html[data-theme="light"] .theme-choice{border-color:#cbd8e5;background:#ffffff;color:#3b536b}
+html[data-theme="light"] .theme-choice.active{border-color:#17a9c8;background:#dcf7fc;color:#07546a}
+@media(max-width:520px){.theme-choice{font-size:10px;padding:9px 5px}}
+
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -516,12 +569,13 @@ html,body{background:#f4f7fb;color:#17263b}
 <!-- Settings / Admin access -->
 <div class="overlay hidden" id="settingsDialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
  <div class="dialog settings-dialog">
-  <div class="dialog-head"><div><h2 id="settingsTitle">설정</h2><p>관리자 비밀번호를 입력하면 관리자방으로 이동해.</p></div><button class="x-btn" id="closeSettings">닫기 ✕</button></div>
+  <div class="dialog-head"><div><h2 id="settingsTitle">설정</h2><p>화면 모드를 바꾸거나 관리자 비밀번호로 전체 콘텐츠를 해제할 수 있어.</p></div><button class="x-btn" id="closeSettings">닫기 ✕</button></div>
+  <section class="theme-setting" aria-label="게임 화면 모드"><b>게임 화면 모드</b><div class="theme-choice-row"><button type="button" id="themeDark" class="theme-choice" data-theme-choice="dark">🌙 다크모드</button><button type="button" id="themeLight" class="theme-choice" data-theme-choice="light">☀️ 화이트모드</button></div></section>
   <label for="adminPassword" style="display:block;color:#aebfda;font-size:10px;font-weight:900;margin-top:16px">ADMIN PASSWORD</label>
   <input id="adminPassword" class="admin-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="관리자 비밀번호">
   <div class="admin-status" id="adminLoginStatus" aria-live="polite"></div>
-  <button class="primary-btn wide-btn" id="adminLogin" type="button" style="width:100%">관리자방 입장</button>
-  <p style="margin-top:12px!important;font-size:9px!important;color:#8195b4!important">게임 내 관리자 시험 모드야. 시험 장착은 보유 베이와 코인에 저장되지 않아.</p>
+  <button class="primary-btn wide-btn" id="adminLogin" type="button" style="width:100%">전체 콘텐츠 해제 후 로비 입장</button>
+  <p style="margin-top:12px!important;font-size:9px!important;color:#8195b4!important">관리자 인증 시 베이 60종, 개별 파츠 230종, 런처 전체가 보유 목록에 추가되고 일반 로비에서 사용할 수 있어.</p>
  </div>
 </div>
 <div class="admin-room hidden" id="adminRoom" role="dialog" aria-modal="true" aria-label="SPIN CLASH 관리자방">
@@ -1327,6 +1381,14 @@ let tutorialAlreadySeen=false;try{tutorialAlreadySeen=localStorage.getItem('spin
 if(!tutorialAlreadySeen)requestAnimationFrame(()=>openTutorial());
 
 // Settings gate and independent admin test room.
+function applyAppTheme(theme,persist=true){
+ const next=theme==='light'?'light':'dark';
+ document.documentElement.dataset.theme=next;
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',next==='light'?'#edf2f7':'#080d1a');
+ document.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.classList.toggle('active',btn.dataset.themeChoice===next));
+ if(persist){try{localStorage.setItem('spinClashTheme',next)}catch{}}
+}
 function openSettings(){
  $('adminPassword').value='';$('adminLoginStatus').textContent='';
  $('settingsDialog').classList.remove('hidden');
@@ -1334,11 +1396,22 @@ function openSettings(){
 }
 function enterAdminRoom(){
  if(cpuMode)restoreCpuOpponent();
- if(!adminMode){adminOriginalBuilds=JSON.parse(JSON.stringify(builds));adminMode=true;}
+ // 관리자 인증은 시험 화면이 아니라 일반 로비의 전체 콘텐츠 해제로 처리한다.
+ adminMode=false;adminOriginalBuilds=null;
+ parts.forEach(p=>own.add(p.id));
+ beyCatalog.forEach(b=>beyOwned.add(b.id));
+ launcherCatalog.forEach(l=>launcherOwned.add(l.id));
  $('settingsDialog').classList.add('hidden');
- adminCurrentView='beys';
- $('adminRoom').classList.remove('hidden');
- renderAdminRoom();
+ $('adminRoom').classList.add('hidden');
+ $('lobby').classList.remove('hidden');
+ setLocalMode();
+ updateAllBuildUI();
+ updateCoins();
+ renderCatalog();
+ renderBeyCodex();
+ renderLauncherCatalog();
+ save();
+ $('lobby').scrollTop=0;
 }
 function exitAdminRoom(){
  $('adminRoom').classList.add('hidden');
@@ -1426,7 +1499,9 @@ function renderAdminRoom(){
  $('adminFooterText').textContent=`P1: ${name1||'커스텀 조합'}  /  P2: ${name2||'커스텀 조합'} · 시험 장착은 실제 보유 목록에 기록되지 않아.`;
 }
 
-$('settingsBtn').onclick=()=>adminMode?($('adminRoom').classList.remove('hidden'),renderAdminRoom()):openSettings();
+$('settingsBtn').onclick=()=>openSettings();
+document.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.addEventListener('click',()=>applyAppTheme(btn.dataset.themeChoice,true)));
+applyAppTheme((()=>{try{return localStorage.getItem('spinClashTheme')||'dark'}catch{return 'dark'}})(),false);
 $('closeSettings').onclick=()=>$('settingsDialog').classList.add('hidden');
 $('adminLogin').onclick=adminLogin;
 $('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin()});
