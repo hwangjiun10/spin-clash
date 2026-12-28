@@ -1276,8 +1276,8 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  if(diskTier>=2){g.save();g.rotate((ds%360)*Math.PI/180);g.strokeStyle=diskTier>=4?'#fff3bf':'#ffffff99';g.lineWidth=scale*.018;for(let k=0;k<seg;k++){g.rotate(Math.PI*2/seg);g.beginPath();g.moveTo(0,-scale*.29);g.lineTo(0,-scale*.40);g.stroke()}g.restore()}
  if(diskTier>=3){g.save();g.shadowColor=disk.color;g.shadowBlur=scale*.25;g.strokeStyle=diskTier===4?'#ffe1f5':'#fff0c8';g.lineWidth=scale*.025;g.beginPath();for(let k=0;k<seg;k++){const a=k*Math.PI*2/seg;const x=Math.cos(a)*scale*.80,y=Math.sin(a)*scale*.80;k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.stroke();g.restore()}
  g.restore();
- // Restore original curved layer artwork for mythic Beys only.
- if(tier===4){
+ // Use named layer silhouettes for all rarities.
+ if(false){
  // LAYER: sculpted radial fins with rounded swept tips and machined channels.
  // No triangular teeth: every blade is built from smooth Bezier curves.
  const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
@@ -1616,7 +1616,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   g.lineWidth=U*.04;g.strokeStyle='#081321';g.stroke();g.lineWidth=tier>=3?U*.027:U*.018;g.strokeStyle=rim;g.stroke();
   g.beginPath();g.moveTo(-U*.08,-U*.36);g.bezierCurveTo(-U*.22,-U*.56,-U*.12,-U*.80,-U*.02,-U*.91);g.strokeStyle='#ffffffdb';g.lineWidth=U*.027;g.stroke();
   if(tier<4){g.beginPath();g.moveTo(U*.10,-U*.36);g.bezierCurveTo(U*.25,-U*.56,U*.22,-U*.73,U*.15,-U*.83);g.strokeStyle='#071321d9';g.lineWidth=U*.032;g.stroke();}
-  if(['dragon','cerberus','jackalSnout','rocBeak','rhinoHorn','lynxEar','tigerMask'].includes(f)){
+  if(tier<4&&['dragon','cerberus','jackalSnout','rocBeak','rhinoHorn','lynxEar','tigerMask'].includes(f)){
    g.beginPath();g.arc(U*.15,-U*.80,U*.027,0,Math.PI*2);g.fillStyle='#fff4d9';g.fill();
    g.beginPath();g.arc(U*.15,-U*.80,U*.013,0,Math.PI*2);g.fillStyle='#101827';g.fill();
   }
@@ -1643,7 +1643,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    g.beginPath();g.arc(0,-U*.68,U*.11,0,Math.PI*2);g.fillStyle='#ffffffdf';g.fill();g.beginPath();g.arc(0,-U*.68,U*.18,0,Math.PI*2);g.strokeStyle=rim;g.lineWidth=U*.02;g.stroke();
   }else if(['obelisk','minotaurMaze'].includes(f)){
    g.beginPath();g.moveTo(-U*.10,-U*.55);g.lineTo(U*.10,-U*.55);g.moveTo(-U*.10,-U*.72);g.lineTo(U*.10,-U*.72);g.strokeStyle='#ffffffce';g.lineWidth=U*.024;g.stroke();
-  }else if(['argosEye','owlWing','tigerMask'].includes(f)){
+  }else if(tier<4&&['argosEye','owlWing','tigerMask'].includes(f)){
    g.beginPath();g.arc(-U*.12,-U*.31,U*.035,0,Math.PI*2);g.arc(U*.12,-U*.31,U*.035,0,Math.PI*2);g.fillStyle='#fff4dc';g.fill();
    g.beginPath();g.arc(-U*.12,-U*.31,U*.014,0,Math.PI*2);g.arc(U*.12,-U*.31,U*.014,0,Math.PI*2);g.fillStyle=layer.dark;g.fill();
   }
@@ -1660,47 +1660,38 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   g.restore();
  }
  function drawDragonFeature(){
-  // No dragon face or scales: two large curved double-edged swords wrap around the layer's outside rim.
-  function wrapBlade(rotation){
-   g.save();g.rotate(rotation);
-   g.save();g.translate(0,U*.035);
-   g.beginPath();
-   g.moveTo(-U*.40,-U*.72);
-   g.bezierCurveTo(-U*.76,-U*.78,-U*1.00,-U*.43,-U*1.015,-U*.045);
-   g.bezierCurveTo(-U*1.02,U*.34,-U*.80,U*.73,-U*.47,U*.91);
-   g.quadraticCurveTo(-U*.405,U*.955,-U*.385,U*.865);
-   g.bezierCurveTo(-U*.67,U*.68,-U*.865,U*.32,-U*.875,-U*.045);
-   g.bezierCurveTo(-U*.88,-U*.36,-U*.68,-U*.65,-U*.405,-U*.655);
-   g.closePath();g.fillStyle='#071025';g.shadowColor='#05091a';g.shadowBlur=U*.07;g.fill();g.restore();
-   g.beginPath();
-   g.moveTo(-U*.40,-U*.72);
-   g.bezierCurveTo(-U*.76,-U*.78,-U*1.00,-U*.43,-U*1.015,-U*.045);
-   g.bezierCurveTo(-U*1.02,U*.34,-U*.80,U*.73,-U*.47,U*.91);
-   g.quadraticCurveTo(-U*.405,U*.955,-U*.385,U*.865);
-   g.bezierCurveTo(-U*.67,U*.68,-U*.865,U*.32,-U*.875,-U*.045);
-   g.bezierCurveTo(-U*.88,-U*.36,-U*.68,-U*.65,-U*.405,-U*.655);
-   g.closePath();
-   const bladeMetal=g.createLinearGradient(-U*1.0,-U*.35,-U*.35,U*.55);
-   bladeMetal.addColorStop(0,'#f2a0ab');bladeMetal.addColorStop(.22,'#c94a61');
-   bladeMetal.addColorStop(.48,'#982b50');bladeMetal.addColorStop(.72,'#594274');
-   bladeMetal.addColorStop(1,'#253c70');
-   g.fillStyle=bladeMetal;g.fill();g.lineWidth=U*.038;g.strokeStyle='#172345';g.stroke();
-   // Two continuous bevels describe both cutting edges of the same curved blade.
-   g.beginPath();g.moveTo(-U*.955,-U*.12);
-   g.bezierCurveTo(-U*.925,-U*.43,-U*.70,-U*.68,-U*.425,-U*.68);
-   g.strokeStyle='#f5b0bc';g.lineWidth=U*.026;g.stroke();
-   g.beginPath();g.moveTo(-U*.43,-U*.62);
-   g.bezierCurveTo(-U*.72,-U*.56,-U*.84,-U*.29,-U*.84,-U*.045);
-   g.bezierCurveTo(-U*.84,U*.28,-U*.66,U*.59,-U*.43,U*.82);
-   g.strokeStyle='#82a9e2';g.lineWidth=U*.022;g.stroke();
-   g.beginPath();g.moveTo(-U*.69,-U*.48);
-   g.bezierCurveTo(-U*.79,-U*.23,-U*.77,U*.23,-U*.54,U*.55);
-   g.strokeStyle='#e9b4c6';g.lineWidth=U*.016;g.stroke();
+  function wingPath(){
+   g.beginPath();g.moveTo(-U*.31,-U*.91);
+   g.bezierCurveTo(-U*.64,-U*.94,-U*.98,-U*.58,-U*1.01,-U*.15);
+   g.bezierCurveTo(-U*1.05,U*.26,-U*.86,U*.67,-U*.52,U*.91);
+   g.quadraticCurveTo(-U*.43,U*.97,-U*.36,U*.94);
+   g.bezierCurveTo(-U*.50,U*.77,-U*.57,U*.58,-U*.47,U*.40);
+   g.bezierCurveTo(-U*.37,U*.22,-U*.28,U*.17,-U*.26,-U*.05);
+   g.bezierCurveTo(-U*.24,-U*.29,-U*.39,-U*.42,-U*.52,-U*.52);
+   g.bezierCurveTo(-U*.67,-U*.64,-U*.58,-U*.79,-U*.31,-U*.91);g.closePath();
+  }
+  for(let k=0;k<2;k++){
+   g.save();g.rotate(k*Math.PI);
+   g.save();g.translate(0,U*.045);wingPath();g.fillStyle='#101326';g.shadowColor='#080d1b';g.shadowBlur=U*.07;g.fill();g.restore();
+   wingPath();const m=g.createLinearGradient(-U*.95,-U*.60,-U*.27,U*.48);
+   m.addColorStop(0,'#ff9cae');m.addColorStop(.18,'#c83258');m.addColorStop(.40,'#a42a52');m.addColorStop(.63,'#71446e');m.addColorStop(.82,'#344d86');m.addColorStop(1,'#182b54');
+   g.fillStyle=m;g.fill();g.strokeStyle='#17223e';g.lineWidth=U*.035;g.stroke();
+   g.beginPath();g.moveTo(-U*.33,-U*.90);
+   g.bezierCurveTo(-U*.68,-U*.84,-U*.94,-U*.48,-U*.96,-U*.12);
+   g.bezierCurveTo(-U*.98,U*.28,-U*.78,U*.67,-U*.39,U*.92);
+   g.bezierCurveTo(-U*.70,U*.57,-U*.84,U*.26,-U*.83,-U*.10);
+   g.bezierCurveTo(-U*.81,-U*.44,-U*.60,-U*.73,-U*.33,-U*.90);
+   const edge=g.createLinearGradient(-U*.90,-U*.60,-U*.55,U*.75);
+   edge.addColorStop(0,'#ffd1da');edge.addColorStop(.28,'#ef6380');edge.addColorStop(.6,'#a84c78');edge.addColorStop(1,'#79b4ed');g.fillStyle=edge;g.fill();
+   g.beginPath();g.moveTo(-U*.56,-U*.52);
+   g.bezierCurveTo(-U*.75,-U*.43,-U*.77,-U*.17,-U*.70,U*.09);
+   g.bezierCurveTo(-U*.64,U*.29,-U*.54,U*.36,-U*.50,U*.42);
+   g.bezierCurveTo(-U*.57,U*.21,-U*.48,U*.13,-U*.45,-U*.04);
+   g.bezierCurveTo(-U*.42,-U*.25,-U*.48,-U*.42,-U*.56,-U*.52);
+   const ridge=g.createLinearGradient(-U*.75,-U*.45,-U*.42,U*.32);
+   ridge.addColorStop(0,'#ed6785');ridge.addColorStop(.48,'#a83964');ridge.addColorStop(1,'#416aa5');g.fillStyle=ridge;g.fill();
    g.restore();
   }
-  // Opposite arcs form a near-continuous protective ring around the layer's perimeter.
-  wrapBlade(0);
-  wrapBlade(Math.PI);
  }
  if(spec){if(form==='dragon')drawDragonFeature();else for(let k=0;k<count;k++)drawUnit(form,phase+k*Math.PI*2/count,k);}
  else{
@@ -1712,125 +1703,11 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    else{g.moveTo(-U*.20,-U*.36);g.bezierCurveTo(-U*.40,-U*.65,-U*.17,-U*.97,U*.07,-U*.94);g.bezierCurveTo(U*.24,-U*.92,U*.35,-U*.77,U*.31,-U*.62);g.bezierCurveTo(U*.27,-U*.47,U*.12,-U*.40,U*.04,-U*.34);g.bezierCurveTo(-U*.03,-U*.28,-U*.12,-U*.29,-U*.20,-U*.36);}
    g.closePath();g.save();g.shadowColor='#030a17';g.shadowBlur=U*.065;g.shadowOffsetY=U*.035;g.fillStyle='#071222';g.fill();g.restore();const fin=g.createLinearGradient(-U*.16,-U*.96,U*.23,-U*.28);fin.addColorStop(0,'#fff');fin.addColorStop(.14,layer.color);fin.addColorStop(.62,layer.dark);fin.addColorStop(1,'#172033');g.fillStyle=fin;g.fill();g.lineWidth=U*.03;g.strokeStyle=rim;g.stroke();g.beginPath();g.moveTo(-U*.10,-U*.43);g.bezierCurveTo(-U*.18,-U*.61,-U*.12,-U*.80,U*.04,-U*.88);g.strokeStyle='#ffffffc9';g.lineWidth=U*.025;g.stroke();g.restore();}
  }
- // Mythic signature ornamentation: four separate silhouettes and material palettes.
- if(tier>=4){
-  function mythicGem(x,y,r,outer,inner){
-   const gem=g.createRadialGradient(-r*.34,-r*.42,r*.04,0,0,r*1.25);
-   gem.addColorStop(0,'#ffffff');gem.addColorStop(.20,inner);gem.addColorStop(.72,outer);gem.addColorStop(1,'#091322');
-   g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=gem;g.shadowColor=outer;g.shadowBlur=U*.075;g.fill();g.shadowBlur=0;
-   g.lineWidth=U*.014;g.strokeStyle='#fff2dc';g.stroke();
-   g.beginPath();g.arc(x-r*.25,y-r*.27,r*.20,0,Math.PI*2);g.fillStyle='#ffffffc9';g.fill();
-  }
-  if(beyId==='dragon'){
-   // Keep the perimeter-wrapping swords; add only restrained ruby/sapphire hardware.
-   g.beginPath();g.arc(0,0,U*.755,0,Math.PI*2);g.strokeStyle='#162c58';g.lineWidth=U*.075;g.stroke();
-   g.beginPath();g.arc(0,0,U*.755,0,Math.PI*2);g.strokeStyle='#719bd2';g.lineWidth=U*.018;g.stroke();
-   for(let k=0;k<8;k++){
-    const an=k*Math.PI/4,x=Math.cos(an)*U*.755,y=Math.sin(an)*U*.755;
-    mythicGem(x,y,U*.038,k%2?'#2369b5':'#a52c58',k%2?'#9bd7ff':'#ffb3ce');
-   }
-   // A small forged guard and jewel at each sword root, no creature/face motifs.
-   for(let k=0;k<2;k++){
-    g.save();g.rotate(k*Math.PI);
-    g.translate(-U*.43,-U*.69);
-    g.beginPath();g.moveTo(-U*.13,-U*.055);g.quadraticCurveTo(0,-U*.14,U*.15,-U*.04);
-    g.quadraticCurveTo(U*.10,U*.055,0,U*.025);g.quadraticCurveTo(-U*.08,U*.07,-U*.13,-U*.055);
-    g.fillStyle='#55284f';g.fill();g.lineWidth=U*.018;g.strokeStyle='#9dbde9';g.stroke();
-    mythicGem(0,0,U*.045,'#a82f61','#f6b4ce');
-    g.restore();
-   }
-  }else if(beyId==='monster'){
-   // Three crimson claw gauntlets, each built as a raised armor cuff with garnet inlays.
-   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#310f26';g.lineWidth=U*.105;g.stroke();
-   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#ff9a9a';g.lineWidth=U*.018;g.stroke();
-   for(let k=0;k<3;k++){
-    g.save();g.rotate(phase+k*Math.PI*2/3);
-    g.translate(0,-U*.70);
-    g.save();g.translate(0,U*.032);
-    g.beginPath();g.moveTo(-U*.19,U*.115);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.17);
-    g.quadraticCurveTo(0,-U*.235,U*.12,-U*.17);g.quadraticCurveTo(U*.23,-U*.02,U*.19,U*.115);
-    g.quadraticCurveTo(0,U*.20,-U*.19,U*.115);g.fillStyle='#170d21';g.shadowColor='#090611';g.shadowBlur=U*.06;g.fill();g.restore();
-    g.beginPath();g.moveTo(-U*.19,U*.105);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.17);
-    g.quadraticCurveTo(0,-U*.235,U*.12,-U*.17);g.quadraticCurveTo(U*.23,-U*.02,U*.19,U*.105);
-    g.quadraticCurveTo(0,U*.19,-U*.19,U*.105);
-    const armor=g.createLinearGradient(-U*.18,-U*.18,U*.18,U*.18);
-    armor.addColorStop(0,'#ff9696');armor.addColorStop(.25,'#db3d52');armor.addColorStop(.70,'#8b1839');armor.addColorStop(1,'#34152f');
-    g.fillStyle=armor;g.fill();g.lineWidth=U*.025;g.strokeStyle='#ffb0a5';g.stroke();
-    g.beginPath();g.moveTo(-U*.11,-U*.09);g.quadraticCurveTo(0,-U*.16,U*.11,-U*.09);
-    g.strokeStyle='#ffd2b6';g.lineWidth=U*.018;g.stroke();
-    mythicGem(0,U*.015,U*.052,'#81152f','#ffb1a7');
-    g.restore();
-   }
-   // Deep ruby ring makes the central core feel heavier and more precious.
-   g.beginPath();g.arc(0,0,U*.56,0,Math.PI*2);g.strokeStyle='#3a1029';g.lineWidth=U*.075;g.stroke();
-   g.beginPath();g.arc(0,0,U*.56,0,Math.PI*2);g.strokeStyle='#f07880';g.lineWidth=U*.018;g.stroke();
-  }else if(beyId==='phoenix'){
-   // Six layered feather vanes with gold quills and a bright solar halo.
-   g.save();g.shadowColor='#ffb82f';g.shadowBlur=U*.15;
-   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#85400f';g.lineWidth=U*.11;g.stroke();
-   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#ffe9a0';g.lineWidth=U*.026;g.stroke();
-   g.restore();
-   for(let k=0;k<6;k++){
-    g.save();g.rotate(phase+k*Math.PI/3);
-    // Overlay a second, shorter feather plate on each original plume.
-    g.save();g.translate(0,U*.026);
-    g.beginPath();g.moveTo(-U*.085,-U*.43);
-    g.bezierCurveTo(-U*.16,-U*.54,-U*.12,-U*.72,U*.01,-U*.86);
-    g.bezierCurveTo(U*.12,-U*.74,U*.16,-U*.55,U*.085,-U*.43);
-    g.quadraticCurveTo(0,-U*.38,-U*.085,-U*.43);
-    g.fillStyle='#7d350d';g.fill();g.restore();
-    g.beginPath();g.moveTo(-U*.085,-U*.43);
-    g.bezierCurveTo(-U*.16,-U*.54,-U*.12,-U*.72,U*.01,-U*.86);
-    g.bezierCurveTo(U*.12,-U*.74,U*.16,-U*.55,U*.085,-U*.43);
-    g.quadraticCurveTo(0,-U*.38,-U*.085,-U*.43);
-    const feather=g.createLinearGradient(-U*.08,-U*.85,U*.08,-U*.42);
-    feather.addColorStop(0,'#fff6bb');feather.addColorStop(.25,'#ffd34d');feather.addColorStop(.68,'#e98b18');feather.addColorStop(1,'#8d3b12');
-    g.fillStyle=feather;g.fill();g.lineWidth=U*.018;g.strokeStyle='#fff0b0';g.stroke();
-    g.beginPath();g.moveTo(0,-U*.48);g.quadraticCurveTo(U*.025,-U*.66,U*.01,-U*.82);
-    g.strokeStyle='#fff8d7';g.lineWidth=U*.024;g.stroke();
-    g.restore();
-    mythicGem(Math.cos(phase+k*Math.PI/3)*U*.80,Math.sin(phase+k*Math.PI/3)*U*.80,U*.038,'#c66a13','#fff0a0');
-   }
-   // A solar center medallion peeks around the standard driver hub.
-   g.beginPath();g.arc(0,0,U*.48,0,Math.PI*2);g.strokeStyle='#7c3c10';g.lineWidth=U*.075;g.stroke();
-   g.beginPath();g.arc(0,0,U*.48,0,Math.PI*2);g.strokeStyle='#fff0a6';g.lineWidth=U*.022;g.stroke();
-  }else if(beyId==='tiger'){
-   // Four green armour pauldrons with layered jade faces and dark tiger-stripe channels.
-   g.beginPath();g.arc(0,0,U*.87,0,Math.PI*2);g.strokeStyle='#102f27';g.lineWidth=U*.11;g.stroke();
-   g.beginPath();g.arc(0,0,U*.87,0,Math.PI*2);g.strokeStyle='#a8f0b7';g.lineWidth=U*.02;g.stroke();
-   for(let k=0;k<4;k++){
-    g.save();g.rotate(phase+k*Math.PI/2);
-    g.translate(0,-U*.70);
-    g.save();g.translate(0,U*.035);
-    g.beginPath();g.moveTo(-U*.18,U*.10);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.18);
-    g.quadraticCurveTo(0,-U*.25,U*.12,-U*.18);g.quadraticCurveTo(U*.23,-U*.02,U*.18,U*.10);
-    g.quadraticCurveTo(0,U*.19,-U*.18,U*.10);g.fillStyle='#071b19';g.fill();g.restore();
-    g.beginPath();g.moveTo(-U*.18,U*.10);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.18);
-    g.quadraticCurveTo(0,-U*.25,U*.12,-U*.18);g.quadraticCurveTo(U*.23,-U*.02,U*.18,U*.10);
-    g.quadraticCurveTo(0,U*.19,-U*.18,U*.10);
-    const jade=g.createLinearGradient(-U*.16,-U*.19,U*.18,U*.16);
-    jade.addColorStop(0,'#d7ffd5');jade.addColorStop(.25,'#4fd68d');jade.addColorStop(.68,'#168151');jade.addColorStop(1,'#093f36');
-    g.fillStyle=jade;g.fill();g.lineWidth=U*.026;g.strokeStyle='#c4ffd1';g.stroke();
-    // Two bold dark stripes instead of many thin decorative lines.
-    g.beginPath();g.moveTo(-U*.12,-U*.08);g.quadraticCurveTo(-U*.01,-U*.16,U*.085,-U*.10);
-    g.moveTo(-U*.105,U*.005);g.quadraticCurveTo(0,-U*.06,U*.12,U*.005);
-    g.strokeStyle='#0a3528';g.lineWidth=U*.038;g.stroke();
-    mythicGem(0,U*.07,U*.047,'#0b6d4b','#d8ffe1');
-    g.restore();
-   }
-   // Emerald eyes form a compact tiger-mask accent near the central ring.
-   for(let side of [-1,1]){
-    mythicGem(side*U*.19,-U*.49,U*.043,'#0a784d','#dcffe0');
-   }
-   g.beginPath();g.moveTo(-U*.08,-U*.43);g.quadraticCurveTo(0,-U*.34,U*.08,-U*.43);
-   g.strokeStyle='#baffc9';g.lineWidth=U*.026;g.stroke();
-  }
- }
  // Epic gets layered engravings; legendary gets armor crowns; mythic gets luminous jewelwork.
  if(tier>=1){g.beginPath();g.arc(0,0,U*.83,0,Math.PI*2);g.strokeStyle=layer.color;g.lineWidth=U*.024;g.stroke();}
  if(tier>=2){
   g.beginPath();g.arc(0,0,U*.88,.12,Math.PI*1.82);g.strokeStyle=rim;g.lineWidth=U*.03;g.stroke();
-  for(let k=0;k<count;k++){const a=phase+k*Math.PI*2/count,x=Math.cos(a)*U*.80,y=Math.sin(a)*U*.80;g.beginPath();g.arc(x,y,U*.035,0,Math.PI*2);g.fillStyle=rim;g.fill();g.strokeStyle=layer.dark;g.lineWidth=U*.014;g.stroke();}
+  for(let k=0;k<(tier===4?0:count);k++){const a=phase+k*Math.PI*2/count,x=Math.cos(a)*U*.80,y=Math.sin(a)*U*.80;g.beginPath();g.arc(x,y,U*.035,0,Math.PI*2);g.fillStyle=rim;g.fill();g.strokeStyle=layer.dark;g.lineWidth=U*.014;g.stroke();}
  }
  if(tier===3){
   g.save();g.rotate(.18);g.beginPath();g.ellipse(0,0,U*.94,U*.75,.18,.12,Math.PI*1.88);g.strokeStyle='#fff0c7';g.lineWidth=U*.035;g.stroke();
@@ -1846,7 +1723,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  layerHub.addColorStop(0,'#ffffff');layerHub.addColorStop(.18,layer.color);layerHub.addColorStop(.60,layer.dark);layerHub.addColorStop(1,'#081321');
  g.beginPath();g.arc(0,0,U*.405,0,Math.PI*2);g.fillStyle=layerHub;g.fill();g.lineWidth=U*.045;g.strokeStyle=rim;g.stroke();
  g.beginPath();g.arc(0,0,U*.32,0,Math.PI*2);g.strokeStyle=layerAccent;g.lineWidth=U*.022;g.stroke();
- g.beginPath();g.arc(-U*.085,-U*.095,U*.105,0,Math.PI*2);g.fillStyle='#ffffffa8';g.fill();
+ if(tier<4){g.beginPath();g.arc(-U*.085,-U*.095,U*.105,0,Math.PI*2);g.fillStyle='#ffffffa8';g.fill();}
  g.restore();
 
  }
