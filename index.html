@@ -196,6 +196,14 @@ html,body{background:#f4f7fb;color:#17263b}
 .tutorial-footer{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
 .tutorial-footer button{min-width:112px;min-height:42px}
 .tutorial-footer button:disabled{opacity:.42;cursor:not-allowed}
+.beginner-hint{position:fixed;z-index:12;top:max(64px,calc(env(safe-area-inset-top) + 58px));left:50%;transform:translateX(-50%);width:min(450px,78vw);padding:12px 15px;border:1px solid #57cfe8;border-radius:13px;background:rgba(12,29,49,.96);color:#f2f8ff;box-shadow:0 12px 34px #06142655;pointer-events:none;text-align:left;backdrop-filter:blur(8px)}
+.beginner-hint-kicker{display:block;font-size:9px;font-weight:1000;letter-spacing:.13em;color:#6fe4ff;margin-bottom:4px}
+.beginner-hint strong{display:block;font-size:13px;line-height:1.35;margin-bottom:3px}
+.beginner-hint span{display:block;font-size:11px;line-height:1.5;color:#d0deee}
+html[data-theme="light"] .beginner-hint{background:rgba(255,255,255,.97);color:#203750;border-color:#67cce0;box-shadow:0 12px 30px #20384e24}
+html[data-theme="light"] .beginner-hint-kicker{color:#078eac}
+html[data-theme="light"] .beginner-hint span{color:#52677d}
+@media(max-width:850px){.beginner-hint{width:86vw;top:max(58px,calc(env(safe-area-inset-top) + 52px));padding:10px 12px}.beginner-hint strong{font-size:12px}.beginner-hint span{font-size:10px}}
 .rotate{display:none!important}
 @media (max-width:850px) and (orientation:portrait){
  .lobby:not(.hidden){display:flex!important}
@@ -391,6 +399,12 @@ html,body{background:#f4f7fb;color:#17263b}
 .theme-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .theme-choice{border:1px solid #59738f;border-radius:9px;padding:10px 8px;background:#14243a;color:#dceaff;font-size:11px;font-weight:900}
 .theme-choice.active{border-color:#51dfff;background:linear-gradient(90deg,#164f68,#1d3855);box-shadow:0 0 0 2px #51dfff24}
+.beginner-setting{margin-top:9px}
+.beginner-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.beginner-setting-row>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.beginner-setting-row b{font-size:11px;color:#c9d8eb}
+.beginner-setting-row small{font-size:10px;line-height:1.45;color:#91a7c2;font-weight:500}
+.beginner-setting-row input{width:21px;height:21px;flex:0 0 21px;accent-color:#25b9d7}
 html[data-theme="light"]{color-scheme:light;--bg:#edf2f7;--panel:#ffffff;--line:#d6e0ea;--cyan:#087f9b;--pink:#c93e68;--gold:#93620b;--ink:#1c2b3d;--muted:#64778d}
 html[data-theme="light"] body{background:#edf2f7;color:#1c2b3d}
 html[data-theme="light"] #game{background:#edf2f7}
@@ -433,6 +447,8 @@ html[data-theme="light"] .room-code{background:#e5edf5;color:#8b5e0b}
 html[data-theme="light"] .settings-dialog .admin-pin{border-color:#c4d2df;background:#f4f7fa;color:#20364d}
 html[data-theme="light"] .theme-setting{border-color:#d2deea;background:#f4f7fa}
 html[data-theme="light"] .theme-setting>b{color:#344d66}
+html[data-theme="light"] .beginner-setting-row b{color:#344d66}
+html[data-theme="light"] .beginner-setting-row small{color:#687d94}
 html[data-theme="light"] .theme-choice{border-color:#cbd8e5;background:#ffffff;color:#3b536b}
 html[data-theme="light"] .theme-choice.active{border-color:#17a9c8;background:#dcf7fc;color:#07546a}
 @media(max-width:520px){.theme-choice{font-size:10px;padding:9px 5px}}
@@ -617,6 +633,7 @@ html[data-theme="light"] .online-prep-footnote{color:#667d94}
 <div class="hud left" id="hud1"><div class="player-title"><i class="dot"></i><span>PLAYER 1</span></div><div class="subname" id="hudName1">CYCLONE FANG</div><div class="hud-buildline" id="hudBuild1"></div><div class="meter-label"><span>STAMINA</span><span id="staminaText1">100%</span></div><div class="meter"><div class="fill" id="stamina1Hud"></div></div><div class="meter-label"><span>BURST RISK</span><span id="burstText1">0%</span></div><div class="meter"><div class="fill burst-fill" id="burst1Hud"></div></div><div class="home-label"><span>CENTER CLAIM</span><span id="homeText1">HOLD CENTER 3.0s</span></div><div class="home-meter"><div id="homeFill1"></div></div></div>
 <div class="hud right" id="hud2"><div class="player-title"><span>PLAYER 2</span><i class="dot"></i></div><div class="subname" id="hudName2">IRON BASTION</div><div class="hud-buildline" id="hudBuild2"></div><div class="meter-label"><span>STAMINA</span><span id="staminaText2">100%</span></div><div class="meter"><div class="fill" id="stamina2Hud"></div></div><div class="meter-label"><span>BURST RISK</span><span id="burstText2">0%</span></div><div class="meter"><div class="fill burst-fill" id="burst2Hud"></div></div><div class="home-label"><span>CENTER CLAIM</span><span id="homeText2">HOLD CENTER 3.0s</span></div><div class="home-meter"><div id="homeFill2"></div></div></div>
 <div class="joystick left" id="joy1"><svg class="joy-charge-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="joy-charge-track" cx="50" cy="50" r="47"></circle><circle class="joy-charge-fill" id="boostRingFill1" cx="50" cy="50" r="47"></circle></svg><div class="stick"></div><div class="joy-label" id="joyLabel1">P1 CONTROL</div></div><button class="skill-action left" id="skill1" type="button" aria-label="플레이어 1 신화 베이 고유 능력">고유 능력</button><div class="joystick right" id="joy2"><svg class="joy-charge-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="joy-charge-track" cx="50" cy="50" r="47"></circle><circle class="joy-charge-fill" id="boostRingFill2" cx="50" cy="50" r="47"></circle></svg><div class="stick"></div><div class="joy-label" id="joyLabel2">P2 CONTROL</div></div><button class="skill-action right" id="skill2" type="button" aria-label="플레이어 2 신화 베이 고유 능력">고유 능력</button><div class="center-hint" id="centerHint">P1: WASD · P2: ARROWS · HOLD ONE DIRECTION 3s TO CHARGE · BOOST ACTIVATES AUTOMATICALLY</div>
+<div class="beginner-hint hidden" id="beginnerHint" role="status" aria-live="polite"><small class="beginner-hint-kicker">SPIN CLASH · 초보자 가이드</small><strong id="beginnerHintTitle"></strong><span id="beginnerHintText"></span></div>
 
 <!-- Full visual parts customizer -->
 <div class="overlay hidden" id="customDialog"><div class="dialog custom-dialog">
@@ -721,6 +738,7 @@ html[data-theme="light"] .online-prep-footnote{color:#667d94}
  <div class="dialog settings-dialog">
   <div class="dialog-head"><div><h2 id="settingsTitle">설정</h2><p>게임 전체 배경 테마를 바꾸거나 관리자 비밀번호로 콘텐츠를 해제할 수 있어.</p></div><button class="x-btn" id="closeSettings">닫기 ✕</button></div>
   <section class="theme-setting" aria-label="게임 화면 모드"><b>게임 화면 모드</b><div class="theme-choice-row"><button type="button" id="themeDark" class="theme-choice" data-theme-choice="dark">🌙 다크모드</button><button type="button" id="themeLight" class="theme-choice" data-theme-choice="light">☀️ 화이트모드</button></div></section>
+<section class="theme-setting beginner-setting" aria-label="초보자 가이드 설정"><label class="beginner-setting-row" for="beginnerGuideToggle"><span><b>초보자 가이드</b><small>전투 중 조작·중앙차지·피니시 규칙을 상황에 맞게 안내해.</small></span><input id="beginnerGuideToggle" type="checkbox" checked></label></section>
   <label for="adminPassword" style="display:block;color:#aebfda;font-size:10px;font-weight:900;margin-top:16px">ADMIN PASSWORD</label>
   <input id="adminPassword" class="admin-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="관리자 비밀번호">
   <div class="admin-status" id="adminLoginStatus" aria-live="polite"></div>
@@ -975,7 +993,7 @@ function resize(){
 }
 function isCompactPortrait(){return window.matchMedia&&window.matchMedia('(orientation: portrait) and (max-width: 850px)').matches}
 addEventListener('resize',()=>{resize();if(pendingBattleStart&&!isCompactPortrait())startBattle()});resize();
-function createTop(id,build){const st=calcStats(build);return {id,x:id===0?-.42:.42,y:id===0?-.02:.02,vx:0,vy:0,angle:Math.random()*6,spin:1,spinDirection:Number(build.spinDirection)||(id===0?1:-1),stamina:100,burst:0,burstRecoverWait:0,boost:0,boostCharge:0,boostChargeDirX:0,boostChargeDirY:0,boostReadyDelay:0,boostWindow:0,boostLockedUntilRelease:false,boostReadyPinged:false,ring:0,flash:0,outTime:0,knock:0,build:JSON.parse(JSON.stringify(build)),beyId:build.beyId||null,stats:st,hitCd:0,boosting:false,overFinishTime:0,homeHold:0,centerBuff:0,centerLocked:false,setType:getSetType(build),trail:[],trailClock:0,launchPower:launchPower[id],floor:0,skillUsed:false,skillTime:0,counterFlash:0,burstExploded:false};}
+function createTop(id,build){const st=calcStats(build);return {id,x:id===0?-.42:.42,y:id===0?-.02:.02,vx:0,vy:0,angle:Math.random()*6,spin:1,spinDirection:Number(build.spinDirection)||(id===0?1:-1),stamina:100,burst:0,burstRecoverWait:0,boost:0,boostCharge:0,boostChargeDirX:0,boostChargeDirY:0,boostReadyDelay:0,boostWindow:0,boostLockedUntilRelease:false,boostReadyPinged:false,ring:0,flash:0,outTime:0,knock:0,build:JSON.parse(JSON.stringify(build)),beyId:build.beyId||null,stats:st,hitCd:0,boosting:false,overFinishTime:0,homeHold:0,centerBuff:0,centerLocked:false,setType:getSetType(build),trail:[],trailClock:0,launchPower:launchPower[id],floor:0,skillUsed:false,skillTime:0,counterFlash:0,burstExploded:false,guideCenterEntered:false,guideBoostNotified:false};}
 const MYTHIC_SKILLS={dragon:{name:'드래곤 브레이크',desc:'3초 동안 돌진 속도와 충돌력이 크게 증가해.',duration:3},monster:{name:'크림슨 카운터',desc:'4초 동안 방어 태세를 취하고 피격 시 반격해.',duration:4},phoenix:{name:'솔라 리바이브',desc:'스태미나를 회복하고 5초 동안 소모를 줄여.',duration:5},tiger:{name:'에메랄드 가드',desc:'5초 동안 버스트 피해와 밀려남을 줄여.',duration:5}};
 function abilityForBuild(build){return build&&MYTHIC_SKILLS[build.beyId]?{id:build.beyId,...MYTHIC_SKILLS[build.beyId]}:null}
 function refreshSkillButtons(){for(let i=0;i<2;i++){const btn=$('skill'+(i+1));if(!btn)continue;const t=tops[i],skill=t&&abilityForBuild(t.build);const onlineHidden=(onlineRole==='host'&&i===1)||(onlineRole==='guest'&&i===0)||(cpuMode&&i===1);btn.style.display=skill&&!onlineHidden?'flex':'none';if(!skill){btn.disabled=true;continue;}btn.textContent=t.skillUsed?'능력 사용 완료':skill.name;btn.title=skill.desc;btn.disabled=t.skillUsed||state!=='fight';btn.classList.toggle('used',!!t.skillUsed);}}
@@ -1167,8 +1185,8 @@ function showBurstWords(){const el=document.createElement('div');el.className='b
 function buildHudDetails(i){const b=builds[i],dir=(Number(b.spinDirection)||(i===0?1:-1))>0?'우회전 ↻':'좌회전 ↺';return `${TYPE[b.type]?.label||'타입'} · L ${getPart(b.layer).name} · D ${getPart(b.disk).name} · DR ${getPart(b.driver).name} · ${dir}`;}
 function renderHudBuildDetails(){for(let i=0;i<2;i++){const el=$('hudBuild'+(i+1));if(el){el.textContent=buildHudDetails(i);el.title=buildHudDetails(i);}}}
 function showBattleUI(){document.body.classList.add('battle-live');$('lobby').classList.add('hidden');$('battleTopbar').style.display='flex';$('stadiumBadge').textContent=STADIUMS.find(x=>x.id===activeStadium)?.name||'STADIUM';['hud1','hud2','centerHint'].forEach(id=>$(id).style.display='block');$('joy1').style.display=onlineRole==='guest'?'none':'grid';$('joy2').style.display=(onlineRole==='host'||cpuMode)?'none':'grid';$('hudName1').textContent=getBuildName(builds[0]);$('hudName2').textContent=cpuMode?'CPU · '+getBuildName(builds[1]):getBuildName(builds[1]);renderHudBuildDetails();refreshSkillButtons();}
-function hideBattleUI(){document.body.classList.remove('battle-live','landscape-required');pendingBattleStart=false;$('lobby').classList.remove('hidden');$('customDialog').classList.add('hidden');$('battleTopbar').style.display='none';['hud1','hud2','joy1','joy2','skill1','skill2','centerHint'].forEach(id=>$(id).style.display='none');$('gameDialog').classList.add('hidden');}
-function startBattle(){if(onlineMode&&!networkConnected){$('networkStatus').textContent='상대가 연결될 때까지 기다려줘.';return}if(isCompactPortrait()){pendingBattleStart=true;document.body.classList.add('landscape-required');return}pendingBattleStart=false;document.body.classList.remove('landscape-required');$('launcherOverlay').classList.add('hidden');$('onlineDialog').classList.add('hidden');$('gachaDialog').classList.add('hidden');$('collectionDialog').classList.add('hidden');['beyCodexDialog','beyGachaDialog','launcherGachaDialog','storeDialog'].forEach(id=>$(id).classList.add('hidden'));$('gameDialog').classList.add('hidden');if(onlineRole!=='guest'||!STADIUMS.some(x=>x.id===activeStadium))activeStadium=STADIUMS[Math.floor(Math.random()*STADIUMS.length)].id;doubleStage=false;resize();tops=[createTop(0,builds[0]),createTop(1,builds[1])];burstPieces=[];tops.forEach((t,i)=>{const power=Math.max(0,Math.min(1,launchPower[i]??0));t.stamina=Math.round(power*100);t.spin=t.stamina/100;t.vx=(i===0?1:-1)*(.06+.70*power);t.vy=(i===0?-.035:.035)*(.12+.88*power);t.angle=Math.random()*6;});centerClaimUsed=false;centerClaimOwner=-1;centerClaimBanner=0;stadiumBanner=3;state='countdown';elapsed=0;countdown=3.1;contactCooldown=0;winnerIndex=-1;shake=0;particles=[];showBattleUI();updateHud();playMusic(activeStadium);if(onlineRole==='host')sendNet({type:'matchStart',builds,launchPower,activeStadium});$('centerHint').textContent='발사 당김 % = 시작 스태미나 % · 이중 스타디움은 두 층 동시 표시 · 저속 피니시 주의';last=performance.now();}
+function hideBattleUI(){document.body.classList.remove('battle-live','landscape-required');pendingBattleStart=false;hideBeginnerHint();$('lobby').classList.remove('hidden');$('customDialog').classList.add('hidden');$('battleTopbar').style.display='none';['hud1','hud2','joy1','joy2','skill1','skill2','centerHint'].forEach(id=>$(id).style.display='none');$('gameDialog').classList.add('hidden');}
+function startBattle(){if(onlineMode&&!networkConnected){$('networkStatus').textContent='상대가 연결될 때까지 기다려줘.';return}if(isCompactPortrait()){pendingBattleStart=true;document.body.classList.add('landscape-required');return}pendingBattleStart=false;document.body.classList.remove('landscape-required');$('launcherOverlay').classList.add('hidden');$('onlineDialog').classList.add('hidden');$('gachaDialog').classList.add('hidden');$('collectionDialog').classList.add('hidden');['beyCodexDialog','beyGachaDialog','launcherGachaDialog','storeDialog'].forEach(id=>$(id).classList.add('hidden'));$('gameDialog').classList.add('hidden');if(onlineRole!=='guest'||!STADIUMS.some(x=>x.id===activeStadium))activeStadium=STADIUMS[Math.floor(Math.random()*STADIUMS.length)].id;doubleStage=false;resize();tops=[createTop(0,builds[0]),createTop(1,builds[1])];burstPieces=[];tops.forEach((t,i)=>{const power=Math.max(0,Math.min(1,launchPower[i]??0));t.stamina=Math.round(power*100);t.spin=t.stamina/100;t.vx=(i===0?1:-1)*(.06+.70*power);t.vy=(i===0?-.035:.035)*(.12+.88*power);t.angle=Math.random()*6;});centerClaimUsed=false;centerClaimOwner=-1;centerClaimBanner=0;stadiumBanner=3;state='countdown';elapsed=0;countdown=3.1;contactCooldown=0;winnerIndex=-1;shake=0;particles=[];showBattleUI();updateHud();playMusic(activeStadium);if(onlineRole==='host')sendNet({type:'matchStart',builds,launchPower,activeStadium});$('centerHint').textContent='발사 당김 % = 시작 스태미나 % · 이중 스타디움은 두 층 동시 표시 · 저속 피니시 주의';beginnerHintLastShown=Object.create(null);const stadiumGuide=activeStadium==='double'?' 이번 경기는 이중 스타디움이야. 윗층의 OVER 홀을 통과하면 아래층으로 이동하고, 아래층에서 다시 빠져나가면 오버피니시야.':' 경기장 양옆의 OVER 홀로 빠져나가면 오버피니시가 발생해.';showBeginnerHint('대전 조작 안내','조이스틱으로 베이를 움직여 상대와 충돌시켜. 한 방향을 3초 유지하면 부스트가 충전되고 잠시 뒤 자동으로 발동해.'+stadiumGuide,7000,true,'battle-start');last=performance.now();}
 function launcherTravelPx(i){return 46+(Math.max(90,Math.min(180,launchMaxPull[i]))-90)*.45;}
 function renderLaunchPull(i){const px=Math.round(launchPull[i]*100);$('launcherPercent'+(i+1)).textContent=px+'%';$('launcherPower'+(i+1)).textContent=px>=85?'MAX POWER':px>=55?'STRONG LAUNCH':px>=25?'MEDIUM LAUNCH':'WEAK LAUNCH';const handle=$('launcherGrip'+(i+1)),cord=$('launcherCord'+(i+1));const y=38+launchPull[i]*launcherTravelPx(i);handle.style.top=y+'px';cord.style.height=(y-20)+'px';}
 function openLauncherSequence(){for(let i=0;i<2;i++){const l=getLauncher(equippedLauncher[i]);launchMaxPull[i]=l.maxPull;const label=$('launcherMax'+(i+1));label.textContent=l.name+' · MAX '+l.maxPull;label.style.color=l.color;}launchPower=[0,0];launchPull=[0,0];launchPointers=[null,null];$('launcherOverlay').classList.toggle('cpu-mode',cpuMode);if(cpuMode){launchPower[1]=cpuDifficulty==='hard'?.86:cpuDifficulty==='normal'?.68:.48;launchPull[1]=launchPower[1];renderLaunchPull(1);$('launcherPower2').textContent='CPU AUTO LAUNCH';$('launcherMax2').textContent='CPU AUTOMATIC PULL';}else{renderLaunchPull(1)}onlineLaunchReady=[false,false];if(onlineMode&&onlineRole){const me=onlineLocalIndex(),remote=1-me;document.querySelector('.launcher-p1').classList.toggle('remote-launcher',remote===0);document.querySelector('.launcher-p2').classList.toggle('remote-launcher',remote===1);$('launcherGrip'+(remote+1)).disabled=true;$('launcherGrip'+(me+1)).disabled=false;$('launchNow').textContent='내 런처 발사 준비 완료';}else{document.querySelectorAll('.launcher-side').forEach(x=>x.classList.remove('remote-launcher'));$('launcherGrip1').disabled=false;$('launcherGrip2').disabled=false;$('launchNow').textContent='두 팽이 발사!';}$('launcherOverlay').classList.remove('hidden');renderLaunchPull(0);renderLaunchPull(1);$('launchNow').disabled=false;}
@@ -1181,7 +1199,7 @@ function beginCpuChallenge(){if(!cpuOriginalBuild)cpuOriginalBuild=JSON.parse(JS
 $('startLocal').onclick=()=>{setLocalMode();openLauncherSequence()};$('cpuModeBtn').onclick=beginCpuChallenge;try{const savedDifficulty=localStorage.getItem('spinClashCpuDifficulty');if(['easy','normal','hard'].includes(savedDifficulty))$('cpuDifficulty').value=savedDifficulty;}catch{}$('cpuDifficulty').onchange=()=>{cpuDifficulty=$('cpuDifficulty').value;try{localStorage.setItem('spinClashCpuDifficulty',cpuDifficulty)}catch{}};
 function returnLobby(){$('launcherOverlay').classList.add('hidden');if(onlineRole==='host')sendNet({type:'leave'});state='lobby';releaseStick(0);releaseStick(1);hideBattleUI();if(onlineRole==='host'||onlineRole==='guest'){leaveOnline();}onlineMode=false;onlineRole=null;if(cpuMode){restoreCpuOpponent();updateAllBuildUI();}playMusic('lobby');}
 $('backLobby').onclick=returnLobby;$('dialogLobby').onclick=returnLobby;
-function endGame(loser,why){if(state==='ended')return;state='ended';winnerIndex=loser===0?1:0;finishReason=why;if(!adminMode)coins+=onlineRole==='host'?(winnerIndex===0?350:150):onlineRole==='guest'?(winnerIndex===1?350:150):450;if(cpuMode&&winnerIndex===0){cpuWins++;save();$('cpuProgress').textContent='CPU 도전 기록 · '+cpuWins+'승';}updateCoins();const winnerName=cpuMode?(winnerIndex===0?'PLAYER ONE':'CPU · '+cpuCurrentOpponent):'PLAYER '+(winnerIndex+1);const victoryTitle=`${winnerName} WIN!`,victoryMessage=why+(cpuMode?' · CPU 도전 '+cpuWins+'승':'')+(adminMode?' · 관리자 시험 대전: 보상 없음':' · 코인 보상 지급!');if(why.includes('BURST'))setTimeout(()=>{if(state==='ended')showGameDialog(victoryTitle,victoryMessage);},900);else showGameDialog(victoryTitle,victoryMessage);playSfx('win');if(onlineRole==='host')sendNet({type:'result',winner:winnerIndex,why});}
+function endGame(loser,why){if(state==='ended')return;state='ended';winnerIndex=loser===0?1:0;finishReason=why;if(!adminMode)coins+=onlineRole==='host'?(winnerIndex===0?350:150):onlineRole==='guest'?(winnerIndex===1?350:150):450;if(cpuMode&&winnerIndex===0){cpuWins++;save();$('cpuProgress').textContent='CPU 도전 기록 · '+cpuWins+'승';}updateCoins();const winnerName=cpuMode?(winnerIndex===0?'PLAYER ONE':'CPU · '+cpuCurrentOpponent):'PLAYER '+(winnerIndex+1);const victoryTitle=`${winnerName} WIN!`,guideResult=beginnerGuideEnabled?'\n\n[초보자 설명] '+beginnerFinishExplanation(why):'',victoryMessage=why+guideResult+(cpuMode?' · CPU 도전 '+cpuWins+'승':'')+(adminMode?' · 관리자 시험 대전: 보상 없음':' · 코인 보상 지급!');if(why.includes('BURST'))setTimeout(()=>{if(state==='ended')showGameDialog(victoryTitle,victoryMessage);},900);else showGameDialog(victoryTitle,victoryMessage);playSfx('win');if(onlineRole==='host')sendNet({type:'result',winner:winnerIndex,why});}
 function showGameDialog(title,msg){$('gameDialogTitle').textContent=title;$('gameDialogText').textContent=msg;$('resumeBtn').textContent=state==='paused'?'계속하기':'다시 대전';$('gameDialog').classList.remove('hidden')}
 $('resumeBtn').onclick=()=>{if(state==='paused'){state='fight';$('gameDialog').classList.add('hidden')}else if(state==='ended'){if(onlineMode&&onlineRole){beginOnlineRematch()}else{ $('gameDialog').classList.add('hidden');openLauncherSequence();}}};
 $('pauseBtn').onclick=()=>{if(state==='fight'){state='paused';showGameDialog('PAUSED','잠시 멈췄어. 준비되면 다시 이어서 플레이해.')}else if(state==='paused'){state='fight';$('gameDialog').classList.add('hidden')}};
@@ -1247,7 +1265,7 @@ function updateBoostCharge(t,inp,dt,i){
  if(t.boostCharge>=1){
   t.boostCharge=1;t.boostReadyDelay=BOOST_READY_DELAY;
   t.boostChargeDirX=0;t.boostChargeDirY=0;
-  if(!t.boostReadyPinged){t.boostReadyPinged=true;if(onlineRole!=='host'||i===0)playSfx('boostReady');}
+  if(!t.boostReadyPinged){t.boostReadyPinged=true;if(onlineRole!=='host'||i===0)playSfx('boostReady');showBeginnerHint('부스트 충전 완료',`PLAYER ${i+1}의 원형 게이지가 가득 찼어. 1초 대기 후 3초 동안 방향을 조작하면 자동으로 부스트가 발동해.`,4800,true,`boost-ready-${i}`);}
  }
 }
 function updateBoostControls(){
@@ -1266,7 +1284,7 @@ function world(t){const a=arenaForFloor(t?.floor||0);return{x:a.cx+t.x*a.rx,y:a.
 function centerGuarded(t){return !!(t&&(t.centerLocked||t.centerBuff>0))}
 function addBurstDamage(t,amount){if(!t||centerGuarded(t))return false;if(t.beyId==='tiger'&&t.skillTime>0)amount*=.45;t.burst=Math.min(100,t.burst+amount);t.burstRecoverWait=2;return true}
 function updateHud(){for(let i=0;i<2;i++){const t=tops[i];if(!t)continue;$('stamina'+(i+1)+'Hud').style.width=t.stamina+'%';$('burst'+(i+1)+'Hud').style.width=t.burst+'%';$('staminaText'+(i+1)).textContent=Math.ceil(t.stamina)+'%';$('burstText'+(i+1)).textContent=Math.ceil(t.burst)+'%';const label=$('homeText'+(i+1)),fill=$('homeFill'+(i+1));if(centerClaimUsed){if(centerClaimOwner===i&&t.centerLocked){label.textContent='CENTER LOCKED · MATCH';label.classList.add('claimed');fill.style.width='100%'}else{label.textContent='USED';label.classList.remove('claimed');fill.style.width='100%'}}else{label.textContent=t.homeHold>0?'HOLD '+t.homeHold.toFixed(1)+'/3.0s':'HOLD CENTER 3.0s';label.classList.remove('claimed');fill.style.width=(Math.min(3,t.homeHold)/3*100)+'%'}}refreshSkillButtons();updateBoostControls();}
-function tryCenterClaim(t,dt){if(centerClaimUsed||t.centerLocked)return;const inHome=Math.hypot(t.x/.145,t.y/.145)<=1;if(inHome){t.homeHold+=dt;if(t.homeHold>=3){centerClaimUsed=true;centerClaimOwner=t.id;t.centerLocked=true;t.centerBuff=0;t.homeHold=3;t.x=0;t.y=0;t.vx=0;t.vy=0;t.boosting=false;t.trail=[];centerClaimBanner=3.2;const p=world(t);addBurst(p.x,p.y,colors[t.id].glow,60,1.45);}}else{t.homeHold=0}}
+function tryCenterClaim(t,dt){if(centerClaimUsed||t.centerLocked)return;const inHome=Math.hypot(t.x/.145,t.y/.145)<=1;if(inHome){if(beginnerGuideEnabled&&!t.guideCenterEntered){t.guideCenterEntered=true;showBeginnerHint('중앙차지 구역 진입',`PLAYER ${t.id+1}가 중앙 구역에 들어왔어. 이 구역 안에서 3초간 버티면 중앙차지를 획득해.`,5000,true,'center-zone');}t.homeHold+=dt;if(t.homeHold>=3){centerClaimUsed=true;centerClaimOwner=t.id;t.centerLocked=true;t.centerBuff=0;t.homeHold=3;t.x=0;t.y=0;t.vx=0;t.vy=0;t.boosting=false;t.trail=[];centerClaimBanner=3.2;const p=world(t);addBurst(p.x,p.y,colors[t.id].glow,60,1.45);showBeginnerHint('중앙차지 성공!',`PLAYER ${t.id+1}가 중앙을 차지했어. 중앙차지는 한 경기에서 한 번만 가능하고, 차지한 베이는 경기 종료까지 중앙에 고정돼.`,5600,true,'center-claimed');}}else{t.homeHold=0;t.guideCenterEntered=false}}
 function updateNeonTrail(t,dt){if(!t.setType){t.trail=[];t.trailClock=0;return}t.trailClock+=dt;for(const point of t.trail)point.age+=dt; t.trail=t.trail.filter(point=>point.age<1.25);if(t.trailClock>=.026){t.trailClock=0;t.trail.push({x:t.x,y:t.y,age:0});if(t.trail.length>52)t.trail.shift()}}
 function collision(a,b,dt){if((a.floor||0)!==(b.floor||0))return;const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),min=.235;if(dist>=min||dist<.0001)return;const nx=dx/dist,ny=dy/dist,over=min-dist,lockA=!!a.centerLocked,lockB=!!b.centerLocked;if(lockA){b.x+=nx*over;b.y+=ny*over}else if(lockB){a.x-=nx*over;a.y-=ny*over}else{a.x-=nx*over*.5;a.y-=ny*over*.5;b.x+=nx*over*.5;b.y+=ny*over*.5;}
  const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel>=-.03||contactCooldown>0)return;
@@ -1290,7 +1308,7 @@ function collision(a,b,dt){if((a.floor||0)!==(b.floor||0))return;const dx=b.x-a.
  // The higher-stamina top takes burst risk based on the stamina gap; the lower top absorbs a smaller share on each contact.
  const higherStaminaTop=staminaBeforeA>=staminaBeforeB?a:b,lowerStaminaTop=higherStaminaTop===a?b:a;
  const staminaGap=Math.abs(staminaBeforeA-staminaBeforeB),spinGap=staminaGap/100;
- if(!sameSpin&&lowerStaminaTop.stamina<48&&spinGap>.36){
+ if(!sameSpin&&lowerStaminaTop.stamina<48&&spinGap>.36){showBeginnerHint('저속피니시 발동!',`좌회전과 우회전 베이가 충돌했고 스태미나 차이가 커서, 스태미나가 더 높은 베이의 버스트 게이지가 크게 상승했어. 같은 회전 방향끼리는 발동하지 않아.`,5600,true,'low-speed-finish');
   if(!centerGuarded(higherStaminaTop)){
    higherStaminaTop.burst=Math.max(higherStaminaTop.burst,Math.min(100,staminaGap));
    higherStaminaTop.burstRecoverWait=2.6;
@@ -1320,7 +1338,7 @@ function update(dt){if(state==='countdown'){countdown-=dt;if(countdown<=0){state
     const holeX=activeStadium==='wide'?.77:.83,holeY=activeStadium==='wide'?.31:.22;
     const overHole=((t.x>holeX&&Math.abs(t.y)<holeY&&t.vx>.08)||(t.x< -holeX&&Math.abs(t.y)<holeY&&t.vx<-.08));
     if(overHole){t.overFinishTime+=dt;t.outTime=0;t.vx*=1.012;t.vy*=.995;if(t.overFinishTime>.14){
-      if(activeStadium==='double'&&(t.floor||0)===0){const entry=world(t);t.floor=1;t.x=i===0?-.34:.34;t.y=i===0?-.05:.05;t.vx=(i===0?1:-1)*(.18+Math.hypot(t.vx,t.vy)*.25);t.vy*=.45;t.overFinishTime=0;t.outTime=0;t.flash=1;t.trail=[];doubleStage=true;stadiumBanner=4;addBurst(entry.x,entry.y,'#8c72db',30,1.0);const lower=world(t);addBurst(lower.x,lower.y,'#8c72db',24,.85);$('stadiumBadge').textContent='DOUBLE DECK · BOTH LEVELS';continue;}
+      if(activeStadium==='double'&&(t.floor||0)===0){const entry=world(t);t.floor=1;t.x=i===0?-.34:.34;t.y=i===0?-.05:.05;t.vx=(i===0?1:-1)*(.18+Math.hypot(t.vx,t.vy)*.25);t.vy*=.45;t.overFinishTime=0;t.outTime=0;t.flash=1;t.trail=[];doubleStage=true;stadiumBanner=4;showBeginnerHint('이중 스타디움 · 아래층 이동',`윗층의 OVER 홀을 통과해 아래층으로 이동했어. 아래층에서 다시 OVER 홀을 통과하면 이번에는 오버피니시로 패배해.`,6000,true,'double-lower-deck');addBurst(entry.x,entry.y,'#8c72db',30,1.0);const lower=world(t);addBurst(lower.x,lower.y,'#8c72db',24,.85);$('stadiumBadge').textContent='DOUBLE DECK · BOTH LEVELS';continue;}
       else{endGame(i,'OVER FINISH · 스타디움 옆 오버 피니시 홀로 빠져나갔어!');break}
     }}
     else{t.overFinishTime=Math.max(0,t.overFinishTime-dt*2.5);if(r>.9){const nx=t.x/r,ny=t.y/r,outward=t.vx*nx+t.vy*ny;if(outward>0){t.vx-=nx*outward*(1.52+t.stats.defense*.006);t.vy-=ny*outward*(1.52+t.stats.defense*.006);t.stamina=Math.max(0,t.stamina-(r-.9)*dt*1.5*(centerGuarded(t)?.5:1))}}if(r>1.035)t.outTime+=dt;else t.outTime=Math.max(0,t.outTime-dt*2.5);}
@@ -2134,9 +2152,10 @@ function handleNet(data){if(!data||typeof data!=='object')return;
  if(data.type==='rematchRequest'&&onlineRole==='host'){onlineReady=[false,false];onlineLaunchReady=[false,false];sendNet({type:'rematch',builds});openOnlinePrep();}
  if(data.type==='input'&&onlineRole==='host'){remoteInput={x:Number(data.input?.x)||0,y:Number(data.input?.y)||0,boost:!!data.input?.boost}}
  if(data.type==='skill'&&onlineRole==='host'&&data.player===1)useBeyAbility(1);
+ if(data.type==='guideHint'&&onlineRole==='guest'&&beginnerGuideEnabled){showBeginnerHint(data.title||'초보자 가이드',data.message||'',4800,false,`remote-${data.key||'hint'}`)}
  if(data.type==='matchStart'&&onlineRole==='guest'){if(data.builds){builds[0]=cloneBuild(data.builds[0]);builds[1]=cloneBuild(data.builds[1]);}if(data.activeStadium)activeStadium=data.activeStadium;if(Array.isArray(data.launchPower))launchPower=data.launchPower;$('launcherOverlay').classList.add('hidden');startBattle()}
  if(data.type==='state'&&onlineRole==='guest'){state=data.state;elapsed=data.elapsed;countdown=data.countdown;centerClaimUsed=!!data.centerClaimUsed;centerClaimOwner=Number.isInteger(data.centerClaimOwner)?data.centerClaimOwner:-1;centerClaimBanner=Number(data.centerClaimBanner)||0;const priorStadium=activeStadium;activeStadium=data.activeStadium||activeStadium;doubleStage=!!data.doubleStage;stadiumBanner=Number(data.stadiumBanner)||0;if(priorStadium!==activeStadium||doubleStage!==!!window.__lastDoubleStage){resize();$('stadiumBadge').textContent=doubleStage?'DOUBLE DECK · LOWER':(STADIUMS.find(x=>x.id===activeStadium)?.name||'STADIUM')}window.__lastDoubleStage=doubleStage;if(Array.isArray(data.tops)){const previousLocalCharge=Array.isArray(tops)&&tops[1]?Number(tops[1].boostCharge)||0:0;tops=data.tops;if(onlineRole==='guest'&&previousLocalCharge<1&&Number(tops[1]?.boostCharge)>=1)playSfx('boostReady');updateHud()}}
- if(data.type==='result'&&onlineRole==='guest'){state='ended';winnerIndex=data.winner;coins+=winnerIndex===1?350:150;updateCoins();showGameDialog(`PLAYER ${data.winner+1} WIN!`,(data.why||'대전 종료')+' · 코인 보상 지급!')}
+ if(data.type==='result'&&onlineRole==='guest'){state='ended';winnerIndex=data.winner;coins+=winnerIndex===1?350:150;updateCoins();const reason=data.why||'대전 종료',guideResult=beginnerGuideEnabled?'\n\n[초보자 설명] '+beginnerFinishExplanation(reason):'';showGameDialog(`PLAYER ${data.winner+1} WIN!`,reason+guideResult+' · 코인 보상 지급!')}
  if(data.type==='leave'){networkConnected=false;setNetworkStatus('상대방 연결이 종료됐어.')}
 }
 function bindConn(c){conn=c;c.on('open',()=>{networkConnected=true;$('roomStatus').textContent='상대 기기와 연결됐어.';if(onlineRole==='host')sendNet({type:'hostInfo',build:cloneBuild(builds[0])});else sendNet({type:'guestHello',build:cloneBuild(builds[0])});setNetworkStatus('피어 연결 완료. 양쪽 베이 정보를 교환하고 있어.')});c.on('data',handleNet);c.on('close',()=>{networkConnected=false;remoteInput={x:0,y:0,boost:false};$('startOnline').disabled=true;setNetworkStatus('상대 연결이 끊어졌어.');if(onlinePrepOpen){$('onlinePrepDialog').classList.add('hidden');onlinePrepOpen=false;}});c.on('error',e=>setNetworkStatus('연결 오류: '+(e.type||'네트워크 문제')))}
@@ -2145,13 +2164,34 @@ $('createRoom').onclick=async()=>{if(!(await prepareOnlineLibrary()))return;clea
 $('joinRoom').onclick=async()=>{if(!(await prepareOnlineLibrary()))return;const code=$('roomInput').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(code.length<6){setNetworkStatus('6자리 방 코드를 입력해줘.');return}cleanNetwork();onlineMode=true;onlineRole='guest';roomCode=code.toUpperCase();peer=new Peer();setNetworkStatus('방에 접속 중…');$('roomStatus').textContent='호스트를 찾고 있어.';peer.on('open',()=>{const c=peer.connect('sc'+code,{reliable:true});bindConn(c)});peer.on('error',e=>setNetworkStatus('접속 실패: '+(e.type||e.message||'오류')+'. 코드와 인터넷 연결을 확인해줘.'))};
 $('copyRoom').onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$('roomStatus').textContent='방 코드가 복사됐어.'}catch{$('roomStatus').textContent='방 코드: '+roomCode}};
 $('startOnline').textContent='베이 선택 · 준비 화면';$('startOnline').onclick=()=>{if(networkConnected){openOnlinePrep()}else setNetworkStatus('상대가 연결될 때까지 기다려줘.')};
+// Beginner guidance is enabled by default on every new device/player and can be disabled in Settings.
+let beginnerGuideEnabled=true;
+try{if(localStorage.getItem('spinClashBeginnerGuide')==='0')beginnerGuideEnabled=false}catch{}
+let beginnerHintTimer=null,beginnerHintLastShown=Object.create(null);
+function hideBeginnerHint(){const el=$('beginnerHint');if(el)el.classList.add('hidden');if(beginnerHintTimer){clearTimeout(beginnerHintTimer);beginnerHintTimer=null}}
+function showBeginnerHint(title,message,duration=4800,broadcast=true,key='general'){
+ if(!beginnerGuideEnabled)return false;
+ const now=Date.now();if(key&&beginnerHintLastShown[key]&&now-beginnerHintLastShown[key]<7000)return false;
+ if(key)beginnerHintLastShown[key]=now;
+ const box=$('beginnerHint');if(!box)return false;
+ $('beginnerHintTitle').textContent=title;$('beginnerHintText').textContent=message;box.classList.remove('hidden');
+ if(beginnerHintTimer)clearTimeout(beginnerHintTimer);
+ beginnerHintTimer=setTimeout(()=>{box.classList.add('hidden');beginnerHintTimer=null},duration);
+ if(broadcast&&onlineMode&&onlineRole==='host')sendNet({type:'guideHint',title,message,key});
+ return true;
+}
+function setBeginnerGuide(enabled,persist=true){beginnerGuideEnabled=!!enabled;if(persist){try{localStorage.setItem('spinClashBeginnerGuide',beginnerGuideEnabled?'1':'0')}catch{}}if(!beginnerGuideEnabled)hideBeginnerHint()}
+function beginnerFinishExplanation(reason){const value=String(reason||'');if(value.includes('BURST'))return '버스트피니시: 버스트 게이지가 100%에 도달해 베이가 분리되며 패배했어.';if(value.includes('OVER FINISH'))return '오버피니시: 베이가 경기장 옆 OVER 홀을 통과해 경기장 밖으로 빠져나갔어.';if(value.includes('RING OUT'))return '링 아웃: 베이가 경기장 바깥 경계까지 밀려나 이탈했어. 가장자리에서 안쪽으로 방향을 바꿔 봐.';if(value.includes('STAMINA ZERO'))return '스태미나 제로: 회전력이 모두 소진됐어. 발사할 때 런처를 더 길게 당기면 시작 스태미나가 높아져.';if(value.includes('TIME UP'))return '시간 종료: 2분이 끝나 남은 스태미나를 먼저 비교하고, 차이가 거의 없으면 버스트 게이지로 승패를 판정했어.';return '상대의 공격과 경기장 위치, 남은 스태미나와 버스트 게이지를 함께 확인해 봐.'}
 // First-visit tutorial. It can be replayed at any time from the lobby.
 const tutorialSteps=[
  {icon:'⚙️',title:'나만의 팽이 만들기',text:'플레이어 1과 플레이어 2가 각각 사용할 팽이를 준비해. 기본 팽이가 이미 장착되어 있으니 바로 시작해도 돼.',items:['각 플레이어 카드에서 팽이 조립하기를 눌러.','레이어·디스크·드라이버 카드를 눌러 장착하거나 길게 눌러 드래그해.','어택형·디펜스형·밸런스형·스태미나형은 서로 다른 전투 특성을 가져.']},
  {icon:'🎯',title:'베이와 부품 수집하기',text:'새로운 팽이와 장비를 모으면 조합을 바꾸고 플레이 스타일을 넓힐 수 있어.',items:['베이 랜덤 부스터는 완성된 베이 세트를, 파츠 뽑기는 개별 부품을 얻는 기능이야.','부스터의 확률은 남아 있는 미보유 베이를 기준으로 표시돼. 등급 안에서는 미보유 베이 중 하나를 균등하게 뽑아.','도감에서 수집 현황을 확인하고, 원하는 베이는 상점의 확정권으로 선택할 수 있어.']},
- {icon:'🏟️',title:'대전 모드 선택하기',text:'한 기기 2인 대전, CPU 도전, 온라인 대전 중에서 골라.',items:['CPU 도전은 난이도를 선택해 혼자 연습하고 연승 기록을 쌓는 모드야.','온라인 대전은 각자 다른 기기에서 같은 HTTPS 게임 주소를 열고 방 코드로 연결해.','대전은 2분 동안 진행되며 경기장 종류에 따라 중앙 점령 등 추가 요소가 등장할 수 있어.']},
- {icon:'🕹️',title:'발사하고 승부하기',text:'런처 줄을 당겨 발사하고 조이스틱으로 이동해.',items:['줄을 더 길게 당길수록 시작 스태미나가 높아져.','조이스틱을 한 방향으로 3초간 유지하면 원형 네온 게이지가 충전돼. 완충 후 1초가 지나면 게이지가 3초 동안 줄어들고, 이 시간 동안 방향을 조작하면 자동으로 부스트가 발동해.','신화 베이는 전투 중 고유 능력 버튼을 한 번 사용할 수 있어.','뱀파이어는 약한 발사일수록 접촉 시 상대의 스태미나를 더 많이 흡수해.']}
-];
+ {icon:'🏟️',title:'대전 모드와 경기장',text:'한 기기 2인 대전, CPU 도전, 온라인 대전 중에서 골라. 경기장은 대전마다 달라질 수 있어.',items:['CPU 도전은 난이도를 선택해 혼자 연습할 수 있어.','온라인 대전은 방 코드로 친구와 연결해.','경기장 옆의 OVER 홀은 특별한 탈출 지점이야. 이중 스타디움은 위층과 아래층으로 구성돼.']},
+ {icon:'🕹️',title:'발사와 기본 조작',text:'런처를 당겨 발사하고 조이스틱으로 베이를 움직여.',items:['런처를 더 길게 당길수록 시작 스태미나가 높아져.','조이스틱으로 이동해 상대 베이와 충돌시켜.','한 방향을 3초간 유지하면 원형 게이지가 충전돼. 1초 대기 후 3초 동안 방향을 조작하면 자동으로 부스트가 발동해.','신화 베이는 전투 중 고유 능력 버튼을 한 번 사용할 수 있어.']},
+ {icon:'🎯',title:'중앙차지',text:'스타디움 중앙의 표시된 구역 안에서 3초간 버티면 중앙차지를 획득해.',items:['중앙차지는 한 경기에서 한 번만 성공할 수 있어.','중앙차지를 획득한 베이는 경기 종료까지 중앙에 고정돼.','HUD의 CENTER CLAIM 진행 막대로 남은 시간을 확인해.']},
+ {icon:'🌀',title:'오버피니시와 이중 스타디움',text:'스타디움 양옆의 OVER 홀을 통과하면 경기장 밖으로 빠져나가 오버피니시가 발생해.',items:['일반 스타디움에서는 OVER 홀을 통과하면 바로 패배해.','이중 스타디움은 위층에서 OVER 홀을 통과하면 아래층으로 이동해.','아래층에서도 OVER 홀을 통과하면 오버피니시로 패배해.']},
+ {icon:'⚡',title:'버스트피니시와 저속피니시',text:'버스트 게이지와 두 베이의 회전 방향·스태미나 차이를 함께 살펴봐.',items:['충돌 등으로 버스트 게이지가 100%에 도달하면 버스트피니시로 패배해.','저속피니시는 좌회전 베이와 우회전 베이가 부딪힐 때만 발동할 수 있어.','스태미나 차이가 충분히 크고 낮은 쪽의 스태미나가 낮으면, 스태미나가 높은 베이의 버스트 게이지가 크게 올라가. 같은 회전 방향끼리는 발동하지 않아.']}
+]
 let tutorialIndex=0;
 function renderTutorialStep(){
  const step=tutorialSteps[tutorialIndex];if(!step)return;
@@ -2171,7 +2211,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tutorialDialog'
 // Persist an updated coin total and keep modal interactions safe.
 updateCoins();refreshPatchCounts();renderBeyEquipOptions();renderLauncherEquipOptions();$('cpuProgress').textContent='CPU 도전 기록 · '+cpuWins+'승';playMusic('lobby');
 let tutorialAlreadySeen=false;try{tutorialAlreadySeen=localStorage.getItem('spinClashTutorialSeen')==='1'}catch{}
-if(!tutorialAlreadySeen)requestAnimationFrame(()=>openTutorial());
+if(beginnerGuideEnabled&&!tutorialAlreadySeen)requestAnimationFrame(()=>openTutorial());
 
 // Settings gate and independent admin test room.
 function applyAppTheme(theme,persist=true){
@@ -2183,7 +2223,7 @@ function applyAppTheme(theme,persist=true){
  if(persist){try{localStorage.setItem('spinClashTheme',next)}catch{}}
 }
 function openSettings(){
- $('adminPassword').value='';$('adminLoginStatus').textContent='';
+ $('adminPassword').value='';$('adminLoginStatus').textContent='';$('beginnerGuideToggle').checked=beginnerGuideEnabled;
  $('settingsDialog').classList.remove('hidden');
 }
 function enterAdminRoom(){
@@ -2293,6 +2333,8 @@ function renderAdminRoom(){
 
 $('settingsBtn').onclick=()=>openSettings();
 document.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.addEventListener('click',()=>applyAppTheme(btn.dataset.themeChoice,true)));
+$('beginnerGuideToggle').checked=beginnerGuideEnabled;
+$('beginnerGuideToggle').addEventListener('change',e=>setBeginnerGuide(e.target.checked,true));
 applyAppTheme((()=>{try{return localStorage.getItem('spinClashTheme')||'dark'}catch{return 'dark'}})(),false);
 $('closeSettings').onclick=()=>$('settingsDialog').classList.add('hidden');
 $('adminLogin').onclick=adminLogin;
