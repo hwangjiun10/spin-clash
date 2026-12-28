@@ -737,9 +737,10 @@ html[data-theme="light"] .online-prep-footnote{color:#667d94}
 <!-- Settings / Admin access -->
 <div class="overlay hidden" id="settingsDialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
  <div class="dialog settings-dialog">
-  <div class="dialog-head"><div><h2 id="settingsTitle">설정</h2><p>게임 전체 배경 테마를 바꾸거나 관리자 비밀번호로 콘텐츠를 해제할 수 있어.</p></div><button class="x-btn" id="closeSettings">닫기 ✕</button></div>
-  <section class="theme-setting" aria-label="게임 화면 모드"><b>게임 화면 모드</b><div class="theme-choice-row"><button type="button" id="themeDark" class="theme-choice" data-theme-choice="dark">🌙 다크모드</button><button type="button" id="themeLight" class="theme-choice" data-theme-choice="light">☀️ 화이트모드</button></div></section>
-<section class="theme-setting beginner-setting" aria-label="초보자 가이드 설정"><label class="beginner-setting-row" for="beginnerGuideToggle"><span><b>초보자 가이드</b><small>전투 중 조작·중앙차지·피니시 규칙을 상황에 맞게 안내해.</small></span><input id="beginnerGuideToggle" type="checkbox" checked></label></section>
+  <div class="dialog-head"><div><h2 id="settingsTitle">설정</h2><p>초보자 가이드, 게임 화면 모드 및 관리자 설정을 변경할 수 있어.</p></div><button class="x-btn" id="closeSettings">닫기 ✕</button></div>
+  <section class="theme-setting beginner-setting" aria-label="초보자 가이드 설정"><label class="beginner-setting-row" for="beginnerGuideToggle"><span><b>초보자 가이드</b><small>전투 중 조작·중앙차지·피니시 규칙을 상황에 맞게 안내해.</small></span><input id="beginnerGuideToggle" type="checkbox" checked></label></section>
+<section class="theme-setting" aria-label="게임 화면 모드"><b>게임 화면 모드</b><div class="theme-choice-row"><button type="button" id="themeDark" class="theme-choice" data-theme-choice="dark">🌙 다크모드</button><button type="button" id="themeLight" class="theme-choice" data-theme-choice="light">☀️ 화이트모드</button></div></section>
+
   <label for="adminPassword" style="display:block;color:#aebfda;font-size:10px;font-weight:900;margin-top:16px">ADMIN PASSWORD</label>
   <input id="adminPassword" class="admin-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="관리자 비밀번호">
   <div class="admin-status" id="adminLoginStatus" aria-live="polite"></div>
