@@ -1197,6 +1197,22 @@ sticks.forEach((s,i)=>{s.el.addEventListener('pointerdown',e=>{e.preventDefault(
 $('skill1').onclick=()=>useBeyAbility(0);$('skill2').onclick=()=>{if(onlineRole==='guest')sendNet({type:'skill',player:1});else useBeyAbility(1)};
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key==='Escape'&&state==='fight')$('pauseBtn').click()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function getInput(i){let x=sticks[i].x,y=sticks[i].y;if(i===0){x+=(keys.d?1:0)-(keys.a?1:0);y+=(keys.s?1:0)-(keys.w?1:0)}else{x+=(keys.arrowright?1:0)-(keys.arrowleft?1:0);y+=(keys.arrowdown?1:0)-(keys.arrowup?1:0)}const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return{x,y}}
+// Authoritative input routing: local controls, remote guest, or CPU.
+function inputFor(i){
+ if(i===1&&onlineRole==='host'){
+  const x=Number(remoteInput.x)||0,y=Number(remoteInput.y)||0,l=Math.max(1,Math.hypot(x,y));
+  return {x:x/l,y:y/l};
+ }
+ if(i===1&&cpuMode){
+  const me=tops[1],target=tops[0];
+  if(!me||!target)return {x:0,y:0};
+  const dx=target.x-me.x,dy=target.y-me.y,d=Math.hypot(dx,dy)||1;
+  const wobble=Math.sin(elapsed*1.7)*(cpuDifficulty==='hard'?.12:cpuDifficulty==='normal'?.3:.5);
+  const x=dx/d-dy/d*wobble,y=dy/d+dx/d*wobble,l=Math.max(1,Math.hypot(x,y));
+  return {x:x/l,y:y/l};
+ }
+ return getInput(i);
+}
 const BOOST_CHARGE_SECONDS=3,BOOST_READY_DELAY=1,BOOST_WINDOW_SECONDS=3,BOOST_DIRECTION_DOT=.90,BOOST_MIN_DIRECTION=.72;
 function updateBoostCharge(t,inp,dt,i){
  const magnitude=Math.hypot(inp.x,inp.y),hasDirection=magnitude>=BOOST_MIN_DIRECTION&&!t.centerLocked;
