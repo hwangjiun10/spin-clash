@@ -1631,6 +1631,120 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    else{g.moveTo(-U*.20,-U*.36);g.bezierCurveTo(-U*.40,-U*.65,-U*.17,-U*.97,U*.07,-U*.94);g.bezierCurveTo(U*.24,-U*.92,U*.35,-U*.77,U*.31,-U*.62);g.bezierCurveTo(U*.27,-U*.47,U*.12,-U*.40,U*.04,-U*.34);g.bezierCurveTo(-U*.03,-U*.28,-U*.12,-U*.29,-U*.20,-U*.36);}
    g.closePath();g.save();g.shadowColor='#030a17';g.shadowBlur=U*.065;g.shadowOffsetY=U*.035;g.fillStyle='#071222';g.fill();g.restore();const fin=g.createLinearGradient(-U*.16,-U*.96,U*.23,-U*.28);fin.addColorStop(0,'#fff');fin.addColorStop(.14,layer.color);fin.addColorStop(.62,layer.dark);fin.addColorStop(1,'#172033');g.fillStyle=fin;g.fill();g.lineWidth=U*.03;g.strokeStyle=rim;g.stroke();g.beginPath();g.moveTo(-U*.10,-U*.43);g.bezierCurveTo(-U*.18,-U*.61,-U*.12,-U*.80,U*.04,-U*.88);g.strokeStyle='#ffffffc9';g.lineWidth=U*.025;g.stroke();g.restore();}
  }
+ // Mythic signature ornamentation: four separate silhouettes and material palettes.
+ if(tier>=4){
+  function mythicGem(x,y,r,outer,inner){
+   const gem=g.createRadialGradient(-r*.34,-r*.42,r*.04,0,0,r*1.25);
+   gem.addColorStop(0,'#ffffff');gem.addColorStop(.20,inner);gem.addColorStop(.72,outer);gem.addColorStop(1,'#091322');
+   g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=gem;g.shadowColor=outer;g.shadowBlur=U*.075;g.fill();g.shadowBlur=0;
+   g.lineWidth=U*.014;g.strokeStyle='#fff2dc';g.stroke();
+   g.beginPath();g.arc(x-r*.25,y-r*.27,r*.20,0,Math.PI*2);g.fillStyle='#ffffffc9';g.fill();
+  }
+  if(beyId==='dragon'){
+   // Keep the perimeter-wrapping swords; add only restrained ruby/sapphire hardware.
+   g.beginPath();g.arc(0,0,U*.755,0,Math.PI*2);g.strokeStyle='#162c58';g.lineWidth=U*.075;g.stroke();
+   g.beginPath();g.arc(0,0,U*.755,0,Math.PI*2);g.strokeStyle='#719bd2';g.lineWidth=U*.018;g.stroke();
+   for(let k=0;k<8;k++){
+    const an=k*Math.PI/4,x=Math.cos(an)*U*.755,y=Math.sin(an)*U*.755;
+    mythicGem(x,y,U*.038,k%2?'#2369b5':'#a52c58',k%2?'#9bd7ff':'#ffb3ce');
+   }
+   // A small forged guard and jewel at each sword root, no creature/face motifs.
+   for(let k=0;k<2;k++){
+    g.save();g.rotate(k*Math.PI);
+    g.translate(-U*.43,-U*.69);
+    g.beginPath();g.moveTo(-U*.13,-U*.055);g.quadraticCurveTo(0,-U*.14,U*.15,-U*.04);
+    g.quadraticCurveTo(U*.10,U*.055,0,U*.025);g.quadraticCurveTo(-U*.08,U*.07,-U*.13,-U*.055);
+    g.fillStyle='#55284f';g.fill();g.lineWidth=U*.018;g.strokeStyle='#9dbde9';g.stroke();
+    mythicGem(0,0,U*.045,'#a82f61','#f6b4ce');
+    g.restore();
+   }
+  }else if(beyId==='monster'){
+   // Three crimson claw gauntlets, each built as a raised armor cuff with garnet inlays.
+   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#310f26';g.lineWidth=U*.105;g.stroke();
+   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#ff9a9a';g.lineWidth=U*.018;g.stroke();
+   for(let k=0;k<3;k++){
+    g.save();g.rotate(phase+k*Math.PI*2/3);
+    g.translate(0,-U*.70);
+    g.save();g.translate(0,U*.032);
+    g.beginPath();g.moveTo(-U*.19,U*.115);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.17);
+    g.quadraticCurveTo(0,-U*.235,U*.12,-U*.17);g.quadraticCurveTo(U*.23,-U*.02,U*.19,U*.115);
+    g.quadraticCurveTo(0,U*.20,-U*.19,U*.115);g.fillStyle='#170d21';g.shadowColor='#090611';g.shadowBlur=U*.06;g.fill();g.restore();
+    g.beginPath();g.moveTo(-U*.19,U*.105);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.17);
+    g.quadraticCurveTo(0,-U*.235,U*.12,-U*.17);g.quadraticCurveTo(U*.23,-U*.02,U*.19,U*.105);
+    g.quadraticCurveTo(0,U*.19,-U*.19,U*.105);
+    const armor=g.createLinearGradient(-U*.18,-U*.18,U*.18,U*.18);
+    armor.addColorStop(0,'#ff9696');armor.addColorStop(.25,'#db3d52');armor.addColorStop(.70,'#8b1839');armor.addColorStop(1,'#34152f');
+    g.fillStyle=armor;g.fill();g.lineWidth=U*.025;g.strokeStyle='#ffb0a5';g.stroke();
+    g.beginPath();g.moveTo(-U*.11,-U*.09);g.quadraticCurveTo(0,-U*.16,U*.11,-U*.09);
+    g.strokeStyle='#ffd2b6';g.lineWidth=U*.018;g.stroke();
+    mythicGem(0,U*.015,U*.052,'#81152f','#ffb1a7');
+    g.restore();
+   }
+   // Deep ruby ring makes the central core feel heavier and more precious.
+   g.beginPath();g.arc(0,0,U*.56,0,Math.PI*2);g.strokeStyle='#3a1029';g.lineWidth=U*.075;g.stroke();
+   g.beginPath();g.arc(0,0,U*.56,0,Math.PI*2);g.strokeStyle='#f07880';g.lineWidth=U*.018;g.stroke();
+  }else if(beyId==='phoenix'){
+   // Six layered feather vanes with gold quills and a bright solar halo.
+   g.save();g.shadowColor='#ffb82f';g.shadowBlur=U*.15;
+   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#85400f';g.lineWidth=U*.11;g.stroke();
+   g.beginPath();g.arc(0,0,U*.865,0,Math.PI*2);g.strokeStyle='#ffe9a0';g.lineWidth=U*.026;g.stroke();
+   g.restore();
+   for(let k=0;k<6;k++){
+    g.save();g.rotate(phase+k*Math.PI/3);
+    // Overlay a second, shorter feather plate on each original plume.
+    g.save();g.translate(0,U*.026);
+    g.beginPath();g.moveTo(-U*.085,-U*.43);
+    g.bezierCurveTo(-U*.16,-U*.54,-U*.12,-U*.72,U*.01,-U*.86);
+    g.bezierCurveTo(U*.12,-U*.74,U*.16,-U*.55,U*.085,-U*.43);
+    g.quadraticCurveTo(0,-U*.38,-U*.085,-U*.43);
+    g.fillStyle='#7d350d';g.fill();g.restore();
+    g.beginPath();g.moveTo(-U*.085,-U*.43);
+    g.bezierCurveTo(-U*.16,-U*.54,-U*.12,-U*.72,U*.01,-U*.86);
+    g.bezierCurveTo(U*.12,-U*.74,U*.16,-U*.55,U*.085,-U*.43);
+    g.quadraticCurveTo(0,-U*.38,-U*.085,-U*.43);
+    const feather=g.createLinearGradient(-U*.08,-U*.85,U*.08,-U*.42);
+    feather.addColorStop(0,'#fff6bb');feather.addColorStop(.25,'#ffd34d');feather.addColorStop(.68,'#e98b18');feather.addColorStop(1,'#8d3b12');
+    g.fillStyle=feather;g.fill();g.lineWidth=U*.018;g.strokeStyle='#fff0b0';g.stroke();
+    g.beginPath();g.moveTo(0,-U*.48);g.quadraticCurveTo(U*.025,-U*.66,U*.01,-U*.82);
+    g.strokeStyle='#fff8d7';g.lineWidth=U*.024;g.stroke();
+    g.restore();
+    mythicGem(Math.cos(phase+k*Math.PI/3)*U*.80,Math.sin(phase+k*Math.PI/3)*U*.80,U*.038,'#c66a13','#fff0a0');
+   }
+   // A solar center medallion peeks around the standard driver hub.
+   g.beginPath();g.arc(0,0,U*.48,0,Math.PI*2);g.strokeStyle='#7c3c10';g.lineWidth=U*.075;g.stroke();
+   g.beginPath();g.arc(0,0,U*.48,0,Math.PI*2);g.strokeStyle='#fff0a6';g.lineWidth=U*.022;g.stroke();
+  }else if(beyId==='tiger'){
+   // Four green armour pauldrons with layered jade faces and dark tiger-stripe channels.
+   g.beginPath();g.arc(0,0,U*.87,0,Math.PI*2);g.strokeStyle='#102f27';g.lineWidth=U*.11;g.stroke();
+   g.beginPath();g.arc(0,0,U*.87,0,Math.PI*2);g.strokeStyle='#a8f0b7';g.lineWidth=U*.02;g.stroke();
+   for(let k=0;k<4;k++){
+    g.save();g.rotate(phase+k*Math.PI/2);
+    g.translate(0,-U*.70);
+    g.save();g.translate(0,U*.035);
+    g.beginPath();g.moveTo(-U*.18,U*.10);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.18);
+    g.quadraticCurveTo(0,-U*.25,U*.12,-U*.18);g.quadraticCurveTo(U*.23,-U*.02,U*.18,U*.10);
+    g.quadraticCurveTo(0,U*.19,-U*.18,U*.10);g.fillStyle='#071b19';g.fill();g.restore();
+    g.beginPath();g.moveTo(-U*.18,U*.10);g.quadraticCurveTo(-U*.23,-U*.02,-U*.12,-U*.18);
+    g.quadraticCurveTo(0,-U*.25,U*.12,-U*.18);g.quadraticCurveTo(U*.23,-U*.02,U*.18,U*.10);
+    g.quadraticCurveTo(0,U*.19,-U*.18,U*.10);
+    const jade=g.createLinearGradient(-U*.16,-U*.19,U*.18,U*.16);
+    jade.addColorStop(0,'#d7ffd5');jade.addColorStop(.25,'#4fd68d');jade.addColorStop(.68,'#168151');jade.addColorStop(1,'#093f36');
+    g.fillStyle=jade;g.fill();g.lineWidth=U*.026;g.strokeStyle='#c4ffd1';g.stroke();
+    // Two bold dark stripes instead of many thin decorative lines.
+    g.beginPath();g.moveTo(-U*.12,-U*.08);g.quadraticCurveTo(-U*.01,-U*.16,U*.085,-U*.10);
+    g.moveTo(-U*.105,U*.005);g.quadraticCurveTo(0,-U*.06,U*.12,U*.005);
+    g.strokeStyle='#0a3528';g.lineWidth=U*.038;g.stroke();
+    mythicGem(0,U*.07,U*.047,'#0b6d4b','#d8ffe1');
+    g.restore();
+   }
+   // Emerald eyes form a compact tiger-mask accent near the central ring.
+   for(let side of [-1,1]){
+    mythicGem(side*U*.19,-U*.49,U*.043,'#0a784d','#dcffe0');
+   }
+   g.beginPath();g.moveTo(-U*.08,-U*.43);g.quadraticCurveTo(0,-U*.34,U*.08,-U*.43);
+   g.strokeStyle='#baffc9';g.lineWidth=U*.026;g.stroke();
+  }
+ }
  // Epic gets layered engravings; legendary gets armor crowns; mythic gets luminous jewelwork.
  if(tier>=1){g.beginPath();g.arc(0,0,U*.83,0,Math.PI*2);g.strokeStyle=layer.color;g.lineWidth=U*.024;g.stroke();}
  if(tier>=2){
