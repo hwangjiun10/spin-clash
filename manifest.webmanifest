@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "SPIN CLASH — 2 Minute Top Battle",
+  "short_name": "SPIN CLASH",
+  "description": "나만의 베이를 조립하고 친구와 대결하는 2인용 팽이 배틀 게임",
+  "lang": "ko-KR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#080d1a",
+  "theme_color": "#080d1a",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
