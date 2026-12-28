@@ -1276,6 +1276,87 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  if(diskTier>=2){g.save();g.rotate((ds%360)*Math.PI/180);g.strokeStyle=diskTier>=4?'#fff3bf':'#ffffff99';g.lineWidth=scale*.018;for(let k=0;k<seg;k++){g.rotate(Math.PI*2/seg);g.beginPath();g.moveTo(0,-scale*.29);g.lineTo(0,-scale*.40);g.stroke()}g.restore()}
  if(diskTier>=3){g.save();g.shadowColor=disk.color;g.shadowBlur=scale*.25;g.strokeStyle=diskTier===4?'#ffe1f5':'#fff0c8';g.lineWidth=scale*.025;g.beginPath();for(let k=0;k<seg;k++){const a=k*Math.PI*2/seg;const x=Math.cos(a)*scale*.80,y=Math.sin(a)*scale*.80;k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.stroke();g.restore()}
  g.restore();
+ // Restore original curved layer artwork for mythic Beys only.
+ if(tier===4){
+ // LAYER: sculpted radial fins with rounded swept tips and machined channels.
+ // No triangular teeth: every blade is built from smooth Bezier curves.
+ const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
+ g.save();
+ const layerBase=g.createRadialGradient(-scale*.18,-scale*.20,scale*.08,0,0,scale*.88);
+ layerBase.addColorStop(0,layer.color);layerBase.addColorStop(.68,layer.dark);layerBase.addColorStop(1,'#111827');
+ g.beginPath();g.arc(0,0,scale*.835,0,Math.PI*2);g.fillStyle=layerBase;g.fill();
+ g.lineWidth=scale*.045;g.strokeStyle=tier>=3?'#fff0c8':'#dceaf4';g.stroke();
+ for(let k=0;k<blades;k++){
+  g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);
+  g.beginPath();
+  if(profile===0){
+   g.moveTo(-scale*.17,-scale*.34);
+   g.bezierCurveTo(-scale*.39,-scale*.56,-scale*.30,-scale*.87,-scale*.05,-scale*.97);
+   g.bezierCurveTo(scale*.12,-scale*1.02,scale*.31,-scale*.86,scale*.34,-scale*.68);
+   g.bezierCurveTo(scale*.38,-scale*.49,scale*.27,-scale*.37,scale*.15,-scale*.30);
+   g.bezierCurveTo(scale*.01,-scale*.23,-scale*.09,-scale*.27,-scale*.17,-scale*.34);
+  }else if(profile===1){
+   g.moveTo(-scale*.19,-scale*.36);
+   g.bezierCurveTo(-scale*.31,-scale*.59,-scale*.23,-scale*.86,scale*.02,-scale*.96);
+   g.bezierCurveTo(scale*.24,-scale*1.02,scale*.43,-scale*.76,scale*.32,-scale*.56);
+   g.bezierCurveTo(scale*.25,-scale*.42,scale*.12,-scale*.31,-scale*.19,-scale*.36);
+  }else if(profile===2){
+   g.moveTo(-scale*.20,-scale*.34);
+   g.bezierCurveTo(-scale*.42,-scale*.52,-scale*.34,-scale*.86,-scale*.10,-scale*.95);
+   g.bezierCurveTo(scale*.08,-scale*1.02,scale*.21,-scale*.91,scale*.29,-scale*.76);
+   g.bezierCurveTo(scale*.39,-scale*.57,scale*.32,-scale*.39,scale*.12,-scale*.29);
+   g.bezierCurveTo(scale*.00,-scale*.23,-scale*.11,-scale*.27,-scale*.20,-scale*.34);
+  }else{
+   g.moveTo(-scale*.20,-scale*.36);
+   g.bezierCurveTo(-scale*.40,-scale*.65,-scale*.17,-scale*.97,scale*.07,-scale*.94);
+   g.bezierCurveTo(scale*.24,-scale*.92,scale*.35,-scale*.77,scale*.31,-scale*.62);
+   g.bezierCurveTo(scale*.27,-scale*.47,scale*.12,-scale*.40,scale*.04,-scale*.34);
+   g.bezierCurveTo(-scale*.03,-scale*.28,-scale*.12,-scale*.29,-scale*.20,-scale*.36);
+  }
+  g.closePath();
+  const fin=g.createLinearGradient(-scale*.16,-scale*.96,scale*.23,-scale*.28);
+  fin.addColorStop(0,'#ffffff');fin.addColorStop(.14,layer.color);fin.addColorStop(.62,layer.dark);fin.addColorStop(1,'#172033');
+  g.fillStyle=fin;g.shadowColor=tier>=2?layer.color:'transparent';g.shadowBlur=tier>=3?scale*.16:0;g.fill();
+  g.lineWidth=scale*(.026+tier*.004);g.strokeStyle=tier>=3?'#fff0c8':'#e8f4ffcf';g.stroke();
+  // Raised polished ridge following the blade's curve.
+  g.beginPath();g.moveTo(-scale*.105,-scale*.43);
+  g.bezierCurveTo(-scale*.18,-scale*.61,-scale*.12,-scale*.80,scale*.04,-scale*.88);
+  g.bezierCurveTo(scale*.16,-scale*.93,scale*.24,-scale*.78,scale*.25,-scale*.66);
+  g.strokeStyle=tier>=3?'#fff3cf':'#ffffffb8';g.lineWidth=scale*.025;g.stroke();
+  // A darker inset groove creates the machined, layered-metal look.
+  g.beginPath();g.moveTo(scale*.02,-scale*.43);
+  g.bezierCurveTo(scale*.17,-scale*.53,scale*.23,-scale*.65,scale*.19,-scale*.76);
+  g.strokeStyle=layer.dark;g.lineWidth=scale*.032;g.stroke();
+  if(tier>=2){
+   g.beginPath();g.arc(scale*.27,-scale*.58,scale*.027,0,Math.PI*2);
+   g.fillStyle=tier===4?'#fff0fd':tier===3?'#ffe4a6':'#e7d6ff';g.fill();
+   g.strokeStyle=layer.dark;g.lineWidth=scale*.012;g.stroke();
+  }
+  g.restore();
+ }
+ // Concentric precision rings make the layer read as a machined metal component.
+ g.beginPath();g.arc(0,0,scale*.86,0,Math.PI*2);g.lineWidth=scale*.025;g.strokeStyle=layer.color;g.stroke();
+ g.beginPath();g.arc(0,0,scale*.73,0,Math.PI*2);g.lineWidth=scale*.018;g.strokeStyle='#ffffff70';g.stroke();
+ if(tier>=1){
+  g.beginPath();g.arc(0,0,scale*.64,0,Math.PI*2);g.lineWidth=scale*.019;
+  g.strokeStyle=tier>=3?'#fff0c8':'#ffffffa8';g.stroke();
+ }
+ if(tier>=2){
+  const rivets=tier===2?4:tier===3?6:8;
+  for(let k=0;k<rivets;k++){
+   const a=k*Math.PI*2/rivets+(ls%9)*.03,x=Math.cos(a)*scale*.86,y=Math.sin(a)*scale*.86;
+   g.beginPath();g.arc(x,y,scale*(tier===4?.042:.032),0,Math.PI*2);
+   g.fillStyle=tier===4?'#fff0fd':tier===3?'#ffe4a6':'#f3ddff';g.fill();
+   g.strokeStyle=layer.dark;g.lineWidth=scale*.016;g.stroke();
+  }
+ }
+ if(tier===4){
+  g.globalAlpha=.78;g.strokeStyle='#ffb7ed';g.lineWidth=scale*.018;
+  for(let k=0;k<12;k++){g.save();g.rotate(k*Math.PI/6);g.beginPath();g.moveTo(0,-scale*.98);g.lineTo(0,-scale*1.055);g.stroke();g.restore()}
+ }
+ g.restore();
+
+ }else{
  // LAYER: distinct top silhouettes based on the individual Bey names and motifs.
  const beyId=layer.beyId||'';
  const styles={
@@ -1767,6 +1848,8 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  g.beginPath();g.arc(0,0,U*.32,0,Math.PI*2);g.strokeStyle=layerAccent;g.lineWidth=U*.022;g.stroke();
  g.beginPath();g.arc(-U*.085,-U*.095,U*.105,0,Math.PI*2);g.fillStyle='#ffffffa8';g.fill();
  g.restore();
+
+ }
  // DRIVER: the centre is not a generic dot; each driver class has a distinct contact profile.
  const rt=Math.max(4,Math.min(9,driver.shape));g.save();
  g.beginPath();g.arc(0,0,scale*.39,0,Math.PI*2);g.fillStyle=driver.dark;g.fill();g.lineWidth=scale*(.07+driverTier*.012);g.strokeStyle=driverTier>=3?'#fff0bd':'#e9f8ff';g.stroke();
