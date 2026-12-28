@@ -1188,7 +1188,7 @@ function getInput(i){let x=sticks[i].x,y=sticks[i].y;if(i===0){x+=(keys.d?1:0)-(
 const BOOST_CHARGE_SECONDS=3,BOOST_USE_SECONDS=3,BOOST_DIRECTION_DOT=.90,BOOST_MIN_DIRECTION=.72;
 function updateBoostCharge(t,inp,dt,i){
  if(t.boostCharge>=1)return;
- if(t.boostConsumedUntilRelease){if(!inp.boost)return;t.boostChargeDirX=0;t.boostChargeDirY=0;return;}
+ if(t.boostConsumedUntilRelease){if(inp.boost)return;t.boostConsumedUntilRelease=false;}
  const magnitude=Math.hypot(inp.x,inp.y);
  if(t.centerLocked||magnitude<BOOST_MIN_DIRECTION){t.boostCharge=0;t.boostChargeDirX=0;t.boostChargeDirY=0;return;}
  const dx=inp.x/magnitude,dy=inp.y/magnitude;
