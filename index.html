@@ -2316,4 +2316,76 @@ document.addEventListener('keydown',e=>{
 })();
 </script>
 
+
+<script>
+/* Mythic restrained aura accents: additive only; original Bey silhouettes and parts remain untouched. */
+(function(){
+ const previous=drawAssembledTop;
+ const themes={
+  dragon:{color:'#9ceaff',glow:'#58d9ff',marks:4},
+  monster:{color:'#ffb1a5',glow:'#ff536c',marks:3},
+  phoenix:{color:'#ffe6a0',glow:'#ffb52e',marks:4},
+  tiger:{color:'#b9f7c5',glow:'#4ddc91',marks:4}
+ };
+ drawAssembledTop=function(g,layer,disk,driver,scale,angle,accent){
+  previous(g,layer,disk,driver,scale,angle,accent);
+  if(!layer||layer.rarity!=='mythic'||!Number.isFinite(scale)||scale<=0)return;
+  const id=layer.beyId;
+  const theme=themes[id];
+  if(!theme)return;
+  g.save();
+  g.rotate(angle);
+  g.scale(scale,scale);
+  g.globalAlpha=.64;
+  g.lineCap='round';
+  g.lineJoin='round';
+  g.strokeStyle=theme.color;
+  g.shadowColor=theme.glow;
+  g.shadowBlur=.055;
+  g.lineWidth=.012;
+  // Four short halo arcs sit just inside the existing rim; they do not alter its outline.
+  const offset=id==='phoenix'?-.18:id==='monster'?.10:id==='tiger'?.34:0;
+  for(let i=0;i<4;i++){
+   const a=i*Math.PI/2+offset;
+   g.beginPath();
+   g.arc(0,0,1.055,a+.12,a+.43);
+   g.stroke();
+  }
+  g.shadowBlur=.035;
+  if(id==='dragon'){
+   // Four tiny angular rune cuts, echoing the dragon's swept blade wings.
+   for(let i=0;i<4;i++){
+    g.save();g.rotate(i*Math.PI/2+Math.PI/4);
+    g.beginPath();g.moveTo(-.035,-1.005);g.lineTo(0,-1.045);g.lineTo(.035,-1.005);
+    g.moveTo(0,-1.04);g.lineTo(0,-.995);g.stroke();g.restore();
+   }
+  }else if(id==='monster'){
+   // Three small claw-like slash marks, separated from the existing triple-claw silhouette.
+   for(let i=0;i<3;i++){
+    g.save();g.rotate(i*Math.PI*2/3+.18);
+    g.beginPath();g.moveTo(-.028,-1.015);g.quadraticCurveTo(-.012,-1.045,.012,-1.065);
+    g.moveTo(.012,-1.012);g.lineTo(.044,-1.042);g.stroke();g.restore();
+   }
+  }else if(id==='phoenix'){
+   // Four fine feather glints, not extra feather plates.
+   for(let i=0;i<4;i++){
+    g.save();g.rotate(i*Math.PI/2+Math.PI/4);
+    g.beginPath();g.moveTo(0,-1.065);g.quadraticCurveTo(.035,-1.035,.012,-1.005);
+    g.moveTo(.006,-1.055);g.lineTo(-.018,-1.025);g.stroke();g.restore();
+   }
+  }else if(id==='tiger'){
+   // Four tiny triple-stripe engravings echo the tiger armour pattern.
+   for(let i=0;i<4;i++){
+    g.save();g.rotate(i*Math.PI/2);
+    for(let j=0;j<3;j++){
+     const x=(j-1)*.026;
+     g.beginPath();g.moveTo(x-.012,-1.065);g.lineTo(x+.012,-1.015);g.stroke();
+    }
+    g.restore();
+   }
+  }
+  g.restore();
+ };
+})();
+</script>
 </body></html>
