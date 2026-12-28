@@ -1273,6 +1273,7 @@ function tryCenterClaim(t,dt){if(centerClaimUsed||t.centerLocked)return;const in
 function updateNeonTrail(t,dt){if(!t.setType){t.trail=[];t.trailClock=0;return}t.trailClock+=dt;for(const point of t.trail)point.age+=dt; t.trail=t.trail.filter(point=>point.age<1.25);if(t.trailClock>=.026){t.trailClock=0;t.trail.push({x:t.x,y:t.y,age:0});if(t.trail.length>52)t.trail.shift()}}
 function collision(a,b,dt){if((a.floor||0)!==(b.floor||0))return;const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),min=.235;if(dist>=min||dist<.0001)return;const nx=dx/dist,ny=dy/dist,over=min-dist,lockA=!!a.centerLocked,lockB=!!b.centerLocked;if(lockA){b.x+=nx*over;b.y+=ny*over}else if(lockB){a.x-=nx*over;a.y-=ny*over}else{a.x-=nx*over*.5;a.y-=ny*over*.5;b.x+=nx*over*.5;b.y+=ny*over*.5;}
  const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rel>=-.03||contactCooldown>0)return;
+ const staminaBeforeA=a.stamina,staminaBeforeB=b.stamina;
  // Choose the striker from the velocities BEFORE the bounce reverses their direction.
  const incomingA=Math.max(0,a.vx*nx+a.vy*ny),incomingB=Math.max(0,-(b.vx*nx+b.vy*ny));
  const scoreA=incomingA*a.stats.mass*(a.stats.attack+4)*(a.boosting?1.2:1)*(a.beyId==='dragon'&&a.skillTime>0?1.45:1);
@@ -1284,21 +1285,25 @@ function collision(a,b,dt){if((a.floor||0)!==(b.floor||0))return;const dx=b.x-a.
  const defenderProtected=centerGuarded(defender);defender.stamina=Math.max(0,defender.stamina-staminaDamage*(defenderProtected?.5:1));addBurstDamage(defender,burstDamage);
  if(monsterGuard){defender.skillTime=0;defender.counterFlash=.9;addBurstDamage(attacker,Math.min(28,17+impact*.36));const counterDir=attacker===a?-1:1;attacker.vx+=nx*counterDir*.16;attacker.vy+=ny*counterDir*.16;playSfx('skill');}
  // Low-launch Vampire sets convert part of the opponent's stamina into their own.
- const vampire=a.beyId==='vampire'?a:b.beyId==='vampire'?b:null; if(vampire){const prey=vampire===a?b:a;const pullBonus=.65+(1-Math.max(0,Math.min(1,vampire.launchPower)))*2.0;const stolen=Math.min(prey.stamina,1.05*pullBonus);prey.stamina=Math.max(0,prey.stamina-stolen);vampire.stamina=Math.min(100,vampire.stamina+stolen*.72);vampire.spin=vampire.stamina/100;const vp=world(vampire);addBurst(vp.x,vp.y,'#a85bd4',5,.55);playSfx('vampire');}
+ const vampire=a.beyId==='vampire'?a:b.beyId==='vampire'?b:null; if(vampire){const prey=vampire===a?b:a;const pullBonus=.65+(1-Math.max(0,Math.min(1,vampire.launchPower)))*2.0;const stolen=Math.min(prey.stamina,.58*pullBonus);prey.stamina=Math.max(0,prey.stamina-stolen);vampire.stamina=Math.min(100,vampire.stamina+stolen*.58);vampire.spin=vampire.stamina/100;const vp=world(vampire);addBurst(vp.x,vp.y,'#a85bd4',5,.55);playSfx('vampire');}
  // Small recoil cost to the attacker; the center holder also takes only half stamina loss and no burst damage.
  attacker.stamina=Math.max(0,attacker.stamina-impact*.045*(centerGuarded(attacker)?.5:1)*spinMatchFactor);addBurstDamage(attacker,impact*.035*(sameSpin?.84:1));
  const push=impact*.006/(defender.stats.mass||1)*(defender.beyId==='tiger'&&defender.skillTime>0?.5:1);if(!defender.centerLocked){defender.vx+=nx*(attacker===a?1:-1)*push;defender.vy+=ny*(attacker===a?1:-1)*push;}
- // Low-speed finish: the impact still raises the faster top's burst risk,
- // but the slower top absorbs half of the stamina gap to prevent an easy finish.
- const fastTop=a.stamina>b.stamina?a:b,slowTop=fastTop===a?b:a,spinGap=(fastTop.stamina-slowTop.stamina)/100;
- if(slowTop.stamina<48&&spinGap>.36){
-  const staminaGap=fastTop.stamina-slowTop.stamina;
-  addBurstDamage(fastTop,Math.min(25,9+spinGap*24+impact*.12));fastTop.flash=.9;
-  const absorbed=staminaGap*.5;
-  fastTop.stamina=Math.max(0,fastTop.stamina-absorbed);
-  slowTop.stamina=Math.min(100,slowTop.stamina+absorbed);
-  fastTop.spin=fastTop.stamina/100;slowTop.spin=slowTop.stamina/100;
-  const receiverPos=world(slowTop);addBurst(receiverPos.x,receiverPos.y,colors[slowTop.id].glow,8,.55);
+ // Low-speed finish only triggers when the two tops rotate in opposite directions.
+ // The higher-stamina top takes burst risk based on the stamina gap; the lower top absorbs a smaller share on each contact.
+ const higherStaminaTop=staminaBeforeA>=staminaBeforeB?a:b,lowerStaminaTop=higherStaminaTop===a?b:a;
+ const staminaGap=Math.abs(staminaBeforeA-staminaBeforeB),spinGap=staminaGap/100;
+ if(!sameSpin&&lowerStaminaTop.stamina<48&&spinGap>.36){
+  if(!centerGuarded(higherStaminaTop)){
+   higherStaminaTop.burst=Math.max(higherStaminaTop.burst,Math.min(100,staminaGap));
+   higherStaminaTop.burstRecoverWait=2.6;
+  }
+  higherStaminaTop.flash=.9;
+  const absorbed=staminaGap*.15;
+  higherStaminaTop.stamina=Math.max(0,higherStaminaTop.stamina-absorbed);
+  lowerStaminaTop.stamina=Math.min(100,lowerStaminaTop.stamina+absorbed);
+  higherStaminaTop.spin=higherStaminaTop.stamina/100;lowerStaminaTop.spin=lowerStaminaTop.stamina/100;
+  const receiverPos=world(lowerStaminaTop);addBurst(receiverPos.x,receiverPos.y,colors[lowerStaminaTop.id].glow,8,.55);
  }
  defender.flash=1;attacker.flash=.3;contactCooldown=.28;shake=Math.min(13,shake+impact*.3);playSfx('hit',Math.min(1.4,.7+impact*.035));const pa=world(a),pb=world(b),px=(pa.x+pb.x)/2,py=(pa.y+pb.y)/2;addBurst(px,py,attacker.build?getPart(attacker.build.layer).color:colors[attacker.id].main,Math.floor(8+impact),.8+impact*.04);
 }
