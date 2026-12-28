@@ -1753,6 +1753,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  else if(!spec || tier===4){
   // Only unnamed custom builds use the generic radial silhouette.
   // Named non-mythic Beys keep their own sword, wing, shield, claw or other signature form.
+  const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
   for(let k=0;k<blades;k++){g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);g.beginPath();
    if(profile===0){g.moveTo(-U*.17,-U*.34);g.bezierCurveTo(-U*.39,-U*.56,-U*.30,-U*.87,-U*.05,-U*.97);g.bezierCurveTo(U*.12,-U*1.02,U*.31,-U*.86,U*.34,-U*.68);g.bezierCurveTo(U*.38,-U*.49,U*.27,-U*.37,U*.15,-U*.30);g.bezierCurveTo(U*.01,-U*.23,-U*.09,-U*.27,-U*.17,-U*.34);}
    else if(profile===1){g.moveTo(-U*.19,-U*.36);g.bezierCurveTo(-U*.31,-U*.59,-U*.23,-U*.86,U*.02,-U*.96);g.bezierCurveTo(U*.24,-U*1.02,U*.43,-U*.76,U*.32,-U*.56);g.bezierCurveTo(U*.25,-U*.42,U*.12,-U*.31,-U*.19,-U*.36);}
