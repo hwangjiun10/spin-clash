@@ -1368,7 +1368,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   ignis:['flameHook',4,.10],
   obelisk:['obelisk',4,.785],
   astrion:['starOrbit',5,.18],
-  vampire:['vampireFang',2,0],
+  vampire:['doubleBlade',2,0],
   selene:['moonCrescent',2,1.57],
   granite:['rockArmor',5,.13],
   atlas:['atlasShield',4,.785],
@@ -1378,7 +1378,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   chimera:['chimeraHead',3,0],
   aurora:['auroraRibbon',3,.12],
   griffin:['griffinWing',4,.10],
-  seraph:['angelFeather',6,.52],
+  seraph:['angelFeather',4,.52],
   leviathan:['seaSerpent',4,.04],
   chiron:['starBow',4,.78],
   bastion:['castleWall',4,.78],
@@ -1398,7 +1398,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   manta:['mantaWing',2,1.57],
   rhino:['rhinoHorn',1,-1.57],
   scarab:['scarabShell',4,.78],
-  caiman:['crocodileArmor',6,0],
+  caiman:['crocodileArmor',4,0],
   mastodon:['mastodonTusk',2,0],
   roc:['rocBeak',3,0],
   harpy:['harpyClaw',4,.08],
@@ -1410,14 +1410,14 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   zephyr:['windCrest',3,.12],
   pixie:['pixieWing',4,.785],
   clover:['cloverLeaf',4,.785],
-  iseulen:['waterDrop',6,.52],
-  kaf:['fishScale',6,0],
+  iseulen:['waterDrop',4,.52],
+  kaf:['fishScale',4,0],
   lagoon:['oceanWave',4,.785],
   shellion:['shellRidge',5,0],
   nautilus:['nautilusSpiral',1,0],
   badgerion:['badgerPlate',4,.785],
   boargon:['boarTusk',2,0],
-  kraken:['krakenTentacle',6,0],
+  kraken:['krakenTentacle',4,0],
   molga:['moleClaw',4,.785],
   bearok:['bearPaw',4,.785]
  };
@@ -1474,6 +1474,12 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
     g.moveTo(-U*.13,-U*.27);g.lineTo(-U*.25,-U*.55);g.lineTo(-U*.10,-U*.51);
     g.lineTo(0,-U*1.03);g.lineTo(U*.13,-U*.55);g.lineTo(U*.29,-U*.70);
     g.lineTo(U*.16,-U*.35);g.quadraticCurveTo(0,-U*.20,-U*.13,-U*.27);break;
+   case 'doubleBlade':
+    // A long, tapered metal blade; paired 180 degrees for a clear twin-sword silhouette.
+    g.moveTo(-U*.12,-U*.27);g.lineTo(-U*.21,-U*.52);
+    g.lineTo(-U*.10,-U*.72);g.lineTo(U*.015,-U*1.045);
+    g.lineTo(U*.17,-U*.73);g.lineTo(U*.13,-U*.51);
+    g.lineTo(U*.23,-U*.29);g.quadraticCurveTo(0,-U*.20,-U*.12,-U*.27);break;
    case 'vampireFang':case 'moonCrescent':
     g.moveTo(-U*.23,-U*.25);g.bezierCurveTo(-U*.48,-U*.53,-U*.30,-U*.94,U*.08,-U*1.0);
     g.bezierCurveTo(-U*.10,-U*.76,-U*.11,-U*.53,U*.20,-U*.34);g.quadraticCurveTo(0,-U*.18,-U*.23,-U*.25);break;
@@ -1616,10 +1622,6 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   g.lineWidth=U*.04;g.strokeStyle='#081321';g.stroke();g.lineWidth=tier>=3?U*.027:U*.018;g.strokeStyle=rim;g.stroke();
   g.beginPath();g.moveTo(-U*.08,-U*.36);g.bezierCurveTo(-U*.22,-U*.56,-U*.12,-U*.80,-U*.02,-U*.91);g.strokeStyle='#ffffffdb';g.lineWidth=U*.027;g.stroke();
   if(tier<4){g.beginPath();g.moveTo(U*.10,-U*.36);g.bezierCurveTo(U*.25,-U*.56,U*.22,-U*.73,U*.15,-U*.83);g.strokeStyle='#071321d9';g.lineWidth=U*.032;g.stroke();}
-  if(tier<4&&['dragon','cerberus','jackalSnout','rocBeak','rhinoHorn','lynxEar','tigerMask'].includes(f)){
-   g.beginPath();g.arc(U*.15,-U*.80,U*.027,0,Math.PI*2);g.fillStyle='#fff4d9';g.fill();
-   g.beginPath();g.arc(U*.15,-U*.80,U*.013,0,Math.PI*2);g.fillStyle='#101827';g.fill();
-  }
   if(['phoenix','feather','hookFeather','smallWing','hawkWing','griffinWing','falconBlade','harpyClaw','owlWing','pixieWing'].includes(f)){
    for(let j=0;j<(tier>=4?1:3);j++){g.beginPath();g.moveTo(-U*(.09+j*.02),-U*(.47+j*.07));g.quadraticCurveTo(U*(.03+j*.04),-U*(.65+j*.07),U*(.18+j*.03),-U*(.80+j*.03));g.strokeStyle=j===0?'#ffffffdc':rim;g.lineWidth=U*.018;g.stroke();}
   }
@@ -1643,9 +1645,6 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    g.beginPath();g.arc(0,-U*.68,U*.11,0,Math.PI*2);g.fillStyle='#ffffffdf';g.fill();g.beginPath();g.arc(0,-U*.68,U*.18,0,Math.PI*2);g.strokeStyle=rim;g.lineWidth=U*.02;g.stroke();
   }else if(['obelisk','minotaurMaze'].includes(f)){
    g.beginPath();g.moveTo(-U*.10,-U*.55);g.lineTo(U*.10,-U*.55);g.moveTo(-U*.10,-U*.72);g.lineTo(U*.10,-U*.72);g.strokeStyle='#ffffffce';g.lineWidth=U*.024;g.stroke();
-  }else if(tier<4&&['argosEye','owlWing','tigerMask'].includes(f)){
-   g.beginPath();g.arc(-U*.12,-U*.31,U*.035,0,Math.PI*2);g.arc(U*.12,-U*.31,U*.035,0,Math.PI*2);g.fillStyle='#fff4dc';g.fill();
-   g.beginPath();g.arc(-U*.12,-U*.31,U*.014,0,Math.PI*2);g.arc(U*.12,-U*.31,U*.014,0,Math.PI*2);g.fillStyle=layer.dark;g.fill();
   }
   if(tier>=2&&tier<4){
    g.beginPath();g.moveTo(-U*.12,-U*.47);g.quadraticCurveTo(U*.015,-U*.66,U*.13,-U*.78);
@@ -1751,8 +1750,9 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    g.restore();
   }
  }
- else{
-  const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
+ else if(!spec || tier===4){
+  // Only unnamed custom builds use the generic radial silhouette.
+  // Named non-mythic Beys keep their own sword, wing, shield, claw or other signature form.
   for(let k=0;k<blades;k++){g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);g.beginPath();
    if(profile===0){g.moveTo(-U*.17,-U*.34);g.bezierCurveTo(-U*.39,-U*.56,-U*.30,-U*.87,-U*.05,-U*.97);g.bezierCurveTo(U*.12,-U*1.02,U*.31,-U*.86,U*.34,-U*.68);g.bezierCurveTo(U*.38,-U*.49,U*.27,-U*.37,U*.15,-U*.30);g.bezierCurveTo(U*.01,-U*.23,-U*.09,-U*.27,-U*.17,-U*.34);}
    else if(profile===1){g.moveTo(-U*.19,-U*.36);g.bezierCurveTo(-U*.31,-U*.59,-U*.23,-U*.86,U*.02,-U*.96);g.bezierCurveTo(U*.24,-U*1.02,U*.43,-U*.76,U*.32,-U*.56);g.bezierCurveTo(U*.25,-U*.42,U*.12,-U*.31,-U*.19,-U*.36);}
