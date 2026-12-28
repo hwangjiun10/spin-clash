@@ -536,6 +536,34 @@ html[data-theme="light"] .admin-part-card{border-color:#d7e1ed;background:#f8fbf
 html[data-theme="light"] .admin-part-visual{background:linear-gradient(145deg,#e8eef6,#f8fbff);border-color:#dce5ef}
 @media(max-width:520px){.theme-quick-btn{min-width:34px;padding:7px 8px}}
 
+
+/* White-theme surfaces for every full-screen area */
+html[data-theme="light"] .admin-room{background:radial-gradient(ellipse at 50% -20%,#ffffff 0,#f0f5fa 48%,#e4ebf2 100%);color:#20364d}
+html[data-theme="light"] .admin-header,html[data-theme="light"] .admin-footer{border-color:#d1dce7;background:#ffffffed;color:#20364d;box-shadow:0 8px 24px #1b334a12}
+html[data-theme="light"] .admin-header p{color:#647991}
+html[data-theme="light"] .admin-eyebrow{color:#087f9b}
+html[data-theme="light"] .admin-toolbar input,html[data-theme="light"] .admin-toolbar select{border-color:#cbd8e5;background:#ffffff;color:#263d55}
+html[data-theme="light"] .admin-count,html[data-theme="light"] .admin-footer-text{color:#536a82}
+html[data-theme="light"] .admin-bey-card{background:linear-gradient(145deg,#ffffff,#f2f6fa);box-shadow:0 3px 12px #20395012}
+html[data-theme="light"] .admin-bey-preview{background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--admin-tone) 20%,#ffffff),#e7eef5 70%)}
+html[data-theme="light"] .admin-bey-info b{color:#20364d}
+html[data-theme="light"] .admin-bey-motif{color:#667c93}
+html[data-theme="light"] .admin-bey-actions button{border-color:#cbd8e5;background:#e8f7fc;color:#14536b}
+html[data-theme="light"] .admin-bey-actions button:last-child{border-color:#e4b6c5;background:#fff0f4;color:#87384f}
+html[data-theme="light"] .admin-view-switch button{border-color:#d1dce7;background:#ffffff;color:#52677f}
+html[data-theme="light"] .admin-view-switch button.active{border-color:#55cce5;background:linear-gradient(110deg,#dff8fc,#f1fcff);color:#07566b}
+html[data-theme="light"] .admin-primary{color:#071522}
+html[data-theme="light"] .admin-secondary{border-color:#cbd8e5;background:#eef3f8;color:#38526c}
+html[data-theme="light"] .online-prep-status{border-color:#b8e3eb;background:#e9f8fb;color:#24576a}
+html[data-theme="light"] .online-prep-card{border-color:#d4e0eb;background:linear-gradient(145deg,#ffffff,#f1f6fa);box-shadow:0 8px 22px #1c344c12}
+html[data-theme="light"] .online-prep-card-head,html[data-theme="light"] .online-prep-buildname{color:#243a52}
+html[data-theme="light"] .online-prep-card-head span{color:#536b82;background:#edf2f7}
+html[data-theme="light"] .online-prep-card-head span.is-ready{background:#d9f5e8;color:#116b4d}
+html[data-theme="light"] .online-prep-fields label{color:#50677f}
+html[data-theme="light"] .online-prep-fields select{border-color:#cbd8e5;background:#ffffff;color:#263d55}
+html[data-theme="light"] .online-prep-fields select:disabled{color:#61758a;background:#edf2f7}
+html[data-theme="light"] .online-prep-footnote{color:#667d94}
+
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -681,7 +709,7 @@ html[data-theme="light"] .admin-part-visual{background:linear-gradient(145deg,#e
  <div class="admin-shell">
   <header class="admin-header">
    <div><div class="admin-eyebrow">PRIVILEGED TEST ENVIRONMENT</div><h2>SPIN CLASH · ADMIN ROOM</h2><p>완성 베이 60종과 개별 레이어·디스크·드라이버 230종을 모두 자유롭게 시험할 수 있어.</p></div>
-   <div class="admin-header-actions"><span class="admin-badge">60 BEYS + 230 PARTS UNLOCKED · TEST ONLY</span><button class="admin-secondary" id="adminExitTop" type="button">관리자방 나가기</button></div>
+   <div class="admin-header-actions"><button class="admin-secondary theme-quick-btn" type="button" data-theme-choice="dark" aria-label="다크모드" title="다크모드">🌙 다크</button><button class="admin-secondary theme-quick-btn" type="button" data-theme-choice="light" aria-label="화이트모드" title="화이트모드">☀️ 화이트</button><span class="admin-badge">60 BEYS + 230 PARTS UNLOCKED · TEST ONLY</span><button class="admin-secondary" id="adminExitTop" type="button">관리자방 나가기</button></div>
   </header>
   <nav class="admin-view-switch" aria-label="관리자 목록 종류">
    <button type="button" class="active" data-admin-view="beys">완성 베이 60종</button>
