@@ -1276,129 +1276,82 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  if(diskTier>=2){g.save();g.rotate((ds%360)*Math.PI/180);g.strokeStyle=diskTier>=4?'#fff3bf':'#ffffff99';g.lineWidth=scale*.018;for(let k=0;k<seg;k++){g.rotate(Math.PI*2/seg);g.beginPath();g.moveTo(0,-scale*.29);g.lineTo(0,-scale*.40);g.stroke()}g.restore()}
  if(diskTier>=3){g.save();g.shadowColor=disk.color;g.shadowBlur=scale*.25;g.strokeStyle=diskTier===4?'#ffe1f5':'#fff0c8';g.lineWidth=scale*.025;g.beginPath();for(let k=0;k<seg;k++){const a=k*Math.PI*2/seg;const x=Math.cos(a)*scale*.80,y=Math.sin(a)*scale*.80;k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.stroke();g.restore()}
  g.restore();
- // LAYER: every layer keeps the classic round, radial Bey silhouette,
- // now built from a shaded metal base, overlapping swept blades and engraved bevels.
- const designSeed=seed(layer.beyId||layer.motif||layer.id);
- const blades=Math.max(6,Math.min(10,Math.round(4.8+layer.shape*.43)));
- const rotationOffset=(designSeed%360)*Math.PI/180;
- const profile=designSeed%5;
- const sweep=.075+((designSeed>>>5)%9)*.012;
- const bladeReach=.885+((designSeed>>>11)%6)*.014;
- const bladeWidth=.265+((designSeed>>>17)%5)*.018;
- const detailStyle=(designSeed>>>23)%4;
- const trim=tier>=4?'#ffe8fa':tier===3?'#ffe3ad':tier===2?'#e8dcff':'#d8e8f5';
- const typeAccent=SET_TRAIL_COLORS[layer.type]||layer.color;
+ // LAYER: sculpted radial fins with rounded swept tips and machined channels.
+ // No triangular teeth: every blade is built from smooth Bezier curves.
+ const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
  g.save();
- g.lineJoin='round';g.lineCap='round';
- // Lower metal chassis creates a visible side wall beneath the upper shell.
- g.save();g.translate(0,scale*.055);
- const lower=g.createRadialGradient(-scale*.22,-scale*.24,scale*.04,0,0,scale*.91);
- lower.addColorStop(0,layer.color);lower.addColorStop(.48,layer.dark);lower.addColorStop(1,'#07111f');
- g.beginPath();g.arc(0,0,scale*.895,0,Math.PI*2);g.fillStyle=lower;g.fill();
- g.lineWidth=scale*.075;g.strokeStyle='#101d30';g.stroke();g.restore();
- // Main circular deck, satin metal face and two concentric machined rims.
- const deck=g.createRadialGradient(-scale*.28,-scale*.34,scale*.035,0,0,scale*.89);
- deck.addColorStop(0,'#ffffff');deck.addColorStop(.12,layer.color);deck.addColorStop(.48,layer.dark);deck.addColorStop(.82,'#26364d');deck.addColorStop(1,'#0b1424');
- g.beginPath();g.arc(0,0,scale*.875,0,Math.PI*2);g.fillStyle=deck;g.fill();
- g.lineWidth=scale*.045;g.strokeStyle=trim;g.globalAlpha=.9;g.stroke();g.globalAlpha=1;
- g.beginPath();g.arc(0,0,scale*.785,0,Math.PI*2);g.lineWidth=scale*.026;g.strokeStyle=layer.color;g.stroke();
- g.beginPath();g.arc(0,0,scale*.675,0,Math.PI*2);g.lineWidth=scale*.018;g.strokeStyle='#ffffff76';g.stroke();
- // Recessed dark channels between blades make the raised upper layer readable.
- g.beginPath();g.arc(0,0,scale*.49,0,Math.PI*2);g.lineWidth=scale*.12;g.strokeStyle='#071321a8';g.stroke();
- // One smooth blade profile per Bey. Each set gets its own count, sweep, width and rotation.
- const traceBlade=()=>{
+ const layerBase=g.createRadialGradient(-scale*.18,-scale*.20,scale*.08,0,0,scale*.88);
+ layerBase.addColorStop(0,layer.color);layerBase.addColorStop(.68,layer.dark);layerBase.addColorStop(1,'#111827');
+ g.beginPath();g.arc(0,0,scale*.835,0,Math.PI*2);g.fillStyle=layerBase;g.fill();
+ g.lineWidth=scale*.045;g.strokeStyle=tier>=3?'#fff0c8':'#dceaf4';g.stroke();
+ for(let k=0;k<blades;k++){
+  g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);
   g.beginPath();
   if(profile===0){
-   g.moveTo(-scale*.13,-scale*.31);
-   g.bezierCurveTo(-scale*(.31+sweep*.35),-scale*.46,-scale*(bladeWidth+sweep),-scale*.70,-scale*(bladeWidth*.82),-scale*bladeReach);
-   g.bezierCurveTo(-scale*(bladeWidth*.45),-scale*(bladeReach+.035),scale*.10,-scale*(bladeReach-.055),scale*.24,-scale*.70);
-   g.bezierCurveTo(scale*.37,-scale*.52,scale*.23,-scale*.35,scale*.10,-scale*.28);
-   g.bezierCurveTo(scale*.00,-scale*.23,-scale*.08,-scale*.25,-scale*.13,-scale*.31);
+   g.moveTo(-scale*.17,-scale*.34);
+   g.bezierCurveTo(-scale*.39,-scale*.56,-scale*.30,-scale*.87,-scale*.05,-scale*.97);
+   g.bezierCurveTo(scale*.12,-scale*1.02,scale*.31,-scale*.86,scale*.34,-scale*.68);
+   g.bezierCurveTo(scale*.38,-scale*.49,scale*.27,-scale*.37,scale*.15,-scale*.30);
+   g.bezierCurveTo(scale*.01,-scale*.23,-scale*.09,-scale*.27,-scale*.17,-scale*.34);
   }else if(profile===1){
-   g.moveTo(-scale*.15,-scale*.32);
-   g.bezierCurveTo(-scale*.40,-scale*.49,-scale*(bladeWidth+sweep),-scale*.76,-scale*(bladeWidth*.68),-scale*bladeReach);
-   g.bezierCurveTo(-scale*.08,-scale*(bladeReach+.025),scale*.24,-scale*.86,scale*.34,-scale*.65);
-   g.bezierCurveTo(scale*.41,-scale*.49,scale*.19,-scale*.32,scale*.07,-scale*.28);
-   g.bezierCurveTo(-scale*.02,-scale*.25,-scale*.09,-scale*.28,-scale*.15,-scale*.32);
+   g.moveTo(-scale*.19,-scale*.36);
+   g.bezierCurveTo(-scale*.31,-scale*.59,-scale*.23,-scale*.86,scale*.02,-scale*.96);
+   g.bezierCurveTo(scale*.24,-scale*1.02,scale*.43,-scale*.76,scale*.32,-scale*.56);
+   g.bezierCurveTo(scale*.25,-scale*.42,scale*.12,-scale*.31,-scale*.19,-scale*.36);
   }else if(profile===2){
-   g.moveTo(-scale*.14,-scale*.32);
-   g.bezierCurveTo(-scale*.38,-scale*.49,-scale*.42,-scale*.76,-scale*.22,-scale*bladeReach);
-   g.bezierCurveTo(-scale*.10,-scale*(bladeReach+.035),scale*.02,-scale*.91,scale*.13,-scale*.80);
-   g.bezierCurveTo(scale*.27,-scale*.68,scale*.39,-scale*.66,scale*.36,-scale*.51);
-   g.bezierCurveTo(scale*.32,-scale*.37,scale*.16,-scale*.28,scale*.06,-scale*.27);
-   g.bezierCurveTo(-scale*.02,-scale*.25,-scale*.09,-scale*.28,-scale*.14,-scale*.32);
-  }else if(profile===3){
-   g.moveTo(-scale*.15,-scale*.32);
-   g.bezierCurveTo(-scale*.35,-scale*.48,-scale*.40,-scale*.72,-scale*.20,-scale*.91);
-   g.bezierCurveTo(-scale*.08,-scale*(bladeReach+.02),scale*.15,-scale*(bladeReach+.01),scale*.27,-scale*.78);
-   g.bezierCurveTo(scale*.37,-scale*.63,scale*.33,-scale*.47,scale*.20,-scale*.38);
-   g.bezierCurveTo(scale*.12,-scale*.32,scale*.02,-scale*.26,-scale*.15,-scale*.32);
+   g.moveTo(-scale*.20,-scale*.34);
+   g.bezierCurveTo(-scale*.42,-scale*.52,-scale*.34,-scale*.86,-scale*.10,-scale*.95);
+   g.bezierCurveTo(scale*.08,-scale*1.02,scale*.21,-scale*.91,scale*.29,-scale*.76);
+   g.bezierCurveTo(scale*.39,-scale*.57,scale*.32,-scale*.39,scale*.12,-scale*.29);
+   g.bezierCurveTo(scale*.00,-scale*.23,-scale*.11,-scale*.27,-scale*.20,-scale*.34);
   }else{
-   g.moveTo(-scale*.14,-scale*.31);
-   g.bezierCurveTo(-scale*.39,-scale*.48,-scale*.39,-scale*.79,-scale*.16,-scale*bladeReach);
-   g.bezierCurveTo(scale*.01,-scale*(bladeReach+.025),scale*.17,-scale*.88,scale*.22,-scale*.73);
-   g.bezierCurveTo(scale*.27,-scale*.59,scale*.10,-scale*.52,scale*.29,-scale*.43);
-   g.bezierCurveTo(scale*.39,-scale*.38,scale*.22,-scale*.26,scale*.08,-scale*.27);
-   g.bezierCurveTo(-scale*.02,-scale*.26,-scale*.08,-scale*.28,-scale*.14,-scale*.31);
+   g.moveTo(-scale*.20,-scale*.36);
+   g.bezierCurveTo(-scale*.40,-scale*.65,-scale*.17,-scale*.97,scale*.07,-scale*.94);
+   g.bezierCurveTo(scale*.24,-scale*.92,scale*.35,-scale*.77,scale*.31,-scale*.62);
+   g.bezierCurveTo(scale*.27,-scale*.47,scale*.12,-scale*.40,scale*.04,-scale*.34);
+   g.bezierCurveTo(-scale*.03,-scale*.28,-scale*.12,-scale*.29,-scale*.20,-scale*.36);
   }
   g.closePath();
- };
- for(let k=0;k<blades;k++){
-  g.save();g.rotate(rotationOffset+k*Math.PI*2/blades);
-  // Cast shadow/extrusion first, then the raised, bevelled metal blade.
-  g.save();g.translate(0,scale*.035);traceBlade();g.fillStyle='#07101e';g.shadowColor='#020711';g.shadowBlur=scale*.07;g.fill();g.restore();
-  traceBlade();
-  const face=g.createLinearGradient(-scale*.27,-scale*.97,scale*.30,-scale*.27);
-  face.addColorStop(0,'#ffffff');face.addColorStop(.12,layer.color);face.addColorStop(.42,layer.color);face.addColorStop(.76,layer.dark);face.addColorStop(1,'#101a2b');
-  g.fillStyle=face;g.shadowColor=tier>=2?layer.color:'#020711';g.shadowBlur=tier>=3?scale*.14:scale*.035;g.fill();g.shadowBlur=0;
-  g.lineWidth=scale*.035;g.strokeStyle='#0b1728';g.stroke();
-  g.lineWidth=scale*(tier>=3?.025:.018);g.strokeStyle=trim;g.globalAlpha=.92;g.stroke();g.globalAlpha=1;
-  // Raised centre ridge and a darker recessed groove produce convincing thickness.
-  g.beginPath();g.moveTo(-scale*.095,-scale*.39);
-  g.bezierCurveTo(-scale*.20,-scale*.54,-scale*.19,-scale*.76,-scale*.055,-scale*(bladeReach-.08));
-  g.bezierCurveTo(scale*.025,-scale*(bladeReach-.015),scale*.17,-scale*.82,scale*.205,-scale*.68);
-  g.strokeStyle='#ffffffd9';g.lineWidth=scale*.027;g.stroke();
-  g.beginPath();g.moveTo(scale*.035,-scale*.39);
-  g.bezierCurveTo(scale*.19,-scale*.52,scale*.245,-scale*.65,scale*.16,-scale*.79);
-  g.strokeStyle='#071321c9';g.lineWidth=scale*.037;g.stroke();
-  g.beginPath();g.moveTo(scale*.015,-scale*.43);
-  g.bezierCurveTo(scale*.12,-scale*.56,scale*.16,-scale*.66,scale*.105,-scale*.75);
-  g.strokeStyle=typeAccent;g.globalAlpha=.78;g.lineWidth=scale*.014;g.stroke();g.globalAlpha=1;
-  // Individual engraved detail pattern; still follows the rounded radial blade language.
-  if(detailStyle===0){
-   for(let j=0;j<2;j++){g.beginPath();g.moveTo(-scale*(.06+j*.055),-scale*(.54+j*.095));g.quadraticCurveTo(scale*(.02+j*.045),-scale*(.60+j*.095),scale*(.12+j*.035),-scale*(.67+j*.09));g.strokeStyle='#ffffff9b';g.lineWidth=scale*.012;g.stroke();}
-  }else if(detailStyle===1){
-   g.beginPath();g.moveTo(-scale*.12,-scale*.57);g.quadraticCurveTo(-scale*.02,-scale*.69,scale*.12,-scale*.73);g.strokeStyle=layer.dark;g.lineWidth=scale*.028;g.stroke();
-   g.beginPath();g.moveTo(-scale*.10,-scale*.59);g.quadraticCurveTo(-scale*.01,-scale*.68,scale*.10,-scale*.70);g.strokeStyle='#ffffffb5';g.lineWidth=scale*.012;g.stroke();
-  }else if(detailStyle===2){
-   g.beginPath();g.arc(scale*.10,-scale*.60,scale*.035,0,Math.PI*2);g.fillStyle=trim;g.fill();g.lineWidth=scale*.012;g.strokeStyle=layer.dark;g.stroke();
-   g.beginPath();g.arc(scale*.10,-scale*.60,scale*.014,0,Math.PI*2);g.fillStyle='#ffffff';g.fill();
-  }else{
-   g.beginPath();g.moveTo(-scale*.13,-scale*.60);g.lineTo(-scale*.015,-scale*.70);g.lineTo(scale*.12,-scale*.60);g.strokeStyle=trim;g.lineWidth=scale*.022;g.stroke();
-   g.beginPath();g.moveTo(-scale*.08,-scale*.61);g.lineTo(-scale*.015,-scale*.66);g.lineTo(scale*.07,-scale*.61);g.strokeStyle=layer.dark;g.lineWidth=scale*.018;g.stroke();
-  }
+  const fin=g.createLinearGradient(-scale*.16,-scale*.96,scale*.23,-scale*.28);
+  fin.addColorStop(0,'#ffffff');fin.addColorStop(.14,layer.color);fin.addColorStop(.62,layer.dark);fin.addColorStop(1,'#172033');
+  g.fillStyle=fin;g.shadowColor=tier>=2?layer.color:'transparent';g.shadowBlur=tier>=3?scale*.16:0;g.fill();
+  g.lineWidth=scale*(.026+tier*.004);g.strokeStyle=tier>=3?'#fff0c8':'#e8f4ffcf';g.stroke();
+  // Raised polished ridge following the blade's curve.
+  g.beginPath();g.moveTo(-scale*.105,-scale*.43);
+  g.bezierCurveTo(-scale*.18,-scale*.61,-scale*.12,-scale*.80,scale*.04,-scale*.88);
+  g.bezierCurveTo(scale*.16,-scale*.93,scale*.24,-scale*.78,scale*.25,-scale*.66);
+  g.strokeStyle=tier>=3?'#fff3cf':'#ffffffb8';g.lineWidth=scale*.025;g.stroke();
+  // A darker inset groove creates the machined, layered-metal look.
+  g.beginPath();g.moveTo(scale*.02,-scale*.43);
+  g.bezierCurveTo(scale*.17,-scale*.53,scale*.23,-scale*.65,scale*.19,-scale*.76);
+  g.strokeStyle=layer.dark;g.lineWidth=scale*.032;g.stroke();
   if(tier>=2){
-   g.beginPath();g.arc(0,-scale*(bladeReach-.12),scale*.026,0,Math.PI*2);
-   g.fillStyle=tier>=4?'#fff0fd':tier===3?'#ffe8b7':'#e9dcff';g.fill();
+   g.beginPath();g.arc(scale*.27,-scale*.58,scale*.027,0,Math.PI*2);
+   g.fillStyle=tier===4?'#fff0fd':tier===3?'#ffe4a6':'#e7d6ff';g.fill();
    g.strokeStyle=layer.dark;g.lineWidth=scale*.012;g.stroke();
   }
   g.restore();
  }
- // A continuous outer retaining ring and recessed fasteners finish the shell.
- g.beginPath();g.arc(0,0,scale*.865,0,Math.PI*2);g.lineWidth=scale*.027;g.strokeStyle='#071321';g.stroke();
- g.beginPath();g.arc(0,0,scale*.865,0,Math.PI*2);g.lineWidth=scale*.016;g.strokeStyle=trim;g.stroke();
- for(let k=0;k<blades;k++){
-  const a=rotationOffset+k*Math.PI*2/blades,x=Math.cos(a)*scale*.795,y=Math.sin(a)*scale*.795;
-  g.beginPath();g.arc(x,y,scale*.025,0,Math.PI*2);g.fillStyle='#0b1728';g.fill();
-  g.beginPath();g.arc(x-scale*.006,y-scale*.006,scale*.012,0,Math.PI*2);g.fillStyle='#ffffffc9';g.fill();
+ // Concentric precision rings make the layer read as a machined metal component.
+ g.beginPath();g.arc(0,0,scale*.86,0,Math.PI*2);g.lineWidth=scale*.025;g.strokeStyle=layer.color;g.stroke();
+ g.beginPath();g.arc(0,0,scale*.73,0,Math.PI*2);g.lineWidth=scale*.018;g.strokeStyle='#ffffff70';g.stroke();
+ if(tier>=1){
+  g.beginPath();g.arc(0,0,scale*.64,0,Math.PI*2);g.lineWidth=scale*.019;
+  g.strokeStyle=tier>=3?'#fff0c8':'#ffffffa8';g.stroke();
  }
- // Raised central bezel remains visible around the driver.
- const bezel=g.createRadialGradient(-scale*.12,-scale*.14,scale*.018,0,0,scale*.43);
- bezel.addColorStop(0,'#ffffff');bezel.addColorStop(.18,layer.color);bezel.addColorStop(.63,layer.dark);bezel.addColorStop(1,'#081322');
- g.beginPath();g.arc(0,0,scale*.435,0,Math.PI*2);g.fillStyle=bezel;g.fill();
- g.lineWidth=scale*.042;g.strokeStyle=trim;g.stroke();
- g.beginPath();g.arc(0,0,scale*.355,0,Math.PI*2);g.lineWidth=scale*.018;g.strokeStyle='#ffffff9b';g.stroke();
- g.beginPath();g.arc(0,0,scale*.285,0,Math.PI*2);g.lineWidth=scale*.025;g.strokeStyle=typeAccent;g.stroke();
+ if(tier>=2){
+  const rivets=tier===2?4:tier===3?6:8;
+  for(let k=0;k<rivets;k++){
+   const a=k*Math.PI*2/rivets+(ls%9)*.03,x=Math.cos(a)*scale*.86,y=Math.sin(a)*scale*.86;
+   g.beginPath();g.arc(x,y,scale*(tier===4?.042:.032),0,Math.PI*2);
+   g.fillStyle=tier===4?'#fff0fd':tier===3?'#ffe4a6':'#f3ddff';g.fill();
+   g.strokeStyle=layer.dark;g.lineWidth=scale*.016;g.stroke();
+  }
+ }
+ if(tier===4){
+  g.globalAlpha=.78;g.strokeStyle='#ffb7ed';g.lineWidth=scale*.018;
+  for(let k=0;k<12;k++){g.save();g.rotate(k*Math.PI/6);g.beginPath();g.moveTo(0,-scale*.98);g.lineTo(0,-scale*1.055);g.stroke();g.restore()}
+ }
  g.restore();
  // DRIVER: the centre is not a generic dot; each driver class has a distinct contact profile.
  const rt=Math.max(4,Math.min(9,driver.shape));g.save();
