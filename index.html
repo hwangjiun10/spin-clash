@@ -759,7 +759,7 @@ function add(kind,name,rarity,type,color,dark,shape,stats,starter=false){const i
 ].forEach(a=>add('driver',...a.slice(0,7),a[7],!!a[8]));
 
 // PATCH 2 · 60 uniquely named complete Bey sets.
-const beyCatalog=[{"id":"dragon","name":"아즈라곤 드래곤","english":"AZRAGON DRAGON","type":"attack","rarity":"mythic","color":"#2587ff","dark":"#083b83","spin":"cw","motif":"용의 뿔과 네 장의 날개","shape":12},{"id":"monster","name":"루비온 몬스터","english":"RUBION MONSTER","type":"balance","rarity":"mythic","color":"#ed4545","dark":"#781a29","spin":"cw","motif":"괴물의 발톱과 붉은 핵","shape":11},{"id":"phoenix","name":"헬리오스 피닉스","english":"HELIOS PHOENIX","type":"stamina","rarity":"mythic","color":"#f5c72e","dark":"#9a5310","spin":"ccw","motif":"여섯 장의 불사조 깃털","shape":10},{"id":"tiger","name":"가이아 타이거","english":"GAIA TIGER","type":"defense","rarity":"mythic","color":"#37b96b","dark":"#145638","spin":"cw","motif":"호랑이 얼굴과 네 겹 갑주","shape":12},{"id":"cerberus","name":"케르베로스","english":"CERBERUS","type":"attack","rarity":"legendary","color":"#cf4c43","dark":"#64212d","spin":"cw","motif":"세 머리와 삼중 송곳니","shape":10},{"id":"ignis","name":"이그니스","english":"IGNIS","type":"attack","rarity":"legendary","color":"#ff792d","dark":"#91320e","spin":"ccw","motif":"불씨를 품은 갈고리 날","shape":9},{"id":"obelisk","name":"오벨리스크","english":"OBELISK","type":"balance","rarity":"legendary","color":"#8296b5","dark":"#34465f","spin":"cw","motif":"고대 석탑의 사각 기둥","shape":9},{"id":"astrion","name":"아스트라이온","english":"ASTRION","type":"balance","rarity":"legendary","color":"#a985e8","dark":"#55327e","spin":"ccw","motif":"별자리 궤도의 비대칭 날","shape":10},{"id":"vampire","name":"뱀파이어","english":"VAMPIRE","type":"stamina","rarity":"legendary","color":"#a14b9d","dark":"#421b54","spin":"ccw","motif":"흡혈 송곳니와 초승달 날","shape":8},{"id":"selene","name":"셀레네","english":"SELENE","type":"stamina","rarity":"legendary","color":"#c6e2f5","dark":"#5b789e","spin":"cw","motif":"달빛을 닮은 얇은 원호","shape":7},{"id":"granite","name":"그라니트","english":"GRANITE","type":"defense","rarity":"legendary","color":"#819187","dark":"#3c4a42","spin":"cw","motif":"거친 암석 갑판과 돌기","shape":10},{"id":"atlas","name":"아틀라스","english":"ATLAS","type":"defense","rarity":"legendary","color":"#c6a55a","dark":"#69501f","spin":"ccw","motif":"하늘을 받치는 방패판","shape":11},{"id":"arachne","name":"아라크네","english":"ARACHNE","type":"attack","rarity":"epic","color":"#a94cba","dark":"#4a205f","spin":"ccw","motif":"여덟 갈래 거미 다리","shape":11},{"id":"liger","name":"라이거","english":"LIGER","type":"attack","rarity":"epic","color":"#e4a837","dark":"#744214","spin":"cw","motif":"사자 갈기와 날카로운 송곳니","shape":10},{"id":"avion","name":"아비온","english":"AVION","type":"attack","rarity":"epic","color":"#e4e9f0","dark":"#627f9d","spin":"cw","motif":"매의 날개와 부리형 블레이드","shape":9},{"id":"chimera","name":"키메라","english":"CHIMERA","type":"balance","rarity":"epic","color":"#d77a56","dark":"#67374b","spin":"ccw","motif":"세 생물 형상의 혼합 레이어","shape":11},{"id":"aurora","name":"오로라","english":"AURORA","type":"balance","rarity":"epic","color":"#71d7cb","dark":"#287f83","spin":"cw","motif":"겹쳐 흐르는 오로라 곡선","shape":9},{"id":"griffin","name":"그리핀","english":"GRIFFIN","type":"balance","rarity":"epic","color":"#b5a0dc","dark":"#59437b","spin":"cw","motif":"독수리 날개와 사자 발톱","shape":10},{"id":"seraph","name":"세라프","english":"SERAPH","type":"stamina","rarity":"epic","color":"#9bd9ed","dark":"#426e9b","spin":"cw","motif":"여섯 장의 깃털 고리","shape":8},{"id":"leviathan","name":"레비아탄","english":"LEVIATHAN","type":"stamina","rarity":"epic","color":"#247eaa","dark":"#123e6c","spin":"ccw","motif":"심해 용의 물결형 지느러미","shape":9},{"id":"chiron","name":"카이론","english":"CHIRON","type":"stamina","rarity":"epic","color":"#9b8ad6","dark":"#4c427b","spin":"ccw","motif":"별빛을 잇는 네 갈래 호","shape":8},{"id":"bastion","name":"바스티온","english":"BASTION","type":"defense","rarity":"epic","color":"#758c9e","dark":"#344b60","spin":"cw","motif":"성벽 모양의 겹 방패","shape":11},{"id":"basilisk","name":"바실리스크","english":"BASILISK","type":"defense","rarity":"epic","color":"#538c62","dark":"#204d35","spin":"ccw","motif":"비늘과 뱀의 능선 갑주","shape":10},{"id":"karkas","name":"카르카스","english":"KARKAS","type":"defense","rarity":"epic","color":"#b38c65","dark":"#59432f","spin":"cw","motif":"골격을 닮은 외곽 프레임","shape":9},{"id":"jackal","name":"자칼","english":"JACKAL","type":"attack","rarity":"rare","color":"#d69a48","dark":"#70401e","spin":"cw","motif":"길게 뻗은 주둥이형 날","shape":8},{"id":"mantis","name":"맨티스","english":"MANTIS","type":"attack","rarity":"rare","color":"#8dbb4d","dark":"#385d25","spin":"ccw","motif":"접힌 사마귀 앞다리","shape":9},{"id":"kestrel","name":"케스트럴","english":"KESTREL","type":"attack","rarity":"rare","color":"#c9a35d","dark":"#73502b","spin":"cw","motif":"짧고 날렵한 매의 날개","shape":7},{"id":"scorpion","name":"스콜피온","english":"SCORPION","type":"attack","rarity":"rare","color":"#d65a39","dark":"#682a20","spin":"ccw","motif":"후방으로 솟은 전갈 꼬리","shape":9},{"id":"nova","name":"노바","english":"NOVA","type":"balance","rarity":"rare","color":"#7e9cf2","dark":"#3a4e8d","spin":"cw","motif":"두 개의 작은 중심핵","shape":8},{"id":"aeon","name":"에이온","english":"AEON","type":"balance","rarity":"rare","color":"#5cbdb2","dark":"#236e71","spin":"ccw","motif":"시간의 고리와 직선 절삭","shape":7},{"id":"libra","name":"리브라","english":"LIBRA","type":"balance","rarity":"rare","color":"#c1b4e2","dark":"#66548c","spin":"cw","motif":"좌우 균형의 저울판","shape":8},{"id":"echidna","name":"에키드나","english":"ECHIDNA","type":"balance","rarity":"rare","color":"#b86a86","dark":"#63344d","spin":"ccw","motif":"가시가 번지는 이중 원호","shape":9},{"id":"medusa","name":"메두사","english":"MEDUSA","type":"stamina","rarity":"rare","color":"#a4a0c9","dark":"#4f4a80","spin":"ccw","motif":"뱀 머리처럼 굽은 가는 날","shape":7},{"id":"strix","name":"스트릭스","english":"STRIX","type":"stamina","rarity":"rare","color":"#7889b9","dark":"#333e68","spin":"ccw","motif":"부엉이 깃털을 닮은 층","shape":8},{"id":"argos","name":"아르고스","english":"ARGOS","type":"stamina","rarity":"rare","color":"#80c6be","dark":"#326b6e","spin":"cw","motif":"다중 눈 대신 다중 유선 능선","shape":8},{"id":"manta","name":"만타","english":"MANTA","type":"stamina","rarity":"rare","color":"#48a6c8","dark":"#1d5876","spin":"cw","motif":"넓게 펼쳐진 가오리 날개","shape":7},{"id":"rhino","name":"라이노","english":"RHINO","type":"defense","rarity":"rare","color":"#9c9a83","dark":"#4d4b3b","spin":"cw","motif":"코뿔소의 낮은 전면 뿔","shape":9},{"id":"scarab","name":"스카라베","english":"SCARAB","type":"defense","rarity":"rare","color":"#b78b46","dark":"#64451c","spin":"ccw","motif":"딱정벌레의 둥근 외골격","shape":8},{"id":"caiman","name":"카이만","english":"CAIMAN","type":"defense","rarity":"rare","color":"#60947a","dark":"#2d5644","spin":"cw","motif":"악어 비늘형 갑판","shape":9},{"id":"mastodon","name":"마스토돈","english":"MASTODON","type":"defense","rarity":"rare","color":"#a5aeb4","dark":"#505b65","spin":"ccw","motif":"상아 두 개가 감싼 방어판","shape":10},{"id":"roc","name":"로크","english":"ROC","type":"attack","rarity":"common","color":"#d6a449","dark":"#70491e","spin":"cw","motif":"부리와 짧은 날개","shape":7},{"id":"harpy","name":"하르피아","english":"HARPY","type":"attack","rarity":"common","color":"#9b91ca","dark":"#4b456f","spin":"ccw","motif":"갈고리 깃털형 날","shape":6},{"id":"fang","name":"팽","english":"FANG","type":"attack","rarity":"common","color":"#d25d4c","dark":"#682b28","spin":"cw","motif":"네 개의 송곳니","shape":6},{"id":"naga","name":"나가","english":"NAGA","type":"attack","rarity":"common","color":"#4ba9a0","dark":"#1d5b58","spin":"ccw","motif":"뱀의 비늘 능선","shape":7},{"id":"lynx","name":"링스","english":"LYNX","type":"attack","rarity":"common","color":"#c08e62","dark":"#69482f","spin":"cw","motif":"스라소니 귀 모양 돌기","shape":6},{"id":"kitsune","name":"키츠네","english":"KITSUNE","type":"balance","rarity":"common","color":"#dd9360","dark":"#79432d","spin":"ccw","motif":"여우 꼬리 두 갈래","shape":7},{"id":"minos","name":"미노스","english":"MINOS","type":"balance","rarity":"common","color":"#b7a06c","dark":"#66552f","spin":"cw","motif":"미궁을 닮은 각진 통로","shape":7},{"id":"zephyr","name":"세피르","english":"ZEPHYR","type":"balance","rarity":"common","color":"#7ebec9","dark":"#386d78","spin":"ccw","motif":"바람결의 얇은 곡선","shape":6},{"id":"pixie","name":"픽시","english":"PIXIE","type":"balance","rarity":"common","color":"#c78fbe","dark":"#744d72","spin":"cw","motif":"작은 날개가 겹친 형태","shape":6},{"id":"clover","name":"클로버","english":"CLOVER","type":"balance","rarity":"common","color":"#70af73","dark":"#37613b","spin":"ccw","motif":"네 잎의 둥근 방사형","shape":6},{"id":"iseulen","name":"이슬렌","english":"ISEULEN","type":"stamina","rarity":"common","color":"#8ec9d8","dark":"#416c7a","spin":"ccw","motif":"물방울을 잇는 낮은 곡선","shape":6},{"id":"kaf","name":"카프","english":"KAF","type":"stamina","rarity":"common","color":"#d4bc79","dark":"#756333","spin":"cw","motif":"물고기 비늘형 얇은 판","shape":6},{"id":"lagoon","name":"라군","english":"LAGOON","type":"stamina","rarity":"common","color":"#4b9bb6","dark":"#1f526e","spin":"ccw","motif":"잔잔한 파도 모양","shape":7},{"id":"shellion","name":"쉘리온","english":"SHELLION","type":"stamina","rarity":"common","color":"#9fb9a5","dark":"#526b5b","spin":"cw","motif":"조개껍데기 나선","shape":6},{"id":"nautilus","name":"노틸러스","english":"NAUTILUS","type":"stamina","rarity":"common","color":"#b5a4d2","dark":"#5b4f78","spin":"ccw","motif":"앵무조개 단면의 곡선","shape":7},{"id":"badgerion","name":"오소리온","english":"BADGERION","type":"defense","rarity":"common","color":"#9a8974","dark":"#554637","spin":"cw","motif":"오소리의 두꺼운 등판","shape":7},{"id":"boargon","name":"보어곤","english":"BOARGON","type":"defense","rarity":"common","color":"#ae795f","dark":"#633e2d","spin":"ccw","motif":"멧돼지 엄니형 전면판","shape":7},{"id":"kraken","name":"크라켄","english":"KRAKEN","type":"defense","rarity":"common","color":"#6f91a3","dark":"#344e63","spin":"cw","motif":"굵은 촉수형 방어 돌기","shape":8},{"id":"molga","name":"몰가","english":"MOLGA","type":"defense","rarity":"common","color":"#91a66e","dark":"#4f5e37","spin":"ccw","motif":"두꺼운 두더지 발톱형","shape":6},{"id":"bearok","name":"베어록","english":"BEAROK","type":"defense","rarity":"common","color":"#a77e58","dark":"#59412e","spin":"cw","motif":"곰발바닥형 충격판","shape":8}];
+const beyCatalog=[{"id":"dragon","name":"아즈라곤 드래곤","english":"AZRAGON DRAGON","type":"attack","rarity":"mythic","color":"#2587ff","dark":"#083b83","spin":"cw","motif":"용의 뿔과 네 장의 날개","shape":12},{"id":"monster","name":"루비온 몬스터","english":"RUBION MONSTER","type":"balance","rarity":"mythic","color":"#ed4545","dark":"#781a29","spin":"cw","motif":"괴물의 발톱과 붉은 핵","shape":11},{"id":"phoenix","name":"헬리오스 피닉스","english":"HELIOS PHOENIX","type":"stamina","rarity":"mythic","color":"#f5c72e","dark":"#9a5310","spin":"ccw","motif":"여섯 장의 불사조 깃털","shape":10},{"id":"tiger","name":"가이아 타이거","english":"GAIA TIGER","type":"defense","rarity":"mythic","color":"#37b96b","dark":"#145638","spin":"cw","motif":"호랑이 얼굴과 네 겹 갑주","shape":12},{"id":"cerberus","name":"케르베로스","english":"CERBERUS","type":"attack","rarity":"legendary","color":"#cf4c43","dark":"#64212d","spin":"cw","motif":"세 갈래 발톱이 한 덩어리로 갈라지는 삼지창형 돌격 날","shape":10},{"id":"ignis","name":"이그니스","english":"IGNIS","type":"attack","rarity":"legendary","color":"#ff792d","dark":"#91320e","spin":"ccw","motif":"서로 마주 보는 두 개의 화염 갈고리 날","shape":9},{"id":"obelisk","name":"오벨리스크","english":"OBELISK","type":"balance","rarity":"legendary","color":"#8296b5","dark":"#34465f","spin":"cw","motif":"네 방향으로 뻗은 사각 갑주 블록과 평평한 윗면","shape":9},{"id":"astrion","name":"아스트라이온","english":"ASTRION","type":"balance","rarity":"legendary","color":"#a985e8","dark":"#55327e","spin":"ccw","motif":"별의 꼭짓점을 닮은 네 갈래 절삭날","shape":10},{"id":"vampire","name":"뱀파이어","english":"VAMPIRE","type":"stamina","rarity":"legendary","color":"#a14b9d","dark":"#421b54","spin":"ccw","motif":"서로 반대 방향을 향한 두 장의 긴 쌍검 날","shape":8},{"id":"selene","name":"셀레네","english":"SELENE","type":"stamina","rarity":"legendary","color":"#c6e2f5","dark":"#5b789e","spin":"cw","motif":"중심을 감싸듯 마주 보는 두 개의 초승달 곡선 날","shape":7},{"id":"granite","name":"그라니트","english":"GRANITE","type":"defense","rarity":"legendary","color":"#819187","dark":"#3c4a42","spin":"cw","motif":"거친 암석 조각이 겹쳐진 네 방향 방어판","shape":10},{"id":"atlas","name":"아틀라스","english":"ATLAS","type":"defense","rarity":"legendary","color":"#c6a55a","dark":"#69501f","spin":"ccw","motif":"네 겹 방패판이 중심축을 둘러싼 중장갑형","shape":11},{"id":"arachne","name":"아라크네","english":"ARACHNE","type":"attack","rarity":"epic","color":"#a94cba","dark":"#4a205f","spin":"ccw","motif":"네 갈래 관절 다리가 바깥으로 뻗는 거미 다리형 구조","shape":11},{"id":"liger","name":"라이거","english":"LIGER","type":"attack","rarity":"epic","color":"#e4a837","dark":"#744214","spin":"cw","motif":"사자 갈기를 닮은 네 개의 굵은 갈기 블레이드","shape":10},{"id":"avion","name":"아비온","english":"AVION","type":"attack","rarity":"epic","color":"#e4e9f0","dark":"#627f9d","spin":"cw","motif":"좌우로 길게 펼쳐지는 한 쌍의 매 날개","shape":9},{"id":"chimera","name":"키메라","english":"CHIMERA","type":"balance","rarity":"epic","color":"#d77a56","dark":"#67374b","spin":"ccw","motif":"세 개의 뿔과 턱선을 합친 혼합형 돌격 날","shape":11},{"id":"aurora","name":"오로라","english":"AURORA","type":"balance","rarity":"epic","color":"#71d7cb","dark":"#287f83","spin":"cw","motif":"두 개의 흐르는 곡선 날이 교차하는 리본형","shape":9},{"id":"griffin","name":"그리핀","english":"GRIFFIN","type":"balance","rarity":"epic","color":"#b5a0dc","dark":"#59437b","spin":"cw","motif":"좌우로 맞서는 넓은 독수리 날개형","shape":10},{"id":"seraph","name":"세라프","english":"SERAPH","type":"stamina","rarity":"epic","color":"#9bd9ed","dark":"#426e9b","spin":"cw","motif":"두 장의 넓은 깃털 날개가 좌우로 펼쳐지는 형태","shape":8},{"id":"leviathan","name":"레비아탄","english":"LEVIATHAN","type":"stamina","rarity":"epic","color":"#247eaa","dark":"#123e6c","spin":"ccw","motif":"세 갈래로 이어지는 심해 뱀의 물결형 지느러미","shape":9},{"id":"chiron","name":"카이론","english":"CHIRON","type":"stamina","rarity":"epic","color":"#9b8ad6","dark":"#4c427b","spin":"ccw","motif":"서로 마주 보며 휘어지는 두 개의 별빛 활날","shape":8},{"id":"bastion","name":"바스티온","english":"BASTION","type":"defense","rarity":"epic","color":"#758c9e","dark":"#344b60","spin":"cw","motif":"네 방향의 넓은 성벽형 방패판과 각진 모서리","shape":11},{"id":"basilisk","name":"바실리스크","english":"BASILISK","type":"defense","rarity":"epic","color":"#538c62","dark":"#204d35","spin":"ccw","motif":"세 갈래로 감기는 뱀의 능선형 장갑","shape":10},{"id":"karkas","name":"카르카스","english":"KARKAS","type":"defense","rarity":"epic","color":"#b38c65","dark":"#59432f","spin":"cw","motif":"네 방향의 뼈대 프레임과 열린 틈","shape":9},{"id":"jackal","name":"자칼","english":"JACKAL","type":"attack","rarity":"rare","color":"#d69a48","dark":"#70401e","spin":"cw","motif":"마주 보는 두 개의 길고 뾰족한 주둥이 날","shape":8},{"id":"mantis","name":"맨티스","english":"MANTIS","type":"attack","rarity":"rare","color":"#8dbb4d","dark":"#385d25","spin":"ccw","motif":"서로 반대 방향으로 휘어진 두 장의 낫날","shape":9},{"id":"kestrel","name":"케스트럴","english":"KESTREL","type":"attack","rarity":"rare","color":"#c9a35d","dark":"#73502b","spin":"cw","motif":"앞뒤로 뻗은 두 개의 갈라진 매의 절삭날","shape":7},{"id":"scorpion","name":"스콜피온","english":"SCORPION","type":"attack","rarity":"rare","color":"#d65a39","dark":"#682a20","spin":"ccw","motif":"한쪽으로 솟아오른 전갈 꼬리형 갈고리","shape":9},{"id":"nova","name":"노바","english":"NOVA","type":"balance","rarity":"rare","color":"#7e9cf2","dark":"#3a4e8d","spin":"cw","motif":"중앙에서 양쪽으로 뻗는 두 개의 별빛 절삭날","shape":8},{"id":"aeon","name":"에이온","english":"AEON","type":"balance","rarity":"rare","color":"#5cbdb2","dark":"#236e71","spin":"ccw","motif":"서로 반대 방향으로 조여지는 모래시계형 날","shape":7},{"id":"libra","name":"리브라","english":"LIBRA","type":"balance","rarity":"rare","color":"#c1b4e2","dark":"#66548c","spin":"cw","motif":"양쪽 저울판과 중앙 연결축을 갖춘 균형형","shape":8},{"id":"echidna","name":"에키드나","english":"ECHIDNA","type":"balance","rarity":"rare","color":"#b86a86","dark":"#63344d","spin":"ccw","motif":"세 방향으로 솟은 굵은 삼지창형 가시 능선","shape":9},{"id":"medusa","name":"메두사","english":"MEDUSA","type":"stamina","rarity":"rare","color":"#a4a0c9","dark":"#4f4a80","spin":"ccw","motif":"세 갈래 뱀 몸체가 휘감기는 곡선형","shape":7},{"id":"strix","name":"스트릭스","english":"STRIX","type":"stamina","rarity":"rare","color":"#7889b9","dark":"#333e68","spin":"ccw","motif":"좌우로 펼쳐진 부엉이 날개형 갑주","shape":8},{"id":"argos","name":"아르고스","english":"ARGOS","type":"stamina","rarity":"rare","color":"#80c6be","dark":"#326b6e","spin":"cw","motif":"네 방향으로 갈라지는 뾰족한 분기형 절삭날","shape":8},{"id":"manta","name":"만타","english":"MANTA","type":"stamina","rarity":"rare","color":"#48a6c8","dark":"#1d5876","spin":"cw","motif":"좌우로 넓게 뻗은 가오리형 날개","shape":7},{"id":"rhino","name":"라이노","english":"RHINO","type":"defense","rarity":"rare","color":"#9c9a83","dark":"#4d4b3b","spin":"cw","motif":"전방을 향한 낮고 굵은 코뿔소 뿔","shape":9},{"id":"scarab","name":"스카라베","english":"SCARAB","type":"defense","rarity":"rare","color":"#b78b46","dark":"#64451c","spin":"ccw","motif":"둥근 외골격을 네 조각의 갑판으로 분할한 갑주형","shape":8},{"id":"caiman","name":"카이만","english":"CAIMAN","type":"defense","rarity":"rare","color":"#60947a","dark":"#2d5644","spin":"cw","motif":"네 방향의 모서리가 맞물리는 악어 비늘형 방어 블록","shape":9},{"id":"mastodon","name":"마스토돈","english":"MASTODON","type":"defense","rarity":"rare","color":"#a5aeb4","dark":"#505b65","spin":"ccw","motif":"서로 마주 보는 두 개의 굽은 상아 날","shape":10},{"id":"roc","name":"로크","english":"ROC","type":"attack","rarity":"common","color":"#d6a449","dark":"#70491e","spin":"cw","motif":"양쪽으로 뻗은 짧은 부리·날개형 날","shape":7},{"id":"harpy","name":"하르피아","english":"HARPY","type":"attack","rarity":"common","color":"#9b91ca","dark":"#4b456f","spin":"ccw","motif":"좌우로 넓게 휘어지는 갈고리 깃털 날개","shape":6},{"id":"fang","name":"팽","english":"FANG","type":"attack","rarity":"common","color":"#d25d4c","dark":"#682b28","spin":"cw","motif":"네 개의 송곳니가 중심부를 둘러싸는 공격형","shape":6},{"id":"naga","name":"나가","english":"NAGA","type":"attack","rarity":"common","color":"#4ba9a0","dark":"#1d5b58","spin":"ccw","motif":"세 갈래로 흐르는 뱀 비늘형 곡선 날","shape":7},{"id":"lynx","name":"링스","english":"LYNX","type":"attack","rarity":"common","color":"#c08e62","dark":"#69482f","spin":"cw","motif":"서로 마주 보는 두 개의 뾰족한 귀형 날","shape":6},{"id":"kitsune","name":"키츠네","english":"KITSUNE","type":"balance","rarity":"common","color":"#dd9360","dark":"#79432d","spin":"ccw","motif":"두 갈래 여우 꼬리가 서로 반대 방향으로 휘어지는 형태","shape":7},{"id":"minos","name":"미노스","english":"MINOS","type":"balance","rarity":"common","color":"#b7a06c","dark":"#66552f","spin":"cw","motif":"네 방향으로 각진 미궁 벽을 쌓은 블록형","shape":7},{"id":"zephyr","name":"세피르","english":"ZEPHYR","type":"balance","rarity":"common","color":"#7ebec9","dark":"#386d78","spin":"ccw","motif":"두 갈래 바람결 리본이 길게 휘어지는 구조","shape":6},{"id":"pixie","name":"픽시","english":"PIXIE","type":"balance","rarity":"common","color":"#c78fbe","dark":"#744d72","spin":"cw","motif":"두 장의 작은 날개가 좌우로 펼쳐지는 경량형","shape":6},{"id":"clover","name":"클로버","english":"CLOVER","type":"balance","rarity":"common","color":"#70af73","dark":"#37613b","spin":"ccw","motif":"네 잎이 둥글게 펼쳐지는 꽃형 레이어","shape":6},{"id":"iseulen","name":"이슬렌","english":"ISEULEN","type":"stamina","rarity":"common","color":"#8ec9d8","dark":"#416c7a","spin":"ccw","motif":"세 개의 물방울 날이 간격을 두고 배치된 형태","shape":6},{"id":"kaf","name":"카프","english":"KAF","type":"stamina","rarity":"common","color":"#d4bc79","dark":"#756333","spin":"cw","motif":"네 조각 물고기 비늘판이 맞물리는 구조","shape":6},{"id":"lagoon","name":"라군","english":"LAGOON","type":"stamina","rarity":"common","color":"#4b9bb6","dark":"#1f526e","spin":"ccw","motif":"세 방향 파도 곡선 날이 겹치는 물결형","shape":7},{"id":"shellion","name":"쉘리온","english":"SHELLION","type":"stamina","rarity":"common","color":"#9fb9a5","dark":"#526b5b","spin":"cw","motif":"네 겹 조개 능선이 바깥쪽으로 퍼지는 형태","shape":6},{"id":"nautilus","name":"노틸러스","english":"NAUTILUS","type":"stamina","rarity":"common","color":"#b5a4d2","dark":"#5b4f78","spin":"ccw","motif":"중심으로 말려드는 단일 나선형 곡선 날","shape":7},{"id":"badgerion","name":"오소리온","english":"BADGERION","type":"defense","rarity":"common","color":"#9a8974","dark":"#554637","spin":"cw","motif":"네 장의 두꺼운 오소리 등판형 방어 블록","shape":7},{"id":"boargon","name":"보어곤","english":"BOARGON","type":"defense","rarity":"common","color":"#ae795f","dark":"#633e2d","spin":"ccw","motif":"서로 마주 보는 한 쌍의 멧돼지 엄니형","shape":7},{"id":"kraken","name":"크라켄","english":"KRAKEN","type":"defense","rarity":"common","color":"#6f91a3","dark":"#344e63","spin":"cw","motif":"세 갈래 굵은 촉수가 중심부에서 뻗는 구조","shape":8},{"id":"molga","name":"몰가","english":"MOLGA","type":"defense","rarity":"common","color":"#91a66e","dark":"#4f5e37","spin":"ccw","motif":"네 갈래 두더지 발톱형 충격 돌기","shape":6},{"id":"bearok","name":"베어록","english":"BEAROK","type":"defense","rarity":"common","color":"#a77e58","dark":"#59412e","spin":"cw","motif":"네 개의 넓은 발바닥형 충격판","shape":8}];
 const beyPartIds={};
 const tierPartBonus={common:1,rare:2,epic:3,legendary:4,mythic:5};
 for(const bey of beyCatalog){
@@ -1151,7 +1151,7 @@ function openLauncherSequence(){for(let i=0;i<2;i++){const l=getLauncher(equippe
 function updateLauncherPointer(i,e){const travel=launcherTravelPx(i),delta=Math.max(0,Math.min(travel,e.clientY-launchStartY[i]));launchPull[i]=delta/travel;launchPower[i]=launchPull[i];renderLaunchPull(i);}
 [0,1].forEach(i=>{const grip=$('launcherGrip'+(i+1));grip.addEventListener('pointerdown',e=>{e.preventDefault();launchPointers[i]=e.pointerId;launchStartY[i]=e.clientY;grip.setPointerCapture(e.pointerId);launchPull[i]=0;launchPower[i]=0;renderLaunchPull(i)});grip.addEventListener('pointermove',e=>{if(launchPointers[i]===e.pointerId)updateLauncherPointer(i,e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>grip.addEventListener(ev,e=>{if(launchPointers[i]===e.pointerId){updateLauncherPointer(i,e);launchPointers[i]=null;if(onlineMode&&onlineRole&&i===onlineLocalIndex())sendNet({type:'launchPull',player:i,power:launchPower[i]});}}));});
 $('launchNow').onclick=confirmOnlineLaunch;$('cancelLaunch').onclick=cancelOnlineLaunch;
-function restoreCpuOpponent(){if(cpuOriginalBuild){builds[1]=JSON.parse(JSON.stringify(cpuOriginalBuild));cpuOriginalBuild=null;}cpuMode=false;$('p2Card').classList.remove('cpu-opponent');$('p2Card').querySelector('.player-head b').innerHTML='<span style="color:var(--pink)">02</span> PLAYER TWO';$('p2Card').querySelector('.p-tag').textContent='RIGHT SIDE';$('previewName2').textContent=getPart(builds[1].layer).name;$('cpuProgress').textContent='CPU 도전 기록 · '+cpuWins+'승';}
+function restoreCpuOpponent(){if(cpuOriginalBuild){builds[1]=JSON.parse(JSON.stringify(cpuOriginalBuild));cpuOriginalBuild=null;}cpuMode=false;$('p2Card').classList.remove('cpu-opponent');$('p2Card').querySelector('.player-head b').innerHTML='<span style="color:var(--pink)">02</span> PLAYER TWO';$('p2Card').querySelector('.p-tag').textContent='RIGHT SIDE';$('previewName2').textContent=getLobbyPreviewName(builds[1]);$('cpuProgress').textContent='CPU 도전 기록 · '+cpuWins+'승';}
 function setLocalMode(){if(cpuMode)restoreCpuOpponent();onlineMode=false;onlineRole=null;document.querySelectorAll('.mode-chip').forEach(x=>x.classList.remove('active'));$('localMode').classList.add('active');updateAllBuildUI();}
 function beginCpuChallenge(){if(!cpuOriginalBuild)cpuOriginalBuild=JSON.parse(JSON.stringify(builds[1]));cpuMode=true;onlineMode=false;onlineRole=null;cpuDifficulty=$('cpuDifficulty').value;try{localStorage.setItem('spinClashCpuDifficulty',cpuDifficulty)}catch{}const opponents=['cerberus','ignis','obelisk','vampire','granite','basilisk','karkas','leviathan','atlas','phoenix'];const opponentId=opponents[cpuWins%opponents.length];const rival=beyCatalog.find(b=>b.id===opponentId)||beyCatalog[4];const ids=beyPartIds[rival.id];builds[1]={type:rival.type,layer:ids.layer,disk:ids.disk,driver:ids.driver,beyId:rival.id,spinDirection:rival.spin==='cw'?1:-1};updateAllBuildUI();cpuCurrentOpponent=rival.name;$('p2Card').classList.add('cpu-opponent');$('p2Card').querySelector('.player-head b').innerHTML='<span style="color:var(--pink)">CPU</span> CHALLENGER';$('p2Card').querySelector('.p-tag').textContent='AI OPPONENT';$('cpuProgress').textContent=`CPU 도전 ${cpuWins}승 · 다음 상대 ${rival.name}`;$('previewName2').textContent='CPU · '+rival.name;renderPreview(2,getPart(builds[1].layer),getPart(builds[1].disk),getPart(builds[1].driver));document.querySelectorAll('.mode-chip').forEach(x=>x.classList.remove('active'));$('cpuModeBtn').classList.add('active');$('launcherOverlay').classList.add('cpu-mode');openLauncherSequence();}
 $('startLocal').onclick=()=>{setLocalMode();openLauncherSequence()};$('cpuModeBtn').onclick=beginCpuChallenge;try{const savedDifficulty=localStorage.getItem('spinClashCpuDifficulty');if(['easy','normal','hard'].includes(savedDifficulty))$('cpuDifficulty').value=savedDifficulty;}catch{}$('cpuDifficulty').onchange=()=>{cpuDifficulty=$('cpuDifficulty').value;try{localStorage.setItem('spinClashCpuDifficulty',cpuDifficulty)}catch{}};
@@ -1365,59 +1365,59 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   phoenix:['phoenix',6,0],
   tiger:['tigerMask',4,.10],
   cerberus:['cerberus',3,0],
-  ignis:['flameHook',4,.10],
-  obelisk:['obelisk',4,.785],
-  astrion:['starOrbit',5,.18],
+  ignis:['flameHook',2,.10],
+  obelisk:['armorBlock',4,.785],
+  astrion:['starOrbit',4,.18],
   vampire:['doubleBlade',2,0],
   selene:['moonCrescent',2,1.57],
-  granite:['rockArmor',5,.13],
+  granite:['rockArmor',4,.13],
   atlas:['atlasShield',4,.785],
-  arachne:['spiderLeg',8,.04],
-  liger:['lionMane',6,0],
+  arachne:['spiderLeg',4,.04],
+  liger:['lionMane',4,0],
   avion:['hawkWing',2,1.57],
   chimera:['chimeraHead',3,0],
-  aurora:['auroraRibbon',3,.12],
-  griffin:['griffinWing',4,.10],
-  seraph:['angelFeather',6,.52],
-  leviathan:['seaSerpent',4,.04],
-  chiron:['starBow',4,.78],
-  bastion:['castleWall',4,.78],
-  basilisk:['basiliskCoil',5,.04],
+  aurora:['auroraRibbon',2,.12],
+  griffin:['wingCrescent',2,.10],
+  seraph:['wingCrescent',2,.52],
+  leviathan:['seaSerpent',3,.04],
+  chiron:['starBow',2,.78],
+  bastion:['armorBlock',4,.78],
+  basilisk:['basiliskCoil',3,.04],
   karkas:['skeletonFrame',4,0],
   jackal:['jackalSnout',2,0],
   mantis:['mantisScythe',2,1.57],
-  kestrel:['falconBlade',4,.78],
+  kestrel:['crossBlade',2,.78],
   scorpion:['scorpionTail',1,-1.57],
   nova:['novaCore',2,1.57],
   aeon:['hourglass',4,.78],
   libra:['balanceScale',2,1.57],
-  echidna:['spineCrown',7,0],
-  medusa:['medusaSnake',5,.08],
-  strix:['owlWing',4,.78],
-  argos:['argosEye',8,0],
+  echidna:['tridentFork',3,0],
+  medusa:['medusaSnake',3,.08],
+  strix:['owlWing',2,.78],
+  argos:['crossBlade',4,0],
   manta:['mantaWing',2,1.57],
   rhino:['rhinoHorn',1,-1.57],
   scarab:['scarabShell',4,.78],
-  caiman:['crocodileArmor',6,0],
+  caiman:['armorBlock',4,0],
   mastodon:['mastodonTusk',2,0],
-  roc:['rocBeak',3,0],
-  harpy:['harpyClaw',4,.08],
+  roc:['rocBeak',2,0],
+  harpy:['wingCrescent',2,.08],
   fang:['fourFangs',4,.785],
   naga:['nagaCoil',3,.04],
   lynx:['lynxEar',2,1.57],
   kitsune:['foxTail',2,0],
   minos:['minotaurMaze',4,.785],
-  zephyr:['windCrest',3,.12],
-  pixie:['pixieWing',4,.785],
+  zephyr:['windCrest',2,.12],
+  pixie:['wingCrescent',2,.785],
   clover:['cloverLeaf',4,.785],
-  iseulen:['waterDrop',6,.52],
-  kaf:['fishScale',6,0],
-  lagoon:['oceanWave',4,.785],
-  shellion:['shellRidge',5,0],
+  iseulen:['waterDrop',3,.52],
+  kaf:['fishScale',4,0],
+  lagoon:['oceanWave',3,.785],
+  shellion:['shellRidge',4,0],
   nautilus:['nautilusSpiral',1,0],
   badgerion:['badgerPlate',4,.785],
   boargon:['boarTusk',2,0],
-  kraken:['krakenTentacle',6,0],
+  kraken:['krakenTentacle',3,0],
   molga:['moleClaw',4,.785],
   bearok:['bearPaw',4,.785]
  };
@@ -1474,6 +1474,34 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
     g.moveTo(-U*.13,-U*.27);g.lineTo(-U*.25,-U*.55);g.lineTo(-U*.10,-U*.51);
     g.lineTo(0,-U*1.03);g.lineTo(U*.13,-U*.55);g.lineTo(U*.29,-U*.70);
     g.lineTo(U*.16,-U*.35);g.quadraticCurveTo(0,-U*.20,-U*.13,-U*.27);break;
+   case 'armorBlock':
+    // Broad chamfered shield block with a flat crown and recessed shoulders.
+    g.moveTo(-U*.23,-U*.27);g.lineTo(-U*.34,-U*.48);
+    g.lineTo(-U*.29,-U*.79);g.lineTo(-U*.16,-U*.96);
+    g.lineTo(U*.16,-U*.96);g.lineTo(U*.29,-U*.79);
+    g.lineTo(U*.34,-U*.48);g.lineTo(U*.23,-U*.27);
+    g.quadraticCurveTo(0,-U*.20,-U*.23,-U*.27);break;
+   case 'crossBlade':
+    // Split-tip blade with a broad forked striking edge.
+    g.moveTo(-U*.13,-U*.27);g.lineTo(-U*.21,-U*.53);
+    g.lineTo(-U*.10,-U*.69);g.lineTo(-U*.27,-U*.94);
+    g.lineTo(-U*.055,-U*.87);g.lineTo(0,-U*1.045);
+    g.lineTo(U*.065,-U*.87);g.lineTo(U*.28,-U*.96);
+    g.lineTo(U*.12,-U*.69);g.lineTo(U*.21,-U*.53);
+    g.lineTo(U*.13,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.13,-U*.27);break;
+   case 'tridentFork':
+    // Three prongs joined by a reinforced base.
+    g.moveTo(-U*.22,-U*.27);g.bezierCurveTo(-U*.38,-U*.48,-U*.32,-U*.72,-U*.20,-U*.96);
+    g.lineTo(-U*.07,-U*.77);g.lineTo(0,-U*1.04);g.lineTo(U*.08,-U*.77);
+    g.lineTo(U*.22,-U*.96);g.bezierCurveTo(U*.34,-U*.72,U*.38,-U*.48,U*.22,-U*.27);
+    g.quadraticCurveTo(0,-U*.19,-U*.22,-U*.27);break;
+   case 'wingCrescent':
+    // Broad swept wing with a curved trailing edge and sharp outer tip.
+    g.moveTo(-U*.12,-U*.28);g.bezierCurveTo(-U*.42,-U*.36,-U*.60,-U*.72,-U*.43,-U*.99);
+    g.quadraticCurveTo(-U*.15,-U*.83,U*.04,-U*.64);
+    g.quadraticCurveTo(U*.20,-U*.84,U*.43,-U*.94);
+    g.bezierCurveTo(U*.36,-U*.62,U*.23,-U*.38,U*.12,-U*.27);
+    g.quadraticCurveTo(0,-U*.20,-U*.12,-U*.28);break;
    case 'doubleBlade':
     // Twin opposing blades: a slim pointed blade with two sharpened edges and a raised central ridge.
     g.moveTo(-U*.095,-U*.29);
@@ -1626,11 +1654,17 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    g.beginPath();g.arc(U*.15,-U*.80,U*.027,0,Math.PI*2);g.fillStyle='#fff4d9';g.fill();
    g.beginPath();g.arc(U*.15,-U*.80,U*.013,0,Math.PI*2);g.fillStyle='#101827';g.fill();
   }
-  if(['phoenix','feather','hookFeather','smallWing','hawkWing','griffinWing','falconBlade','harpyClaw','owlWing','pixieWing'].includes(f)){
+  if(['phoenix','feather','hookFeather','smallWing','hawkWing','griffinWing','falconBlade','harpyClaw','owlWing','pixieWing','wingCrescent'].includes(f)){
    for(let j=0;j<(tier>=4?1:3);j++){g.beginPath();g.moveTo(-U*(.09+j*.02),-U*(.47+j*.07));g.quadraticCurveTo(U*(.03+j*.04),-U*(.65+j*.07),U*(.18+j*.03),-U*(.80+j*.03));g.strokeStyle=j===0?'#ffffffdc':rim;g.lineWidth=U*.018;g.stroke();}
   }
-  if(['tigerMask','atlasShield','castleWall','scarabShell','badgerPlate','bearPaw'].includes(f)){
+  if(['tigerMask','atlasShield','castleWall','scarabShell','badgerPlate','bearPaw','armorBlock'].includes(f)){
    for(let j=0;j<(tier>=4?2:3);j++){g.beginPath();g.moveTo(-U*.17,-U*(.50+j*.095));g.quadraticCurveTo(0,-U*(.57+j*.095),U*.17,-U*(.50+j*.095));g.strokeStyle=j===1?layer.dark:'#ffffffc9';g.lineWidth=j===1?U*.036:U*.020;g.stroke();}
+  }
+  if(f==='tridentFork'||f==='crossBlade'){
+   g.beginPath();g.moveTo(0,-U*.42);g.lineTo(0,-U*.91);
+   g.moveTo(-U*.13,-U*.53);g.lineTo(-U*.24,-U*.76);
+   g.moveTo(U*.13,-U*.53);g.lineTo(U*.24,-U*.76);
+   g.strokeStyle='#ffffffd9';g.lineWidth=U*.023;g.stroke();
   }
   if(['seaSerpent','basiliskCoil','medusaSnake','nagaCoil','krakenTentacle','fishScale','crocodileArmor'].includes(f)){
    for(let j=0;j<(tier>=4?2:3);j++){g.beginPath();g.arc(-U*.01,-U*(.51+j*.105),U*.065,Math.PI*.10,Math.PI*.92);g.strokeStyle=j%2?rim:layer.color;g.lineWidth=U*.024;g.stroke();}
@@ -1811,7 +1845,19 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  g.restore();
 }
 function renderPreview(prefix,layer,disk,driver){const c=$('preview'+prefix);if(!c)return;const g=c.getContext('2d');const w=c.width,h=c.height;g.clearRect(0,0,w,h);const accent=colors[prefix-1];g.save();g.translate(w/2,h/2+2);g.scale(1,.82);drawAssembledTop(g,layer,disk,driver,Math.min(w,h)*.365,performance.now()/1800+(prefix===2?1.1:0),accent);g.restore();}
-function renderLobbyPreviews(){if(state!=='lobby')return;for(let i=0;i<2;i++){const b=builds[i];renderPreview(i+1,getPart(b.layer),getPart(b.disk),getPart(b.driver))}}
+function getLobbyPreviewName(build){
+ const bey=build?.beyId?beyCatalog.find(item=>item.id===build.beyId):null;
+ if(bey)return bey.name;
+ return getPart(build.layer).name.replace(/\s*레이어\s*$/,'').trim();
+}
+function renderLobbyPreviews(){
+ if(state!=='lobby')return;
+ for(let i=0;i<2;i++){
+  const b=builds[i],label=$('previewName'+(i+1));
+  if(label)label.textContent=getLobbyPreviewName(b);
+  renderPreview(i+1,getPart(b.layer),getPart(b.disk),getPart(b.driver));
+ }
+}
 function drawNeonTrail(t){if(!t.setType||!t.trail||t.trail.length<2)return;const color=SET_TRAIL_COLORS[t.setType]||'#ffffff';ctx.save();ctx.lineCap='round';ctx.lineJoin='round';for(let i=1;i<t.trail.length;i++){const a=t.trail[i-1],b=t.trail[i],age=(a.age+b.age)*.5,tailFade=Math.max(0,1-age/1.25),headFade=.12+.88*(i/(t.trail.length-1));const alpha=tailFade*headFade;if(alpha<=.015)continue;const deck=arenaForFloor(t.floor||0),x1=deck.cx+a.x*deck.rx,y1=deck.cy+a.y*deck.ry,x2=deck.cx+b.x*deck.rx,y2=deck.cy+b.y*deck.ry;ctx.globalAlpha=alpha*.82;ctx.strokeStyle=color;ctx.lineWidth=2.5+headFade*2;ctx.shadowColor=color;ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.globalAlpha=alpha*.38;ctx.lineWidth=7+headFade*3;ctx.shadowBlur=18;ctx.stroke();}ctx.restore();}
 let burstPieces=[];
 function spawnBurstPieces(t){if(!t||t.burstExploded)return;t.burstExploded=true;const p=world(t),base=Math.min(W,H)*.052;const partData=[{kind:'layer',color:getPart(t.build.layer).color,vx:-1.8,vy:-1.9,rot:8},{kind:'disk',color:getPart(t.build.disk).color,vx:2.1,vy:-.7,rot:-10},{kind:'driver',color:getPart(t.build.driver).color,vx:.1,vy:2.3,rot:13}];burstPieces=partData.map(d=>({...d,x:p.x,y:p.y,scale:base*.53,angle:t.angle,started:performance.now(),life:1.05}));addBurst(p.x,p.y,'#fff1c9',65,2.0);playSfx('burst');showBurstWords();}
