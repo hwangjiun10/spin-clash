@@ -1309,8 +1309,9 @@ function collision(a,b,dt){if((a.floor||0)!==(b.floor||0))return;const dx=b.x-a.
  // The higher-stamina top takes burst risk based on the stamina gap; the lower top absorbs a smaller share on each contact.
  const higherStaminaTop=staminaBeforeA>=staminaBeforeB?a:b,lowerStaminaTop=higherStaminaTop===a?b:a;
  const staminaGap=Math.abs(staminaBeforeA-staminaBeforeB),spinGap=staminaGap/100;
- if(!sameSpin&&lowerStaminaTop.stamina<48&&spinGap>.36){showBeginnerHint('저속피니시 발동!',`좌회전과 우회전 베이가 충돌했고 스태미나 차이가 커서, 스태미나가 더 높은 베이의 버스트 게이지가 크게 상승했어. 같은 회전 방향끼리는 발동하지 않아.`,5600,true,'low-speed-finish');
+ if(!sameSpin&&lowerStaminaTop.stamina<48&&spinGap>.36){
   if(!centerGuarded(higherStaminaTop)){
+   showBeginnerHint('저속피니시 발동!',`좌회전과 우회전 베이가 충돌했고 스태미나 차이가 커서, 스태미나가 더 높은 베이의 버스트 게이지가 크게 상승했어. 같은 회전 방향끼리는 발동하지 않아.`,5600,true,'low-speed-finish');
    higherStaminaTop.burst=Math.max(higherStaminaTop.burst,Math.min(100,staminaGap));
    higherStaminaTop.burstRecoverWait=2.6;
   }
