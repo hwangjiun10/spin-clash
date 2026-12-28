@@ -1356,13 +1356,6 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  g.beginPath();g.arc(0,0,U*.69,0,Math.PI*2);g.strokeStyle='#ffffff80';g.lineWidth=U*.018;g.stroke();
  g.beginPath();g.arc(0,0,U*.50,0,Math.PI*2);g.strokeStyle='#07111f';g.lineWidth=U*.09;g.stroke();
  g.beginPath();g.arc(0,0,U*.50,0,Math.PI*2);g.strokeStyle=layer.color;g.lineWidth=U*.019;g.stroke();
- if(beyId==='dragon'){
-  const dragonCore=g.createRadialGradient(-U*.12,-U*.14,U*.035,0,0,U*.56);
-  dragonCore.addColorStop(0,'#bf5b8b');dragonCore.addColorStop(.42,'#832e68');dragonCore.addColorStop(.78,'#393c72');dragonCore.addColorStop(1,'#14213f');
-  g.beginPath();g.arc(0,0,U*.535,0,Math.PI*2);g.fillStyle=dragonCore;g.fill();
-  g.lineWidth=U*.032;g.strokeStyle='#a84f83';g.stroke();
-  g.beginPath();g.arc(0,0,U*.475,0,Math.PI*2);g.strokeStyle='#7894ca';g.lineWidth=U*.016;g.stroke();
- }
  function motifPath(f){
   g.beginPath();
   switch(f){
@@ -1586,96 +1579,47 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   g.restore();
  }
  function drawDragonFeature(){
-  // Inner blue dragon armour fills the space around the driver instead of leaving an empty ring.
-  const inner=g.createRadialGradient(-U*.13,-U*.18,U*.04,0,0,U*.70);
-  inner.addColorStop(0,'#6eb9ff');inner.addColorStop(.26,'#287bdb');inner.addColorStop(.62,'#124c9b');inner.addColorStop(1,'#081c43');
-  g.beginPath();g.arc(0,0,U*.69,0,Math.PI*2);g.fillStyle=inner;g.fill();
-  g.lineWidth=U*.045;g.strokeStyle='#0a2f69';g.stroke();
-  g.beginPath();g.arc(0,0,U*.665,0,Math.PI*2);g.lineWidth=U*.019;g.strokeStyle='#8fc9ff';g.stroke();
-  g.beginPath();g.arc(0,0,U*.555,0,Math.PI*2);g.lineWidth=U*.026;g.strokeStyle='#174b91';g.stroke();
-
-  // Raised oval scale plates form a continuous blue ring around the central driver.
-  for(let i=0;i<10;i++){
-   const angle=-Math.PI/2+i*Math.PI*2/10;
-   if(i===9||i===0||i===1)continue; // leave space for the dragon's crown/head at the top
-   g.save();g.rotate(angle);
-   g.translate(0,-U*.605);g.rotate(Math.PI/2);
-   g.save();g.translate(0,U*.018);
-   g.beginPath();g.ellipse(0,0,U*.105,U*.155,0,0,Math.PI*2);
-   g.fillStyle='#071a3d';g.shadowColor='#020b1b';g.shadowBlur=U*.045;g.fill();g.restore();
-   g.beginPath();g.ellipse(0,0,U*.105,U*.155,0,0,Math.PI*2);
-   const scaleMetal=g.createLinearGradient(-U*.08,-U*.15,U*.08,U*.15);
-   scaleMetal.addColorStop(0,'#a8dcff');scaleMetal.addColorStop(.25,'#4d9ff0');scaleMetal.addColorStop(.68,'#1d5db5');scaleMetal.addColorStop(1,'#0b2d69');
-   g.fillStyle=scaleMetal;g.fill();g.lineWidth=U*.021;g.strokeStyle='#9ed3ff';g.stroke();
-   g.beginPath();g.ellipse(-U*.012,-U*.025,U*.063,U*.105,-.15,Math.PI*1.08,Math.PI*1.88);
-   g.strokeStyle='#d8efff';g.lineWidth=U*.018;g.stroke();
-   g.restore();
-  }
-
-  // A compact dragon mask/crown closes the top of the scale ring.
-  g.save();g.translate(0,-U*.595);
-  const head=g.createLinearGradient(0,-U*.17,0,U*.16);
-  head.addColorStop(0,'#b4e2ff');head.addColorStop(.25,'#438fe1');head.addColorStop(.70,'#1656aa');head.addColorStop(1,'#092858');
-  g.beginPath();g.moveTo(-U*.205,U*.07);
-  g.bezierCurveTo(-U*.235,-U*.02,-U*.19,-U*.15,-U*.09,-U*.14);
-  g.lineTo(-U*.035,-U*.075);g.lineTo(0,-U*.17);g.lineTo(U*.035,-U*.075);
-  g.lineTo(U*.09,-U*.14);g.bezierCurveTo(U*.19,-U*.15,U*.235,-U*.02,U*.205,U*.07);
-  g.lineTo(U*.105,U*.145);g.quadraticCurveTo(0,U*.205,-U*.105,U*.145);g.closePath();
-  g.fillStyle=head;g.shadowColor='#071b42';g.shadowBlur=U*.05;g.fill();g.shadowBlur=0;
-  g.lineWidth=U*.026;g.strokeStyle='#b6e2ff';g.stroke();
-  // Short swept horns and two luminous eyes, kept as filled shapes rather than many outlines.
-  g.beginPath();g.moveTo(-U*.12,-U*.09);g.quadraticCurveTo(-U*.22,-U*.22,-U*.245,-U*.19);
-  g.quadraticCurveTo(-U*.205,-U*.08,-U*.12,-U*.035);
-  g.moveTo(U*.12,-U*.09);g.quadraticCurveTo(U*.22,-U*.22,U*.245,-U*.19);
-  g.quadraticCurveTo(U*.205,-U*.08,U*.12,-U*.035);
-  g.fillStyle='#6eb6ff';g.fill();
-  g.beginPath();g.ellipse(-U*.085,-U*.015,U*.027,U*.043,-.4,0,Math.PI*2);
-  g.ellipse(U*.085,-U*.015,U*.027,U*.043,.4,0,Math.PI*2);
-  g.fillStyle='#e9f8ff';g.shadowColor='#73caff';g.shadowBlur=U*.07;g.fill();g.shadowBlur=0;
-  g.beginPath();g.ellipse(-U*.085,-U*.015,U*.010,U*.029,0,0,Math.PI*2);
-  g.ellipse(U*.085,-U*.015,U*.010,U*.029,0,0,Math.PI*2);
-  g.fillStyle='#082b62';g.fill();
-  g.beginPath();g.moveTo(-U*.055,U*.095);g.quadraticCurveTo(0,U*.13,U*.055,U*.095);
-  g.strokeStyle='#d6efff';g.lineWidth=U*.022;g.stroke();
-  g.restore();
-
-  // Two enormous curved double-edged swords orbit the layer in opposing directions.
-  function swordBlade(rotation){
+  // No dragon face or scales: two large curved double-edged swords wrap around the layer's outside rim.
+  function wrapBlade(rotation){
    g.save();g.rotate(rotation);
    g.save();g.translate(0,U*.035);
-   g.beginPath();g.moveTo(-U*.16,-U*.405);
-   g.bezierCurveTo(-U*.34,-U*.55,-U*.505,-U*.78,-U*.52,-U*.96);
-   g.quadraticCurveTo(-U*.515,-U*1.045,-U*.425,-U*1.075);
-   g.bezierCurveTo(-U*.255,-U*1.005,-U*.145,-U*.84,-U*.045,-U*.655);
-   g.bezierCurveTo(U*.055,-U*.50,U*.19,-U*.425,U*.29,-U*.375);
-   g.quadraticCurveTo(U*.05,-U*.285,-U*.16,-U*.405);g.closePath();
-   g.fillStyle='#09122b';g.shadowColor='#050a1e';g.shadowBlur=U*.065;g.fill();g.restore();
-   g.beginPath();g.moveTo(-U*.16,-U*.405);
-   g.bezierCurveTo(-U*.34,-U*.55,-U*.505,-U*.78,-U*.52,-U*.96);
-   g.quadraticCurveTo(-U*.515,-U*1.045,-U*.425,-U*1.075);
-   g.bezierCurveTo(-U*.255,-U*1.005,-U*.145,-U*.84,-U*.045,-U*.655);
-   g.bezierCurveTo(U*.055,-U*.50,U*.19,-U*.425,U*.29,-U*.375);
-   g.quadraticCurveTo(U*.05,-U*.285,-U*.16,-U*.405);g.closePath();
-   const sword=g.createLinearGradient(-U*.49,-U*1.04,U*.20,-U*.32);
-   sword.addColorStop(0,'#ff9a9d');sword.addColorStop(.18,'#d64d62');sword.addColorStop(.43,'#a62549');
-   sword.addColorStop(.70,'#70406f');sword.addColorStop(.88,'#394e86');sword.addColorStop(1,'#172a53');
-   g.fillStyle=sword;g.shadowColor='#782c68';g.shadowBlur=U*.10;g.fill();g.shadowBlur=0;
-   g.lineWidth=U*.034;g.strokeStyle='#1b2449';g.stroke();
-   // Two clean cutting bevels, one warm and one cool, describe the twin-edged blade.
-   g.beginPath();g.moveTo(-U*.455,-U*1.025);
-   g.bezierCurveTo(-U*.43,-U*.84,-U*.30,-U*.63,-U*.115,-U*.445);
-   g.strokeStyle='#ffb0bb';g.lineWidth=U*.024;g.stroke();
-   g.beginPath();g.moveTo(-U*.405,-U*1.015);
-   g.bezierCurveTo(-U*.29,-U*.84,-U*.19,-U*.67,-U*.035,-U*.515);
-   g.strokeStyle='#86b7ee';g.lineWidth=U*.018;g.stroke();
-   // Small solid guard at the root: no pointed decorative end caps.
-   g.beginPath();g.moveTo(-U*.19,-U*.43);g.quadraticCurveTo(0,-U*.51,U*.17,-U*.39);
-   g.quadraticCurveTo(U*.10,-U*.32,-U*.01,-U*.35);g.quadraticCurveTo(-U*.11,-U*.32,-U*.19,-U*.43);
-   g.fillStyle='#73335f';g.fill();g.lineWidth=U*.018;g.strokeStyle='#a9c6ee';g.stroke();
+   g.beginPath();
+   g.moveTo(-U*.40,-U*.72);
+   g.bezierCurveTo(-U*.76,-U*.78,-U*1.00,-U*.43,-U*1.015,-U*.045);
+   g.bezierCurveTo(-U*1.02,U*.34,-U*.80,U*.73,-U*.47,U*.91);
+   g.quadraticCurveTo(-U*.405,U*.955,-U*.385,U*.865);
+   g.bezierCurveTo(-U*.67,U*.68,-U*.865,U*.32,-U*.875,-U*.045);
+   g.bezierCurveTo(-U*.88,-U*.36,-U*.68,-U*.65,-U*.405,-U*.655);
+   g.closePath();g.fillStyle='#071025';g.shadowColor='#05091a';g.shadowBlur=U*.07;g.fill();g.restore();
+   g.beginPath();
+   g.moveTo(-U*.40,-U*.72);
+   g.bezierCurveTo(-U*.76,-U*.78,-U*1.00,-U*.43,-U*1.015,-U*.045);
+   g.bezierCurveTo(-U*1.02,U*.34,-U*.80,U*.73,-U*.47,U*.91);
+   g.quadraticCurveTo(-U*.405,U*.955,-U*.385,U*.865);
+   g.bezierCurveTo(-U*.67,U*.68,-U*.865,U*.32,-U*.875,-U*.045);
+   g.bezierCurveTo(-U*.88,-U*.36,-U*.68,-U*.65,-U*.405,-U*.655);
+   g.closePath();
+   const bladeMetal=g.createLinearGradient(-U*1.0,-U*.35,-U*.35,U*.55);
+   bladeMetal.addColorStop(0,'#f2a0ab');bladeMetal.addColorStop(.22,'#c94a61');
+   bladeMetal.addColorStop(.48,'#982b50');bladeMetal.addColorStop(.72,'#594274');
+   bladeMetal.addColorStop(1,'#253c70');
+   g.fillStyle=bladeMetal;g.fill();g.lineWidth=U*.038;g.strokeStyle='#172345';g.stroke();
+   // Two continuous bevels describe both cutting edges of the same curved blade.
+   g.beginPath();g.moveTo(-U*.955,-U*.12);
+   g.bezierCurveTo(-U*.925,-U*.43,-U*.70,-U*.68,-U*.425,-U*.68);
+   g.strokeStyle='#f5b0bc';g.lineWidth=U*.026;g.stroke();
+   g.beginPath();g.moveTo(-U*.43,-U*.62);
+   g.bezierCurveTo(-U*.72,-U*.56,-U*.84,-U*.29,-U*.84,-U*.045);
+   g.bezierCurveTo(-U*.84,U*.28,-U*.66,U*.59,-U*.43,U*.82);
+   g.strokeStyle='#82a9e2';g.lineWidth=U*.022;g.stroke();
+   g.beginPath();g.moveTo(-U*.69,-U*.48);
+   g.bezierCurveTo(-U*.79,-U*.23,-U*.77,U*.23,-U*.54,U*.55);
+   g.strokeStyle='#e9b4c6';g.lineWidth=U*.016;g.stroke();
    g.restore();
   }
-  swordBlade(-.43);
-  swordBlade(Math.PI-.43);
+  // Opposite arcs form a near-continuous protective ring around the layer's perimeter.
+  wrapBlade(0);
+  wrapBlade(Math.PI);
  }
  if(spec){if(form==='dragon')drawDragonFeature();else for(let k=0;k<count;k++)drawUnit(form,phase+k*Math.PI*2/count,k);}
  else{
