@@ -2196,4 +2196,54 @@ document.addEventListener('keydown',e=>{
 })();
 </script>
 
+
+<script>
+/* Mythic signature engraving: shared by the live arena and assembly preview. */
+(function(){
+ const base=drawAssembledTop;
+ drawAssembledTop=function(g,layer,disk,driver,scale,angle,accent){
+  base(g,layer,disk,driver,scale,angle,accent);
+  if(!layer || layer.rarity!=='mythic')return;
+  const id=layer.id, name=(layer.name||'')+' '+id;
+  const kind=/dragon|드래곤/i.test(name)?'dragon':/monster|몬스터/i.test(name)?'monster':/phoenix|피닉스/i.test(name)?'phoenix':/tiger|타이거/i.test(name)?'tiger':'other';
+  const n=kind==='phoenix'?6:kind==='dragon'?4:kind==='monster'?3:kind==='tiger'?4:6;
+  g.save();g.rotate(angle);g.scale(scale,scale);
+  const light=kind==='phoenix'?'#fff0a0':kind==='dragon'?'#b7edff':kind==='monster'?'#ffd2ce':'#b8ffce';
+  const mid=layer.color, dark=layer.dark;
+  function fillPath(draw){
+   g.beginPath();draw();g.closePath();
+   const grad=g.createLinearGradient(-.22,-1,.22,-.46);
+   grad.addColorStop(0,light);grad.addColorStop(.24,mid);grad.addColorStop(.63,dark);grad.addColorStop(1,mid);
+   g.fillStyle=grad;g.fill();g.lineWidth=.025;g.strokeStyle=light;g.stroke();
+  }
+  for(let k=0;k<n;k++){
+   g.save();g.rotate(k*Math.PI*2/n);
+   if(kind==='dragon'){
+    // Four swept, paired wing plates; no dragon illustration.
+    fillPath(()=>{g.moveTo(-.35,-.72);g.bezierCurveTo(-.20,-.91,.10,-1.02,.38,-.91);g.bezierCurveTo(.20,-.88,.12,-.73,.23,-.63);g.quadraticCurveTo(-.06,-.70,-.35,-.72);});
+    g.strokeStyle=light;g.lineWidth=.025;g.beginPath();g.moveTo(-.20,-.76);g.quadraticCurveTo(.02,-.89,.25,-.91);g.moveTo(-.10,-.73);g.quadraticCurveTo(.06,-.83,.19,-.85);g.stroke();
+   }else if(kind==='phoenix'){
+    fillPath(()=>{g.moveTo(-.22,-.70);g.bezierCurveTo(-.22,-.87,-.02,-1.03,.23,-.98);g.bezierCurveTo(.12,-.90,.08,-.76,.18,-.67);g.quadraticCurveTo(0,-.62,-.22,-.70);});
+    g.strokeStyle=light;g.lineWidth=.022;g.beginPath();g.moveTo(-.12,-.71);g.quadraticCurveTo(-.05,-.86,.13,-.94);g.moveTo(-.04,-.72);g.quadraticCurveTo(.03,-.83,.11,-.88);g.stroke();
+   }else if(kind==='monster'){
+    for(let j=-1;j<=1;j++){g.save();g.translate(j*.15,0);
+     fillPath(()=>{g.moveTo(-.075,-.69);g.quadraticCurveTo(-.10,-.89,.07,-.99);g.quadraticCurveTo(.02,-.84,.10,-.74);g.lineTo(.04,-.66);});
+     g.restore();}
+   }else if(kind==='tiger'){
+    for(let j=0;j<3;j++){g.save();g.translate((j-1)*.13,0);
+     fillPath(()=>{g.moveTo(-.09,-.72);g.lineTo(-.08,-.89);g.quadraticCurveTo(0,-.97,.08,-.89);g.lineTo(.09,-.72);g.lineTo(0,-.65);});g.restore();}
+   }else{
+    fillPath(()=>{g.moveTo(-.19,-.72);g.quadraticCurveTo(-.12,-1,.19,-.95);g.lineTo(.16,-.71);g.quadraticCurveTo(0,-.63,-.19,-.72);});
+   }
+   g.restore();
+  }
+  // Central gemstone uses the selected layer's palette, not a fixed gold hub.
+  const gem=g.createRadialGradient(-.07,-.08,.01,0,0,.24);
+  gem.addColorStop(0,'#ffffff');gem.addColorStop(.22,light);gem.addColorStop(.58,mid);gem.addColorStop(1,dark);
+  g.beginPath();g.arc(0,0,.22,0,Math.PI*2);g.fillStyle=gem;g.fill();g.strokeStyle=light;g.lineWidth=.028;g.stroke();
+  g.restore();
+ };
+})();
+</script>
+
 </body></html>
