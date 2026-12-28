@@ -1276,410 +1276,129 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  if(diskTier>=2){g.save();g.rotate((ds%360)*Math.PI/180);g.strokeStyle=diskTier>=4?'#fff3bf':'#ffffff99';g.lineWidth=scale*.018;for(let k=0;k<seg;k++){g.rotate(Math.PI*2/seg);g.beginPath();g.moveTo(0,-scale*.29);g.lineTo(0,-scale*.40);g.stroke()}g.restore()}
  if(diskTier>=3){g.save();g.shadowColor=disk.color;g.shadowBlur=scale*.25;g.strokeStyle=diskTier===4?'#ffe1f5':'#fff0c8';g.lineWidth=scale*.025;g.beginPath();for(let k=0;k<seg;k++){const a=k*Math.PI*2/seg;const x=Math.cos(a)*scale*.80,y=Math.sin(a)*scale*.80;k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.stroke();g.restore()}
  g.restore();
- // LAYER: Bey-specific top silhouettes, designed from each Bey's name and motif.
- // The Dragon is intentionally a pair of opposing dragon heads, not a flower-like radial blade.
- const beyId=layer.beyId||'';
- const layerStyles={
-  dragon:{form:'dragon',count:2,offset:0,spread:0},
-  monster:{form:'claw',count:3,offset:.08,spread:.04},
-  phoenix:{form:'feather',count:6,offset:.03,spread:0},
-  tiger:{form:'armor',count:4,offset:0,spread:0},
-  cerberus:{form:'threeHeads',count:3,offset:0,spread:.04},
-  ignis:{form:'fireHook',count:4,offset:.12,spread:.025},
-  obelisk:{form:'pillar',count:4,offset:Math.PI/4,spread:0},
-  astrion:{form:'starOrbit',count:5,offset:.16,spread:.12},
-  vampire:{form:'fangCrescent',count:2,offset:0,spread:.06},
-  selene:{form:'moon',count:2,offset:Math.PI/2,spread:.02},
-  granite:{form:'rockPlate',count:5,offset:.12,spread:.035},
-  atlas:{form:'shield',count:4,offset:Math.PI/4,spread:0},
-  arachne:{form:'spider',count:8,offset:.08,spread:.08},
-  liger:{form:'mane',count:6,offset:0,spread:.04},
-  avion:{form:'wing',count:2,offset:Math.PI/2,spread:.10},
-  chimera:{form:'chimera',count:3,offset:0,spread:.08},
-  aurora:{form:'ribbon',count:3,offset:.12,spread:.12},
-  griffin:{form:'talonWing',count:4,offset:.10,spread:.04},
-  seraph:{form:'feather',count:6,offset:Math.PI/6,spread:.08},
-  leviathan:{form:'seaSerpent',count:4,offset:.04,spread:.07},
-  chiron:{form:'orbitBow',count:4,offset:Math.PI/4,spread:.08},
-  bastion:{form:'wall',count:4,offset:Math.PI/4,spread:0},
-  basilisk:{form:'scaleSerpent',count:6,offset:.04,spread:.05},
-  karkas:{form:'boneFrame',count:4,offset:0,spread:.03},
-  jackal:{form:'longSnout',count:2,offset:0,spread:.03},
-  mantis:{form:'mantisScythe',count:2,offset:Math.PI/2,spread:.02},
-  kestrel:{form:'falconWing',count:4,offset:Math.PI/4,spread:.07},
-  scorpion:{form:'scorpionTail',count:1,offset:-Math.PI/2,spread:0},
-  nova:{form:'dualCore',count:2,offset:0,spread:.05},
-  aeon:{form:'timeRing',count:8,offset:Math.PI/8,spread:0},
-  libra:{form:'balance',count:2,offset:Math.PI/2,spread:.06},
-  echidna:{form:'spineArc',count:8,offset:0,spread:.035},
-  medusa:{form:'snakeHead',count:5,offset:.08,spread:.08},
-  strix:{form:'owlFeather',count:6,offset:Math.PI/6,spread:.035},
-  argos:{form:'ridgeEye',count:8,offset:0,spread:.025},
-  manta:{form:'mantaWing',count:2,offset:Math.PI/2,spread:.02},
-  rhino:{form:'rhinoHorn',count:1,offset:-Math.PI/2,spread:0},
-  scarab:{form:'scarabShell',count:4,offset:Math.PI/4,spread:.02},
-  caiman:{form:'crocScale',count:6,offset:0,spread:.025},
-  mastodon:{form:'tusk',count:2,offset:0,spread:.08},
-  roc:{form:'birdBeak',count:3,offset:0,spread:.06},
-  harpy:{form:'hookFeather',count:4,offset:.10,spread:.04},
-  fang:{form:'fang',count:4,offset:Math.PI/4,spread:.02},
-  naga:{form:'serpent',count:3,offset:.02,spread:.10},
-  lynx:{form:'lynxEar',count:2,offset:Math.PI/2,spread:.03},
-  kitsune:{form:'foxTail',count:2,offset:0,spread:.11},
-  minos:{form:'labyrinth',count:4,offset:Math.PI/4,spread:0},
-  zephyr:{form:'windArc',count:3,offset:.12,spread:.12},
-  pixie:{form:'smallWing',count:4,offset:Math.PI/4,spread:.10},
-  clover:{form:'clover',count:4,offset:Math.PI/4,spread:.01},
-  iseulen:{form:'droplet',count:6,offset:Math.PI/6,spread:.03},
-  kaf:{form:'fishScale',count:6,offset:.04,spread:.02},
-  lagoon:{form:'wave',count:4,offset:Math.PI/4,spread:.08},
-  shellion:{form:'shellSpiral',count:3,offset:.1,spread:.06},
-  nautilus:{form:'nautilus',count:4,offset:.08,spread:.04},
-  badgerion:{form:'heavyPlate',count:4,offset:Math.PI/4,spread:.025},
-  boargon:{form:'boarTusk',count:2,offset:0,spread:.08},
-  kraken:{form:'tentacle',count:6,offset:.03,spread:.08},
-  molga:{form:'burrowClaw',count:4,offset:Math.PI/4,spread:.04},
-  bearok:{form:'pawPlate',count:4,offset:Math.PI/4,spread:.02}
- };
- const style=layerStyles[beyId]||null;
- const U=scale, idSeed=seed(beyId||layer.id), layerTrim=tier>=4?'#fff0fb':tier===3?'#ffe4b4':tier===2?'#e8dcff':'#dcebf8';
- const motifAccent=SET_TRAIL_COLORS[layer.type]||layer.color;
- g.save();g.lineJoin='round';g.lineCap='round';
- // A small, dark chassis remains under the individual creature-shaped arms.
- const chassis=g.createRadialGradient(-U*.17,-U*.21,U*.02,0,0,U*.61);
- chassis.addColorStop(0,layer.color);chassis.addColorStop(.52,layer.dark);chassis.addColorStop(1,'#07111e');
- g.beginPath();g.arc(0,0,U*.59,0,Math.PI*2);g.fillStyle=chassis;g.fill();
- g.lineWidth=U*.075;g.strokeStyle='#081322';g.stroke();
- g.beginPath();g.arc(0,0,U*.52,0,Math.PI*2);g.lineWidth=U*.024;g.strokeStyle='#ffffff80';g.stroke();
- g.beginPath();g.arc(0,0,U*.46,0,Math.PI*2);g.lineWidth=U*.018;g.strokeStyle=layer.color;g.stroke();
- function motifPath(form){
+ // LAYER: every layer keeps the classic round, radial Bey silhouette,
+ // now built from a shaded metal base, overlapping swept blades and engraved bevels.
+ const designSeed=seed(layer.beyId||layer.motif||layer.id);
+ const blades=Math.max(6,Math.min(10,Math.round(4.8+layer.shape*.43)));
+ const rotationOffset=(designSeed%360)*Math.PI/180;
+ const profile=designSeed%5;
+ const sweep=.075+((designSeed>>>5)%9)*.012;
+ const bladeReach=.885+((designSeed>>>11)%6)*.014;
+ const bladeWidth=.265+((designSeed>>>17)%5)*.018;
+ const detailStyle=(designSeed>>>23)%4;
+ const trim=tier>=4?'#ffe8fa':tier===3?'#ffe3ad':tier===2?'#e8dcff':'#d8e8f5';
+ const typeAccent=SET_TRAIL_COLORS[layer.type]||layer.color;
+ g.save();
+ g.lineJoin='round';g.lineCap='round';
+ // Lower metal chassis creates a visible side wall beneath the upper shell.
+ g.save();g.translate(0,scale*.055);
+ const lower=g.createRadialGradient(-scale*.22,-scale*.24,scale*.04,0,0,scale*.91);
+ lower.addColorStop(0,layer.color);lower.addColorStop(.48,layer.dark);lower.addColorStop(1,'#07111f');
+ g.beginPath();g.arc(0,0,scale*.895,0,Math.PI*2);g.fillStyle=lower;g.fill();
+ g.lineWidth=scale*.075;g.strokeStyle='#101d30';g.stroke();g.restore();
+ // Main circular deck, satin metal face and two concentric machined rims.
+ const deck=g.createRadialGradient(-scale*.28,-scale*.34,scale*.035,0,0,scale*.89);
+ deck.addColorStop(0,'#ffffff');deck.addColorStop(.12,layer.color);deck.addColorStop(.48,layer.dark);deck.addColorStop(.82,'#26364d');deck.addColorStop(1,'#0b1424');
+ g.beginPath();g.arc(0,0,scale*.875,0,Math.PI*2);g.fillStyle=deck;g.fill();
+ g.lineWidth=scale*.045;g.strokeStyle=trim;g.globalAlpha=.9;g.stroke();g.globalAlpha=1;
+ g.beginPath();g.arc(0,0,scale*.785,0,Math.PI*2);g.lineWidth=scale*.026;g.strokeStyle=layer.color;g.stroke();
+ g.beginPath();g.arc(0,0,scale*.675,0,Math.PI*2);g.lineWidth=scale*.018;g.strokeStyle='#ffffff76';g.stroke();
+ // Recessed dark channels between blades make the raised upper layer readable.
+ g.beginPath();g.arc(0,0,scale*.49,0,Math.PI*2);g.lineWidth=scale*.12;g.strokeStyle='#071321a8';g.stroke();
+ // One smooth blade profile per Bey. Each set gets its own count, sweep, width and rotation.
+ const traceBlade=()=>{
   g.beginPath();
-  switch(form){
-   case 'dragon':
-    // Paired dragon heads: a long S-curved neck ends in a horned head and pointed snout.
-    g.moveTo(-U*.12,-U*.29);
-    g.bezierCurveTo(-U*.31,-U*.43,-U*.47,-U*.62,-U*.41,-U*.79);
-    g.bezierCurveTo(-U*.37,-U*.91,-U*.25,-U*.99,-U*.17,-U*.94);
-    g.lineTo(-U*.105,-U*.84);
-    g.quadraticCurveTo(-U*.015,-U*.77,U*.045,-U*.84);
-    g.lineTo(U*.13,-U*.96);
-    g.bezierCurveTo(U*.29,-U*1.045,U*.43,-U*.91,U*.39,-U*.75);
-    g.bezierCurveTo(U*.34,-U*.55,U*.18,-U*.39,U*.12,-U*.29);
-    g.quadraticCurveTo(0,-U*.22,-U*.12,-U*.29);break;
-   case 'claw':
-    g.moveTo(-U*.16,-U*.30);g.bezierCurveTo(-U*.38,-U*.49,-U*.40,-U*.78,-U*.20,-U*.98);
-    g.quadraticCurveTo(-U*.08,-U*.90,-U*.12,-U*.74);
-    g.bezierCurveTo(-U*.02,-U*.82,U*.06,-U*.98,U*.19,-U*.96);
-    g.bezierCurveTo(U*.31,-U*.91,U*.28,-U*.75,U*.20,-U*.64);
-    g.bezierCurveTo(U*.14,-U*.52,U*.17,-U*.38,U*.13,-U*.29);
-    g.quadraticCurveTo(0,-U*.23,-U*.16,-U*.30);break;
-   case 'feather':
-   case 'owlFeather':
-   case 'hookFeather':
-    g.moveTo(-U*.13,-U*.30);g.bezierCurveTo(-U*.30,-U*.50,-U*.31,-U*.78,-U*.08,-U*1.02);
-    g.quadraticCurveTo(U*.06,-U*.94,U*.14,-U*.78);
-    g.bezierCurveTo(U*.21,-U*.88,U*.28,-U*.94,U*.36,-U*.93);
-    g.bezierCurveTo(U*.36,-U*.70,U*.27,-U*.47,U*.12,-U*.29);
-    g.quadraticCurveTo(0,-U*.23,-U*.13,-U*.30);break;
-   case 'armor':
-   case 'shield':
-   case 'heavyPlate':
-   case 'wall':
-   case 'scarabShell':
-   case 'pawPlate':
-    g.moveTo(-U*.18,-U*.31);g.bezierCurveTo(-U*.38,-U*.48,-U*.39,-U*.79,-U*.18,-U*.95);
-    g.quadraticCurveTo(0,-U*1.06,U*.18,-U*.95);g.bezierCurveTo(U*.39,-U*.79,U*.38,-U*.48,U*.18,-U*.31);
-    g.quadraticCurveTo(0,-U*.22,-U*.18,-U*.31);break;
-   case 'threeHeads':
-   case 'chimera':
-    g.moveTo(-U*.18,-U*.30);g.bezierCurveTo(-U*.36,-U*.49,-U*.35,-U*.78,-U*.20,-U*.90);
-    g.quadraticCurveTo(-U*.10,-U*.99,-U*.04,-U*.84);g.lineTo(0,-U*.73);
-    g.lineTo(U*.055,-U*.86);g.quadraticCurveTo(U*.17,-U*1.04,U*.27,-U*.90);
-    g.bezierCurveTo(U*.43,-U*.72,U*.31,-U*.46,U*.14,-U*.30);g.quadraticCurveTo(0,-U*.22,-U*.18,-U*.30);break;
-   case 'fireHook':
-   case 'mantisScythe':
-   case 'talonWing':
-   case 'scorpionTail':
-   case 'hook':
-    g.moveTo(-U*.12,-U*.29);g.bezierCurveTo(-U*.35,-U*.47,-U*.43,-U*.79,-U*.20,-U*.98);
-    g.bezierCurveTo(-U*.06,-U*1.045,U*.09,-U*.95,U*.06,-U*.82);
-    g.bezierCurveTo(U*.035,-U*.72,-U*.12,-U*.71,-U*.16,-U*.60);
-    g.bezierCurveTo(-U*.20,-U*.49,-U*.02,-U*.39,U*.14,-U*.30);
-    g.quadraticCurveTo(0,-U*.22,-U*.12,-U*.29);break;
-   case 'pillar':
-   case 'labyrinth':
-    g.moveTo(-U*.22,-U*.30);g.lineTo(-U*.30,-U*.47);g.lineTo(-U*.23,-U*.52);g.lineTo(-U*.23,-U*.88);
-    g.quadraticCurveTo(-U*.23,-U*.99,-U*.10,-U*.99);g.lineTo(U*.17,-U*.99);
-    g.quadraticCurveTo(U*.29,-U*.99,U*.29,-U*.87);g.lineTo(U*.29,-U*.53);g.lineTo(U*.22,-U*.47);
-    g.lineTo(U*.22,-U*.30);g.quadraticCurveTo(0,-U*.22,-U*.22,-U*.30);break;
-   case 'starOrbit':
-   case 'birdBeak':
-    g.moveTo(-U*.13,-U*.31);g.lineTo(-U*.25,-U*.61);g.lineTo(-U*.12,-U*.58);g.lineTo(0,-U*1.02);
-    g.lineTo(U*.12,-U*.58);g.lineTo(U*.27,-U*.70);g.lineTo(U*.16,-U*.39);g.quadraticCurveTo(0,-U*.22,-U*.13,-U*.31);break;
-   case 'fangCrescent':
-   case 'moon':
-    g.moveTo(-U*.17,-U*.28);g.bezierCurveTo(-U*.42,-U*.53,-U*.35,-U*.91,-U*.08,-U*1.02);
-    g.bezierCurveTo(-U*.18,-U*.78,-U*.13,-U*.57,U*.06,-U*.43);
-    g.bezierCurveTo(U*.17,-U*.35,U*.25,-U*.35,U*.30,-U*.43);
-    g.bezierCurveTo(U*.17,-U*.26,-U*.04,-U*.23,-U*.17,-U*.28);break;
-   case 'rockPlate':
-    g.moveTo(-U*.20,-U*.29);g.lineTo(-U*.33,-U*.48);g.lineTo(-U*.26,-U*.62);g.lineTo(-U*.31,-U*.82);
-    g.lineTo(-U*.12,-U*.98);g.lineTo(U*.06,-U*.91);g.lineTo(U*.16,-U*.99);
-    g.lineTo(U*.32,-U*.78);g.lineTo(U*.26,-U*.55);g.lineTo(U*.18,-U*.30);g.quadraticCurveTo(0,-U*.22,-U*.20,-U*.29);break;
-   case 'spider':
-    g.moveTo(-U*.08,-U*.28);g.lineTo(-U*.20,-U*.50);g.lineTo(-U*.44,-U*.66);g.lineTo(-U*.47,-U*.87);
-    g.quadraticCurveTo(-U*.35,-U*.92,-U*.30,-U*.80);g.lineTo(-U*.10,-U*.63);
-    g.lineTo(U*.04,-U*.86);g.quadraticCurveTo(U*.14,-U*.97,U*.25,-U*.91);
-    g.lineTo(U*.20,-U*.72);g.lineTo(U*.15,-U*.45);g.lineTo(U*.12,-U*.28);g.closePath();break;
-   case 'mane':
-    g.moveTo(-U*.16,-U*.28);g.bezierCurveTo(-U*.43,-U*.47,-U*.43,-U*.80,-U*.18,-U*.99);
-    g.quadraticCurveTo(-U*.02,-U*.90,U*.02,-U*.73);
-    g.quadraticCurveTo(U*.14,-U*.90,U*.31,-U*.89);
-    g.bezierCurveTo(U*.31,-U*.64,U*.23,-U*.43,U*.14,-U*.28);
-    g.quadraticCurveTo(0,-U*.22,-U*.16,-U*.28);break;
-   case 'wing':
-   case 'falconWing':
-   case 'mantaWing':
-   case 'smallWing':
-    g.moveTo(-U*.14,-U*.30);g.bezierCurveTo(-U*.42,-U*.47,-U*.50,-U*.76,-U*.34,-U*.96);
-    g.bezierCurveTo(-U*.12,-U*.90,U*.02,-U*.77,U*.15,-U*.62);
-    g.bezierCurveTo(U*.18,-U*.78,U*.29,-U*.89,U*.41,-U*.88);
-    g.bezierCurveTo(U*.37,-U*.61,U*.26,-U*.40,U*.13,-U*.28);
-    g.quadraticCurveTo(0,-U*.22,-U*.14,-U*.30);break;
-   case 'ribbon':
-   case 'windArc':
-   case 'wave':
-    g.moveTo(-U*.12,-U*.30);g.bezierCurveTo(-U*.39,-U*.45,-U*.37,-U*.66,-U*.15,-U*.78);
-    g.bezierCurveTo(U*.04,-U*.89,U*.22,-U*.82,U*.37,-U*.98);
-    g.bezierCurveTo(U*.33,-U*.74,U*.19,-U*.61,U*.02,-U*.64);
-    g.bezierCurveTo(-U*.19,-U*.66,-U*.19,-U*.48,U*.14,-U*.30);
-    g.quadraticCurveTo(0,-U*.23,-U*.12,-U*.30);break;
-   case 'seaSerpent':
-   case 'serpent':
-   case 'scaleSerpent':
-   case 'snakeHead':
-   case 'tentacle':
-    g.moveTo(-U*.12,-U*.29);g.bezierCurveTo(-U*.36,-U*.41,-U*.40,-U*.61,-U*.19,-U*.70);
-    g.bezierCurveTo(U*.03,-U*.79,U*.29,-U*.69,U*.34,-U*.86);
-    g.quadraticCurveTo(U*.40,-U*.99,U*.28,-U*1.02);
-    g.bezierCurveTo(U*.12,-U*.93,U*.10,-U*.82,-U*.09,-U*.82);
-    g.bezierCurveTo(-U*.35,-U*.82,-U*.34,-U*.54,U*.12,-U*.29);
-    g.quadraticCurveTo(0,-U*.22,-U*.12,-U*.29);break;
-   case 'orbitBow':
-   case 'orbit':
-    g.moveTo(-U*.18,-U*.29);g.bezierCurveTo(-U*.44,-U*.51,-U*.36,-U*.92,-U*.04,-U*1.02);
-    g.bezierCurveTo(U*.23,-U*.94,U*.37,-U*.67,U*.28,-U*.45);
-    g.bezierCurveTo(U*.22,-U*.29,U*.01,-U*.26,-U*.18,-U*.29);
-    g.closePath();break;
-   case 'boneFrame':
-    g.moveTo(-U*.12,-U*.30);g.lineTo(-U*.10,-U*.47);g.lineTo(-U*.21,-U*.56);
-    g.lineTo(-U*.13,-U*.70);g.lineTo(-U*.04,-U*.66);g.lineTo(U*.06,-U*.86);
-    g.lineTo(U*.18,-U*.79);g.lineTo(U*.10,-U*.59);g.lineTo(U*.24,-U*.48);
-    g.lineTo(U*.13,-U*.30);g.quadraticCurveTo(0,-U*.23,-U*.12,-U*.30);break;
-   case 'longSnout':
-   case 'rhinoHorn':
-    g.moveTo(-U*.18,-U*.29);g.bezierCurveTo(-U*.29,-U*.51,-U*.24,-U*.83,-U*.11,-U*1.03);
-    g.quadraticCurveTo(0,-U*.94,U*.11,-U*1.03);
-    g.bezierCurveTo(U*.24,-U*.83,U*.29,-U*.51,U*.18,-U*.29);
-    g.quadraticCurveTo(0,-U*.22,-U*.18,-U*.29);break;
-   case 'dualCore':
-    g.moveTo(-U*.13,-U*.30);g.lineTo(-U*.18,-U*.48);g.lineTo(-U*.31,-U*.62);
-    g.quadraticCurveTo(-U*.44,-U*.83,-U*.25,-U*.94);g.quadraticCurveTo(-U*.06,-U*.98,0,-U*.79);
-    g.lineTo(U*.15,-U*.63);g.quadraticCurveTo(U*.36,-U*.52,U*.17,-U*.30);
-    g.quadraticCurveTo(0,-U*.22,-U*.13,-U*.30);break;
-   case 'timeRing':
-   case 'balance':
-   case 'ridgeEye':
-    g.moveTo(-U*.16,-U*.29);g.lineTo(-U*.23,-U*.48);g.lineTo(-U*.12,-U*.58);
-    g.lineTo(-U*.18,-U*.73);g.lineTo(-U*.04,-U*.98);
-    g.lineTo(U*.10,-U*.73);g.lineTo(U*.18,-U*.58);g.lineTo(U*.23,-U*.48);
-    g.lineTo(U*.15,-U*.29);g.quadraticCurveTo(0,-U*.23,-U*.16,-U*.29);break;
-   case 'spineArc':
-    g.moveTo(-U*.15,-U*.30);g.bezierCurveTo(-U*.36,-U*.49,-U*.35,-U*.82,-U*.12,-U*.99);
-    g.lineTo(-U*.06,-U*.76);g.lineTo(U*.03,-U*.91);g.lineTo(U*.08,-U*.72);
-    g.lineTo(U*.19,-U*.88);g.bezierCurveTo(U*.31,-U*.65,U*.27,-U*.43,U*.14,-U*.29);
-    g.quadraticCurveTo(0,-U*.22,-U*.15,-U*.30);break;
-   case 'mantaWing':
-    g.moveTo(-U*.10,-U*.30);g.bezierCurveTo(-U*.36,-U*.40,-U*.54,-U*.66,-U*.49,-U*.91);
-    g.quadraticCurveTo(-U*.20,-U*.88,0,-U*.66);
-    g.quadraticCurveTo(U*.20,-U*.88,U*.49,-U*.91);
-    g.bezierCurveTo(U*.54,-U*.66,U*.36,-U*.40,U*.10,-U*.30);
-    g.quadraticCurveTo(0,-U*.24,-U*.10,-U*.30);break;
-   case 'crocScale':
-   case 'fishScale':
-    g.moveTo(-U*.19,-U*.29);g.lineTo(-U*.30,-U*.47);g.lineTo(-U*.26,-U*.72);
-    g.quadraticCurveTo(0,-U*1.02,U*.26,-U*.72);g.lineTo(U*.30,-U*.47);
-    g.lineTo(U*.19,-U*.29);g.quadraticCurveTo(0,-U*.23,-U*.19,-U*.29);break;
-   case 'tusk':
-   case 'boarTusk':
-    g.moveTo(-U*.12,-U*.29);g.bezierCurveTo(-U*.34,-U*.48,-U*.39,-U*.81,-U*.20,-U*1.0);
-    g.bezierCurveTo(-U*.05,-U*.90,-U*.10,-U*.67,U*.09,-U*.53);
-    g.bezierCurveTo(U*.20,-U*.45,U*.21,-U*.34,U*.12,-U*.29);
-    g.quadraticCurveTo(0,-U*.23,-U*.12,-U*.29);break;
-   case 'lynxEar':
-    g.moveTo(-U*.15,-U*.29);g.lineTo(-U*.27,-U*.58);g.lineTo(-U*.21,-U*1.0);
-    g.quadraticCurveTo(0,-U*.90,U*.10,-U*.70);g.lineTo(U*.24,-U*.99);
-    g.quadraticCurveTo(U*.36,-U*.68,U*.15,-U*.29);g.quadraticCurveTo(0,-U*.22,-U*.15,-U*.29);break;
-   case 'foxTail':
-    g.moveTo(-U*.13,-U*.29);g.bezierCurveTo(-U*.43,-U*.40,-U*.42,-U*.71,-U*.24,-U*.84);
-    g.bezierCurveTo(-U*.12,-U*.91,-U*.08,-U*.78,-U*.16,-U*.70);
-    g.bezierCurveTo(-U*.27,-U*.58,-U*.02,-U*.42,U*.14,-U*.29);
-    g.quadraticCurveTo(0,-U*.23,-U*.13,-U*.29);break;
-   case 'clover':
-   case 'droplet':
-    g.moveTo(-U*.13,-U*.30);g.bezierCurveTo(-U*.38,-U*.51,-U*.26,-U*.83,0,-U*1.0);
-    g.bezierCurveTo(U*.26,-U*.83,U*.38,-U*.51,U*.13,-U*.30);
-    g.quadraticCurveTo(0,-U*.23,-U*.13,-U*.30);break;
-   case 'shellSpiral':
-   case 'nautilus':
-   case 'shell':
-    g.moveTo(-U*.17,-U*.30);g.bezierCurveTo(-U*.40,-U*.55,-U*.31,-U*.88,-U*.02,-U*1.0);
-    g.bezierCurveTo(U*.22,-U*.94,U*.36,-U*.70,U*.26,-U*.50);
-    g.bezierCurveTo(U*.18,-U*.35,U*.03,-U*.35,-U*.05,-U*.49);
-    g.bezierCurveTo(-U*.12,-U*.63,U*.04,-U*.77,U*.16,-U*.69);
-    g.bezierCurveTo(U*.23,-U*.63,U*.18,-U*.54,U*.10,-U*.55);
-    g.quadraticCurveTo(0,-U*.54,-U*.17,-U*.30);break;
-   case 'scorpionTail':
-    g.moveTo(-U*.13,-U*.29);g.bezierCurveTo(-U*.36,-U*.46,-U*.30,-U*.72,-U*.03,-U*.82);
-    g.bezierCurveTo(U*.19,-U*.90,U*.28,-U*.77,U*.19,-U*.66);
-    g.lineTo(U*.31,-U*.62);g.lineTo(U*.20,-U*.50);
-    g.bezierCurveTo(U*.08,-U*.45,U*.03,-U*.37,U*.13,-U*.29);
-    g.quadraticCurveTo(0,-U*.22,-U*.13,-U*.29);break;
-   case 'maze':
-    g.moveTo(-U*.23,-U*.30);g.lineTo(-U*.23,-U*.94);g.lineTo(U*.28,-U*.94);
-    g.lineTo(U*.28,-U*.76);g.lineTo(-U*.05,-U*.76);g.lineTo(-U*.05,-U*.57);
-    g.lineTo(U*.17,-U*.57);g.lineTo(U*.17,-U*.39);g.lineTo(U*.10,-U*.29);
-    g.closePath();break;
-   case 'pawPlate':
-    g.moveTo(-U*.19,-U*.29);g.bezierCurveTo(-U*.38,-U*.46,-U*.34,-U*.78,-U*.15,-U*.94);
-    g.quadraticCurveTo(0,-U*1.04,U*.15,-U*.94);g.bezierCurveTo(U*.34,-U*.78,U*.38,-U*.46,U*.19,-U*.29);
-    g.quadraticCurveTo(0,-U*.22,-U*.19,-U*.29);break;
-   default:
-    g.moveTo(-U*.15,-U*.30);g.bezierCurveTo(-U*.36,-U*.50,-U*.28,-U*.82,0,-U*.99);
-    g.bezierCurveTo(U*.29,-U*.82,U*.36,-U*.50,U*.15,-U*.30);g.quadraticCurveTo(0,-U*.22,-U*.15,-U*.30);break;
+  if(profile===0){
+   g.moveTo(-scale*.13,-scale*.31);
+   g.bezierCurveTo(-scale*(.31+sweep*.35),-scale*.46,-scale*(bladeWidth+sweep),-scale*.70,-scale*(bladeWidth*.82),-scale*bladeReach);
+   g.bezierCurveTo(-scale*(bladeWidth*.45),-scale*(bladeReach+.035),scale*.10,-scale*(bladeReach-.055),scale*.24,-scale*.70);
+   g.bezierCurveTo(scale*.37,-scale*.52,scale*.23,-scale*.35,scale*.10,-scale*.28);
+   g.bezierCurveTo(scale*.00,-scale*.23,-scale*.08,-scale*.25,-scale*.13,-scale*.31);
+  }else if(profile===1){
+   g.moveTo(-scale*.15,-scale*.32);
+   g.bezierCurveTo(-scale*.40,-scale*.49,-scale*(bladeWidth+sweep),-scale*.76,-scale*(bladeWidth*.68),-scale*bladeReach);
+   g.bezierCurveTo(-scale*.08,-scale*(bladeReach+.025),scale*.24,-scale*.86,scale*.34,-scale*.65);
+   g.bezierCurveTo(scale*.41,-scale*.49,scale*.19,-scale*.32,scale*.07,-scale*.28);
+   g.bezierCurveTo(-scale*.02,-scale*.25,-scale*.09,-scale*.28,-scale*.15,-scale*.32);
+  }else if(profile===2){
+   g.moveTo(-scale*.14,-scale*.32);
+   g.bezierCurveTo(-scale*.38,-scale*.49,-scale*.42,-scale*.76,-scale*.22,-scale*bladeReach);
+   g.bezierCurveTo(-scale*.10,-scale*(bladeReach+.035),scale*.02,-scale*.91,scale*.13,-scale*.80);
+   g.bezierCurveTo(scale*.27,-scale*.68,scale*.39,-scale*.66,scale*.36,-scale*.51);
+   g.bezierCurveTo(scale*.32,-scale*.37,scale*.16,-scale*.28,scale*.06,-scale*.27);
+   g.bezierCurveTo(-scale*.02,-scale*.25,-scale*.09,-scale*.28,-scale*.14,-scale*.32);
+  }else if(profile===3){
+   g.moveTo(-scale*.15,-scale*.32);
+   g.bezierCurveTo(-scale*.35,-scale*.48,-scale*.40,-scale*.72,-scale*.20,-scale*.91);
+   g.bezierCurveTo(-scale*.08,-scale*(bladeReach+.02),scale*.15,-scale*(bladeReach+.01),scale*.27,-scale*.78);
+   g.bezierCurveTo(scale*.37,-scale*.63,scale*.33,-scale*.47,scale*.20,-scale*.38);
+   g.bezierCurveTo(scale*.12,-scale*.32,scale*.02,-scale*.26,-scale*.15,-scale*.32);
+  }else{
+   g.moveTo(-scale*.14,-scale*.31);
+   g.bezierCurveTo(-scale*.39,-scale*.48,-scale*.39,-scale*.79,-scale*.16,-scale*bladeReach);
+   g.bezierCurveTo(scale*.01,-scale*(bladeReach+.025),scale*.17,-scale*.88,scale*.22,-scale*.73);
+   g.bezierCurveTo(scale*.27,-scale*.59,scale*.10,-scale*.52,scale*.29,-scale*.43);
+   g.bezierCurveTo(scale*.39,-scale*.38,scale*.22,-scale*.26,scale*.08,-scale*.27);
+   g.bezierCurveTo(-scale*.02,-scale*.26,-scale*.08,-scale*.28,-scale*.14,-scale*.31);
   }
   g.closePath();
- }
- function drawMotifArm(form,angle,index,count){
-  g.save();g.rotate(angle);
-  const offsetY=U*(.018+(index%2)*.009);
-  // Dark lower extrusion makes each arm look like a separate raised metal part.
-  g.save();g.translate(0,offsetY);motifPath(form);g.fillStyle='#050c17';g.shadowColor='#020611';g.shadowBlur=U*.075;g.fill();g.restore();
-  motifPath(form);
-  const face=g.createLinearGradient(-U*.34,-U*1.0,U*.30,-U*.23);
-  face.addColorStop(0,'#ffffff');face.addColorStop(.13,layer.color);face.addColorStop(.48,layer.color);face.addColorStop(.80,layer.dark);face.addColorStop(1,'#0b1422');
-  g.fillStyle=face;g.shadowColor=tier>=2?layer.color:'#06101d';g.shadowBlur=tier>=3?U*.15:U*.035;g.fill();g.shadowBlur=0;
-  g.lineWidth=U*.034;g.strokeStyle='#071322';g.stroke();
-  g.lineWidth=U*(tier>=3?.024:.017);g.strokeStyle=layerTrim;g.globalAlpha=.96;g.stroke();g.globalAlpha=1;
-  // A raised spine and inset groove reinforce the 3D shell construction.
-  g.beginPath();g.moveTo(-U*.075,-U*.37);g.bezierCurveTo(-U*.19,-U*.57,-U*.10,-U*.78,U*.015,-U*.90);
-  g.strokeStyle='#ffffffd8';g.lineWidth=U*.025;g.stroke();
-  g.beginPath();g.moveTo(U*.09,-U*.38);g.bezierCurveTo(U*.23,-U*.55,U*.23,-U*.70,U*.14,-U*.82);
-  g.strokeStyle='#071321c9';g.lineWidth=U*.034;g.stroke();
-  // Creature-specific face, feather, armour, scale or machine details.
-  if(form==='dragon'||form==='threeHeads'||form==='chimera'||form==='longSnout'||form==='birdBeak'||form==='rhinoHorn'||form==='lynxEar'){
-   g.beginPath();g.arc(U*.17,-U*.82,U*.026,0,Math.PI*2);g.fillStyle='#fff5d8';g.fill();
-   g.beginPath();g.arc(U*.17,-U*.82,U*.013,0,Math.PI*2);g.fillStyle='#172033';g.fill();
-   if(form==='dragon'){
-    g.beginPath();g.moveTo(-U*.19,-U*.86);g.lineTo(-U*.27,-U*1.005);g.lineTo(-U*.08,-U*.92);
-    g.moveTo(U*.10,-U*.91);g.lineTo(U*.23,-U*1.015);g.lineTo(U*.23,-U*.87);
-    g.strokeStyle=layerTrim;g.lineWidth=U*.035;g.stroke();
-    g.beginPath();g.moveTo(U*.22,-U*.78);g.lineTo(U*.34,-U*.80);g.strokeStyle='#071321';g.lineWidth=U*.022;g.stroke();
-   }
+ };
+ for(let k=0;k<blades;k++){
+  g.save();g.rotate(rotationOffset+k*Math.PI*2/blades);
+  // Cast shadow/extrusion first, then the raised, bevelled metal blade.
+  g.save();g.translate(0,scale*.035);traceBlade();g.fillStyle='#07101e';g.shadowColor='#020711';g.shadowBlur=scale*.07;g.fill();g.restore();
+  traceBlade();
+  const face=g.createLinearGradient(-scale*.27,-scale*.97,scale*.30,-scale*.27);
+  face.addColorStop(0,'#ffffff');face.addColorStop(.12,layer.color);face.addColorStop(.42,layer.color);face.addColorStop(.76,layer.dark);face.addColorStop(1,'#101a2b');
+  g.fillStyle=face;g.shadowColor=tier>=2?layer.color:'#020711';g.shadowBlur=tier>=3?scale*.14:scale*.035;g.fill();g.shadowBlur=0;
+  g.lineWidth=scale*.035;g.strokeStyle='#0b1728';g.stroke();
+  g.lineWidth=scale*(tier>=3?.025:.018);g.strokeStyle=trim;g.globalAlpha=.92;g.stroke();g.globalAlpha=1;
+  // Raised centre ridge and a darker recessed groove produce convincing thickness.
+  g.beginPath();g.moveTo(-scale*.095,-scale*.39);
+  g.bezierCurveTo(-scale*.20,-scale*.54,-scale*.19,-scale*.76,-scale*.055,-scale*(bladeReach-.08));
+  g.bezierCurveTo(scale*.025,-scale*(bladeReach-.015),scale*.17,-scale*.82,scale*.205,-scale*.68);
+  g.strokeStyle='#ffffffd9';g.lineWidth=scale*.027;g.stroke();
+  g.beginPath();g.moveTo(scale*.035,-scale*.39);
+  g.bezierCurveTo(scale*.19,-scale*.52,scale*.245,-scale*.65,scale*.16,-scale*.79);
+  g.strokeStyle='#071321c9';g.lineWidth=scale*.037;g.stroke();
+  g.beginPath();g.moveTo(scale*.015,-scale*.43);
+  g.bezierCurveTo(scale*.12,-scale*.56,scale*.16,-scale*.66,scale*.105,-scale*.75);
+  g.strokeStyle=typeAccent;g.globalAlpha=.78;g.lineWidth=scale*.014;g.stroke();g.globalAlpha=1;
+  // Individual engraved detail pattern; still follows the rounded radial blade language.
+  if(detailStyle===0){
+   for(let j=0;j<2;j++){g.beginPath();g.moveTo(-scale*(.06+j*.055),-scale*(.54+j*.095));g.quadraticCurveTo(scale*(.02+j*.045),-scale*(.60+j*.095),scale*(.12+j*.035),-scale*(.67+j*.09));g.strokeStyle='#ffffff9b';g.lineWidth=scale*.012;g.stroke();}
+  }else if(detailStyle===1){
+   g.beginPath();g.moveTo(-scale*.12,-scale*.57);g.quadraticCurveTo(-scale*.02,-scale*.69,scale*.12,-scale*.73);g.strokeStyle=layer.dark;g.lineWidth=scale*.028;g.stroke();
+   g.beginPath();g.moveTo(-scale*.10,-scale*.59);g.quadraticCurveTo(-scale*.01,-scale*.68,scale*.10,-scale*.70);g.strokeStyle='#ffffffb5';g.lineWidth=scale*.012;g.stroke();
+  }else if(detailStyle===2){
+   g.beginPath();g.arc(scale*.10,-scale*.60,scale*.035,0,Math.PI*2);g.fillStyle=trim;g.fill();g.lineWidth=scale*.012;g.strokeStyle=layer.dark;g.stroke();
+   g.beginPath();g.arc(scale*.10,-scale*.60,scale*.014,0,Math.PI*2);g.fillStyle='#ffffff';g.fill();
+  }else{
+   g.beginPath();g.moveTo(-scale*.13,-scale*.60);g.lineTo(-scale*.015,-scale*.70);g.lineTo(scale*.12,-scale*.60);g.strokeStyle=trim;g.lineWidth=scale*.022;g.stroke();
+   g.beginPath();g.moveTo(-scale*.08,-scale*.61);g.lineTo(-scale*.015,-scale*.66);g.lineTo(scale*.07,-scale*.61);g.strokeStyle=layer.dark;g.lineWidth=scale*.018;g.stroke();
   }
-  if(form==='claw'||form==='fang'||form==='mantisScythe'||form==='tusk'||form==='boarTusk'){
-   g.beginPath();g.moveTo(-U*.08,-U*.48);g.quadraticCurveTo(U*.12,-U*.64,U*.22,-U*.80);
-   g.strokeStyle='#fff5dc';g.lineWidth=U*.028;g.stroke();
-  }
-  if(form==='feather'||form==='owlFeather'||form==='hookFeather'||form==='wing'||form==='falconWing'||form==='mantaWing'||form==='smallWing'){
-   for(let j=0;j<3;j++){g.beginPath();g.moveTo(-U*(.08+j*.025),-U*(.47+j*.07));g.quadraticCurveTo(U*(.04+j*.04),-U*(.65+j*.07),U*(.17+j*.035),-U*(.78+j*.04));g.strokeStyle=j===0?'#ffffffd5':layerTrim;g.lineWidth=U*.016;g.stroke();}
-  }
-  if(form==='armor'||form==='shield'||form==='heavyPlate'||form==='wall'||form==='scarabShell'||form==='pawPlate'){
-   g.beginPath();g.moveTo(-U*.17,-U*.50);g.quadraticCurveTo(0,-U*.58,U*.17,-U*.50);
-   g.moveTo(-U*.14,-U*.68);g.quadraticCurveTo(0,-U*.75,U*.14,-U*.68);
-   g.strokeStyle='#ffffffb8';g.lineWidth=U*.021;g.stroke();
-  }
-  if(form==='serpent'||form==='seaSerpent'||form==='scaleSerpent'||form==='snakeHead'||form==='tentacle'||form==='crocScale'||form==='fishScale'){
-   for(let j=0;j<3;j++){g.beginPath();g.arc(-U*.025,-U*(.50+j*.105),U*.065,Math.PI*.12,Math.PI*.90);g.strokeStyle=j%2?layerTrim:motifAccent;g.lineWidth=U*.022;g.stroke();}
-  }
-  if(form==='spider'||form==='scorpionTail'||form==='claw'){
-   g.beginPath();g.arc(U*.20,-U*.84,U*.034,0,Math.PI*2);g.fillStyle=layerTrim;g.fill();
-  }
-  if(form==='shellSpiral'||form==='nautilus'||form==='scarabShell'){
-   g.beginPath();g.arc(U*.02,-U*.65,U*.12,-Math.PI*.3,Math.PI*1.2);g.strokeStyle='#ffffffc9';g.lineWidth=U*.022;g.stroke();
-  }
-  if(form==='rockPlate'){
-   g.beginPath();g.moveTo(-U*.12,-U*.56);g.lineTo(-U*.02,-U*.72);g.lineTo(U*.08,-U*.62);g.strokeStyle='#ffffffb8';g.lineWidth=U*.028;g.stroke();
-  }
-  if(form==='pillar'||form==='labyrinth'||form==='timeRing'||form==='boneFrame'){
-   g.beginPath();g.moveTo(-U*.10,-U*.55);g.lineTo(U*.10,-U*.55);g.moveTo(-U*.10,-U*.70);g.lineTo(U*.10,-U*.70);
-   g.strokeStyle='#ffffffb8';g.lineWidth=U*.021;g.stroke();
-  }
-  if(form==='ribbon'||form==='windArc'||form==='wave'||form==='orbitBow'||form==='moon'||form==='fangCrescent'){
-   g.beginPath();g.moveTo(-U*.12,-U*.51);g.bezierCurveTo(U*.04,-U*.63,U*.22,-U*.68,U*.23,-U*.84);
-   g.strokeStyle='#ffffffd0';g.lineWidth=U*.026;g.stroke();
+  if(tier>=2){
+   g.beginPath();g.arc(0,-scale*(bladeReach-.12),scale*.026,0,Math.PI*2);
+   g.fillStyle=tier>=4?'#fff0fd':tier===3?'#ffe8b7':'#e9dcff';g.fill();
+   g.strokeStyle=layer.dark;g.lineWidth=scale*.012;g.stroke();
   }
   g.restore();
  }
- if(style){
-  const form=style.form,count=style.count||4,offset=style.offset||0,spread=style.spread||0;
-  for(let k=0;k<count;k++){
-   let a=offset+k*Math.PI*2/count;
-   if(spread)a+=(k%2?1:-1)*spread;
-   if(form==='scorpionTail'&&k===0)a=offset;
-   if(form==='rhinoHorn'&&k===0)a=offset;
-   drawMotifArm(form,a,k,count);
-  }
-  // Selected motifs get small identifying hardware at their centre or outer edge.
-  if(form==='dragon'||form==='threeHeads'||form==='chimera'||form==='dualCore'||form==='nova'){
-   for(let k=0;k<(form==='dragon'?2:count);k++){
-    const a=offset+k*Math.PI*2/(form==='dragon'?2:count);
-    const x=Math.sin(a)*U*.31,y=-Math.cos(a)*U*.31;
-    g.beginPath();g.arc(x,y,U*.035,0,Math.PI*2);g.fillStyle=layerTrim;g.fill();
-    g.beginPath();g.arc(x,y,U*.016,0,Math.PI*2);g.fillStyle=motifAccent;g.fill();
-   }
-  }
-  if(form==='scorpionTail'){
-   g.save();g.rotate(offset);g.beginPath();g.arc(U*.03,-U*.75,U*.10,Math.PI*1.1,Math.PI*1.95);
-   g.strokeStyle=layerTrim;g.lineWidth=U*.045;g.stroke();
-   g.beginPath();g.moveTo(U*.02,-U*.82);g.lineTo(U*.14,-U*1.02);g.lineTo(U*.26,-U*.83);g.closePath();
-   g.fillStyle=layer.color;g.fill();g.strokeStyle=layerTrim;g.stroke();g.restore();
-  }
-  if(form==='timeRing'||form==='orbitBow'||form==='starOrbit'){
-   g.beginPath();g.arc(0,0,U*.78,.2,Math.PI*1.85);g.strokeStyle=layerTrim;g.lineWidth=U*.022;g.stroke();
-   for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.arc(Math.cos(a)*U*.78,Math.sin(a)*U*.78,U*.018,0,Math.PI*2);g.fillStyle=layerTrim;g.fill();}
-  }
-  if(form==='clover'){
-   g.beginPath();g.arc(0,0,U*.22,0,Math.PI*2);g.fillStyle=layer.color;g.fill();g.lineWidth=U*.025;g.strokeStyle=layerTrim;g.stroke();
-  }
-  if(form==='pawPlate'){
-   for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;g.save();g.rotate(a);g.beginPath();g.ellipse(0,-U*.69,U*.045,U*.075,0,0,Math.PI*2);g.fillStyle=layerTrim;g.fill();g.restore();}
-  }
- }else{
-  // Independently customised non-set layers keep the original circular radial design,
-  // but use a softer aerodynamic profile with a raised metal spine.
-  const blades=Math.max(6,Math.min(10,Math.round(4.8+layer.shape*.43)));
-  const rotationOffset=(idSeed%360)*Math.PI/180;
-  for(let k=0;k<blades;k++){
-   g.save();g.rotate(rotationOffset+k*Math.PI*2/blades);
-   g.beginPath();g.moveTo(-U*.14,-U*.31);
-   g.bezierCurveTo(-U*.34,-U*.50,-U*.34,-U*.82,-U*.10,-U*.98);
-   g.bezierCurveTo(U*.15,-U*1.02,U*.36,-U*.78,U*.29,-U*.56);
-   g.bezierCurveTo(U*.24,-U*.42,U*.11,-U*.30,-U*.14,-U*.31);g.closePath();
-   const fin=g.createLinearGradient(-U*.2,-U*.98,U*.25,-U*.28);
-   fin.addColorStop(0,'#ffffff');fin.addColorStop(.18,layer.color);fin.addColorStop(.66,layer.dark);fin.addColorStop(1,'#101b2c');
-   g.fillStyle=fin;g.fill();g.lineWidth=U*.03;g.strokeStyle=layerTrim;g.stroke();
-   g.beginPath();g.moveTo(-U*.08,-U*.40);g.quadraticCurveTo(-U*.08,-U*.74,U*.15,-U*.86);
-   g.strokeStyle='#ffffffc9';g.lineWidth=U*.024;g.stroke();g.restore();
-  }
+ // A continuous outer retaining ring and recessed fasteners finish the shell.
+ g.beginPath();g.arc(0,0,scale*.865,0,Math.PI*2);g.lineWidth=scale*.027;g.strokeStyle='#071321';g.stroke();
+ g.beginPath();g.arc(0,0,scale*.865,0,Math.PI*2);g.lineWidth=scale*.016;g.strokeStyle=trim;g.stroke();
+ for(let k=0;k<blades;k++){
+  const a=rotationOffset+k*Math.PI*2/blades,x=Math.cos(a)*scale*.795,y=Math.sin(a)*scale*.795;
+  g.beginPath();g.arc(x,y,scale*.025,0,Math.PI*2);g.fillStyle='#0b1728';g.fill();
+  g.beginPath();g.arc(x-scale*.006,y-scale*.006,scale*.012,0,Math.PI*2);g.fillStyle='#ffffffc9';g.fill();
  }
- // Central, raised locking ring: common hardware ties all the different silhouettes together.
- const centre=g.createRadialGradient(-U*.11,-U*.13,U*.015,0,0,U*.36);
- centre.addColorStop(0,'#ffffff');centre.addColorStop(.18,layer.color);centre.addColorStop(.62,layer.dark);centre.addColorStop(1,'#091321');
- g.beginPath();g.arc(0,0,U*.365,0,Math.PI*2);g.fillStyle=centre;g.fill();
- g.lineWidth=U*.045;g.strokeStyle=layerTrim;g.stroke();
- g.beginPath();g.arc(0,0,U*.285,0,Math.PI*2);g.strokeStyle=motifAccent;g.lineWidth=U*.022;g.stroke();
- g.beginPath();g.arc(-U*.07,-U*.08,U*.085,0,Math.PI*2);g.fillStyle='#ffffff9c';g.fill();
+ // Raised central bezel remains visible around the driver.
+ const bezel=g.createRadialGradient(-scale*.12,-scale*.14,scale*.018,0,0,scale*.43);
+ bezel.addColorStop(0,'#ffffff');bezel.addColorStop(.18,layer.color);bezel.addColorStop(.63,layer.dark);bezel.addColorStop(1,'#081322');
+ g.beginPath();g.arc(0,0,scale*.435,0,Math.PI*2);g.fillStyle=bezel;g.fill();
+ g.lineWidth=scale*.042;g.strokeStyle=trim;g.stroke();
+ g.beginPath();g.arc(0,0,scale*.355,0,Math.PI*2);g.lineWidth=scale*.018;g.strokeStyle='#ffffff9b';g.stroke();
+ g.beginPath();g.arc(0,0,scale*.285,0,Math.PI*2);g.lineWidth=scale*.025;g.strokeStyle=typeAccent;g.stroke();
  g.restore();
  // DRIVER: the centre is not a generic dot; each driver class has a distinct contact profile.
  const rt=Math.max(4,Math.min(9,driver.shape));g.save();
