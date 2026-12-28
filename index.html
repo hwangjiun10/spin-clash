@@ -1343,7 +1343,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  };
  const style=layerStyles[beyId]||null;
  const U=scale, idSeed=seed(beyId||layer.id), layerTrim=tier>=4?'#fff0fb':tier===3?'#ffe4b4':tier===2?'#e8dcff':'#dcebf8';
- const accent=SET_TRAIL_COLORS[layer.type]||layer.color;
+ const motifAccent=SET_TRAIL_COLORS[layer.type]||layer.color;
  g.save();g.lineJoin='round';g.lineCap='round';
  // A small, dark chassis remains under the individual creature-shaped arms.
  const chassis=g.createRadialGradient(-U*.17,-U*.21,U*.02,0,0,U*.61);
@@ -1600,7 +1600,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    g.strokeStyle='#ffffffb8';g.lineWidth=U*.021;g.stroke();
   }
   if(form==='serpent'||form==='seaSerpent'||form==='scaleSerpent'||form==='snakeHead'||form==='tentacle'||form==='crocScale'||form==='fishScale'){
-   for(let j=0;j<3;j++){g.beginPath();g.arc(-U*.025,-U*(.50+j*.105),U*.065,Math.PI*.12,Math.PI*.90);g.strokeStyle=j%2?layerTrim:accent;g.lineWidth=U*.022;g.stroke();}
+   for(let j=0;j<3;j++){g.beginPath();g.arc(-U*.025,-U*(.50+j*.105),U*.065,Math.PI*.12,Math.PI*.90);g.strokeStyle=j%2?layerTrim:motifAccent;g.lineWidth=U*.022;g.stroke();}
   }
   if(form==='spider'||form==='scorpionTail'||form==='claw'){
    g.beginPath();g.arc(U*.20,-U*.84,U*.034,0,Math.PI*2);g.fillStyle=layerTrim;g.fill();
@@ -1636,7 +1636,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
     const a=offset+k*Math.PI*2/(form==='dragon'?2:count);
     const x=Math.sin(a)*U*.31,y=-Math.cos(a)*U*.31;
     g.beginPath();g.arc(x,y,U*.035,0,Math.PI*2);g.fillStyle=layerTrim;g.fill();
-    g.beginPath();g.arc(x,y,U*.016,0,Math.PI*2);g.fillStyle=accent;g.fill();
+    g.beginPath();g.arc(x,y,U*.016,0,Math.PI*2);g.fillStyle=motifAccent;g.fill();
    }
   }
   if(form==='scorpionTail'){
@@ -1678,7 +1678,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  centre.addColorStop(0,'#ffffff');centre.addColorStop(.18,layer.color);centre.addColorStop(.62,layer.dark);centre.addColorStop(1,'#091321');
  g.beginPath();g.arc(0,0,U*.365,0,Math.PI*2);g.fillStyle=centre;g.fill();
  g.lineWidth=U*.045;g.strokeStyle=layerTrim;g.stroke();
- g.beginPath();g.arc(0,0,U*.285,0,Math.PI*2);g.strokeStyle=accent;g.lineWidth=U*.022;g.stroke();
+ g.beginPath();g.arc(0,0,U*.285,0,Math.PI*2);g.strokeStyle=motifAccent;g.lineWidth=U*.022;g.stroke();
  g.beginPath();g.arc(-U*.07,-U*.08,U*.085,0,Math.PI*2);g.fillStyle='#ffffff9c';g.fill();
  g.restore();
  // DRIVER: the centre is not a generic dot; each driver class has a distinct contact profile.
