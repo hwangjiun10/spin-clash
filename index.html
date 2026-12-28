@@ -1276,82 +1276,340 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
  if(diskTier>=2){g.save();g.rotate((ds%360)*Math.PI/180);g.strokeStyle=diskTier>=4?'#fff3bf':'#ffffff99';g.lineWidth=scale*.018;for(let k=0;k<seg;k++){g.rotate(Math.PI*2/seg);g.beginPath();g.moveTo(0,-scale*.29);g.lineTo(0,-scale*.40);g.stroke()}g.restore()}
  if(diskTier>=3){g.save();g.shadowColor=disk.color;g.shadowBlur=scale*.25;g.strokeStyle=diskTier===4?'#ffe1f5':'#fff0c8';g.lineWidth=scale*.025;g.beginPath();for(let k=0;k<seg;k++){const a=k*Math.PI*2/seg;const x=Math.cos(a)*scale*.80,y=Math.sin(a)*scale*.80;k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.stroke();g.restore()}
  g.restore();
- // LAYER: sculpted radial fins with rounded swept tips and machined channels.
- // No triangular teeth: every blade is built from smooth Bezier curves.
- const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
- g.save();
- const layerBase=g.createRadialGradient(-scale*.18,-scale*.20,scale*.08,0,0,scale*.88);
- layerBase.addColorStop(0,layer.color);layerBase.addColorStop(.68,layer.dark);layerBase.addColorStop(1,'#111827');
- g.beginPath();g.arc(0,0,scale*.835,0,Math.PI*2);g.fillStyle=layerBase;g.fill();
- g.lineWidth=scale*.045;g.strokeStyle=tier>=3?'#fff0c8':'#dceaf4';g.stroke();
- for(let k=0;k<blades;k++){
-  g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);
+ // LAYER: distinct top silhouettes based on the individual Bey names and motifs.
+ const beyId=layer.beyId||'';
+ const styles={
+  dragon:['dragon',2,0],
+  monster:['tripleClaw',3,.08],
+  phoenix:['phoenix',6,0],
+  tiger:['tigerMask',4,.10],
+  cerberus:['cerberus',3,0],
+  ignis:['flameHook',4,.10],
+  obelisk:['obelisk',4,.785],
+  astrion:['starOrbit',5,.18],
+  vampire:['vampireFang',2,0],
+  selene:['moonCrescent',2,1.57],
+  granite:['rockArmor',5,.13],
+  atlas:['atlasShield',4,.785],
+  arachne:['spiderLeg',8,.04],
+  liger:['lionMane',6,0],
+  avion:['hawkWing',2,1.57],
+  chimera:['chimeraHead',3,0],
+  aurora:['auroraRibbon',3,.12],
+  griffin:['griffinWing',4,.10],
+  seraph:['angelFeather',6,.52],
+  leviathan:['seaSerpent',4,.04],
+  chiron:['starBow',4,.78],
+  bastion:['castleWall',4,.78],
+  basilisk:['basiliskCoil',5,.04],
+  karkas:['skeletonFrame',4,0],
+  jackal:['jackalSnout',2,0],
+  mantis:['mantisScythe',2,1.57],
+  kestrel:['falconBlade',4,.78],
+  scorpion:['scorpionTail',1,-1.57],
+  nova:['novaCore',2,1.57],
+  aeon:['hourglass',4,.78],
+  libra:['balanceScale',2,1.57],
+  echidna:['spineCrown',7,0],
+  medusa:['medusaSnake',5,.08],
+  strix:['owlWing',4,.78],
+  argos:['argosEye',8,0],
+  manta:['mantaWing',2,1.57],
+  rhino:['rhinoHorn',1,-1.57],
+  scarab:['scarabShell',4,.78],
+  caiman:['crocodileArmor',6,0],
+  mastodon:['mastodonTusk',2,0],
+  roc:['rocBeak',3,0],
+  harpy:['harpyClaw',4,.08],
+  fang:['fourFangs',4,.785],
+  naga:['nagaCoil',3,.04],
+  lynx:['lynxEar',2,1.57],
+  kitsune:['foxTail',2,0],
+  minos:['minotaurMaze',4,.785],
+  zephyr:['windCrest',3,.12],
+  pixie:['pixieWing',4,.785],
+  clover:['cloverLeaf',4,.785],
+  iseulen:['waterDrop',6,.52],
+  kaf:['fishScale',6,0],
+  lagoon:['oceanWave',4,.785],
+  shellion:['shellRidge',5,0],
+  nautilus:['nautilusSpiral',1,0],
+  badgerion:['badgerPlate',4,.785],
+  boargon:['boarTusk',2,0],
+  kraken:['krakenTentacle',6,0],
+  molga:['moleClaw',4,.785],
+  bearok:['bearPaw',4,.785]
+ };
+ const spec=styles[beyId]||null,form=spec?spec[0]:'classic';
+ const count=spec?spec[1]:Math.max(5,Math.min(12,layer.shape)),phase=spec?spec[2]:0,U=scale;
+ const layerAccent=SET_TRAIL_COLORS[layer.type]||layer.color;
+ const rim=tier>=4?'#fff1fb':tier===3?'#ffe7b8':tier===2?'#e9dcff':'#dcebf6';
+ g.save();g.lineJoin='round';g.lineCap='round';
+ // Recessed chassis and satin-metal deck: shared Bey hardware, unique outer silhouette.
+ g.save();g.translate(0,U*.045);
+ const underside=g.createRadialGradient(-U*.2,-U*.22,U*.04,0,0,U*.85);
+ underside.addColorStop(0,layer.color);underside.addColorStop(.55,layer.dark);underside.addColorStop(1,'#07111e');
+ g.beginPath();g.arc(0,0,U*.82,0,Math.PI*2);g.fillStyle=underside;g.fill();g.lineWidth=U*.08;g.strokeStyle='#081321';g.stroke();g.restore();
+ const deck=g.createRadialGradient(-U*.25,-U*.29,U*.03,0,0,U*.82);
+ deck.addColorStop(0,'#ffffff');deck.addColorStop(.13,layer.color);deck.addColorStop(.50,layer.dark);deck.addColorStop(.83,'#27364a');deck.addColorStop(1,'#0a1423');
+ g.beginPath();g.arc(0,0,U*.79,0,Math.PI*2);g.fillStyle=deck;g.fill();g.lineWidth=U*.04;g.strokeStyle=rim;g.stroke();
+ g.beginPath();g.arc(0,0,U*.69,0,Math.PI*2);g.strokeStyle='#ffffff80';g.lineWidth=U*.018;g.stroke();
+ g.beginPath();g.arc(0,0,U*.50,0,Math.PI*2);g.strokeStyle='#07111f';g.lineWidth=U*.09;g.stroke();
+ g.beginPath();g.arc(0,0,U*.50,0,Math.PI*2);g.strokeStyle=layer.color;g.lineWidth=U*.019;g.stroke();
+ function motifPath(f){
   g.beginPath();
-  if(profile===0){
-   g.moveTo(-scale*.17,-scale*.34);
-   g.bezierCurveTo(-scale*.39,-scale*.56,-scale*.30,-scale*.87,-scale*.05,-scale*.97);
-   g.bezierCurveTo(scale*.12,-scale*1.02,scale*.31,-scale*.86,scale*.34,-scale*.68);
-   g.bezierCurveTo(scale*.38,-scale*.49,scale*.27,-scale*.37,scale*.15,-scale*.30);
-   g.bezierCurveTo(scale*.01,-scale*.23,-scale*.09,-scale*.27,-scale*.17,-scale*.34);
-  }else if(profile===1){
-   g.moveTo(-scale*.19,-scale*.36);
-   g.bezierCurveTo(-scale*.31,-scale*.59,-scale*.23,-scale*.86,scale*.02,-scale*.96);
-   g.bezierCurveTo(scale*.24,-scale*1.02,scale*.43,-scale*.76,scale*.32,-scale*.56);
-   g.bezierCurveTo(scale*.25,-scale*.42,scale*.12,-scale*.31,-scale*.19,-scale*.36);
-  }else if(profile===2){
-   g.moveTo(-scale*.20,-scale*.34);
-   g.bezierCurveTo(-scale*.42,-scale*.52,-scale*.34,-scale*.86,-scale*.10,-scale*.95);
-   g.bezierCurveTo(scale*.08,-scale*1.02,scale*.21,-scale*.91,scale*.29,-scale*.76);
-   g.bezierCurveTo(scale*.39,-scale*.57,scale*.32,-scale*.39,scale*.12,-scale*.29);
-   g.bezierCurveTo(scale*.00,-scale*.23,-scale*.11,-scale*.27,-scale*.20,-scale*.34);
-  }else{
-   g.moveTo(-scale*.20,-scale*.36);
-   g.bezierCurveTo(-scale*.40,-scale*.65,-scale*.17,-scale*.97,scale*.07,-scale*.94);
-   g.bezierCurveTo(scale*.24,-scale*.92,scale*.35,-scale*.77,scale*.31,-scale*.62);
-   g.bezierCurveTo(scale*.27,-scale*.47,scale*.12,-scale*.40,scale*.04,-scale*.34);
-   g.bezierCurveTo(-scale*.03,-scale*.28,-scale*.12,-scale*.29,-scale*.20,-scale*.36);
+  switch(f){
+   case 'dragon': // paired dragon neck/head silhouette
+    g.moveTo(-U*.10,-U*.27);g.bezierCurveTo(-U*.38,-U*.39,-U*.48,-U*.64,-U*.39,-U*.81);
+    g.lineTo(-U*.28,-U*.92);g.lineTo(-U*.19,-U*.83);g.quadraticCurveTo(-U*.04,-U*.74,U*.04,-U*.86);
+    g.lineTo(U*.16,-U*.99);g.quadraticCurveTo(U*.33,-U*1.02,U*.39,-U*.87);
+    g.lineTo(U*.34,-U*.71);g.bezierCurveTo(U*.29,-U*.52,U*.15,-U*.36,U*.10,-U*.27);g.quadraticCurveTo(0,-U*.21,-U*.10,-U*.27);break;
+   case 'tripleClaw':case 'cerberus':
+    g.moveTo(-U*.17,-U*.27);g.bezierCurveTo(-U*.34,-U*.48,-U*.29,-U*.76,-U*.19,-U*.92);
+    g.quadraticCurveTo(-U*.08,-U*1.0,0,-U*.82);g.lineTo(U*.06,-U*.70);
+    g.lineTo(U*.13,-U*.85);g.quadraticCurveTo(U*.24,-U*1.02,U*.34,-U*.90);
+    g.bezierCurveTo(U*.42,-U*.68,U*.25,-U*.42,U*.13,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.17,-U*.27);break;
+   case 'phoenix':case 'angelFeather':case 'owlWing':case 'harpyClaw':case 'pixieWing':
+    g.moveTo(-U*.13,-U*.27);g.bezierCurveTo(-U*.32,-U*.50,-U*.29,-U*.80,-U*.08,-U*1.01);
+    g.quadraticCurveTo(U*.06,-U*.93,U*.13,-U*.76);g.quadraticCurveTo(U*.25,-U*.91,U*.37,-U*.91);
+    g.bezierCurveTo(U*.34,-U*.65,U*.23,-U*.40,U*.12,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.13,-U*.27);break;
+   case 'tigerMask':case 'atlasShield':case 'castleWall':case 'scarabShell':case 'badgerPlate':case 'bearPaw':
+    g.moveTo(-U*.20,-U*.27);g.lineTo(-U*.31,-U*.50);g.lineTo(-U*.24,-U*.88);
+    g.quadraticCurveTo(0,-U*1.06,U*.24,-U*.88);g.lineTo(U*.31,-U*.50);
+    g.lineTo(U*.20,-U*.27);g.quadraticCurveTo(0,-U*.19,-U*.20,-U*.27);break;
+   case 'flameHook':
+    g.moveTo(-U*.12,-U*.27);g.bezierCurveTo(-U*.41,-U*.46,-U*.42,-U*.80,-U*.16,-U*1.0);
+    g.bezierCurveTo(-U*.02,-U*.90,-U*.10,-U*.72,U*.04,-U*.64);
+    g.bezierCurveTo(U*.18,-U*.56,U*.31,-U*.70,U*.36,-U*.89);
+    g.bezierCurveTo(U*.44,-U*.60,U*.26,-U*.37,U*.12,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.12,-U*.27);break;
+   case 'obelisk':case 'minotaurMaze':
+    g.moveTo(-U*.24,-U*.27);g.lineTo(-U*.29,-U*.46);g.lineTo(-U*.22,-U*.53);
+    g.lineTo(-U*.22,-U*.88);g.lineTo(-U*.12,-U*1.0);g.lineTo(U*.15,-U*1.0);
+    g.lineTo(U*.24,-U*.88);g.lineTo(U*.24,-U*.53);g.lineTo(U*.30,-U*.46);
+    g.lineTo(U*.24,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.24,-U*.27);break;
+   case 'starOrbit':case 'starBow':case 'novaCore':
+    g.moveTo(-U*.13,-U*.27);g.lineTo(-U*.25,-U*.55);g.lineTo(-U*.10,-U*.51);
+    g.lineTo(0,-U*1.03);g.lineTo(U*.13,-U*.55);g.lineTo(U*.29,-U*.70);
+    g.lineTo(U*.16,-U*.35);g.quadraticCurveTo(0,-U*.20,-U*.13,-U*.27);break;
+   case 'vampireFang':case 'moonCrescent':
+    g.moveTo(-U*.23,-U*.25);g.bezierCurveTo(-U*.48,-U*.53,-U*.30,-U*.94,U*.08,-U*1.0);
+    g.bezierCurveTo(-U*.10,-U*.76,-U*.11,-U*.53,U*.20,-U*.34);g.quadraticCurveTo(0,-U*.18,-U*.23,-U*.25);break;
+   case 'rockArmor':
+    g.moveTo(-U*.22,-U*.27);g.lineTo(-U*.37,-U*.49);g.lineTo(-U*.26,-U*.65);
+    g.lineTo(-U*.33,-U*.84);g.lineTo(-U*.12,-U*1.0);g.lineTo(U*.04,-U*.89);
+    g.lineTo(U*.19,-U*.98);g.lineTo(U*.36,-U*.75);g.lineTo(U*.27,-U*.52);
+    g.lineTo(U*.18,-U*.27);g.quadraticCurveTo(0,-U*.19,-U*.22,-U*.27);break;
+   case 'spiderLeg':
+    g.moveTo(-U*.08,-U*.26);g.lineTo(-U*.22,-U*.48);g.lineTo(-U*.48,-U*.65);
+    g.lineTo(-U*.45,-U*.86);g.quadraticCurveTo(-U*.30,-U*.90,-U*.26,-U*.73);
+    g.lineTo(-U*.08,-U*.59);g.lineTo(U*.06,-U*.84);g.quadraticCurveTo(U*.17,-U*.97,U*.29,-U*.90);
+    g.lineTo(U*.22,-U*.70);g.lineTo(U*.13,-U*.45);g.lineTo(U*.12,-U*.26);g.closePath();break;
+   case 'lionMane':
+    g.moveTo(-U*.15,-U*.27);g.bezierCurveTo(-U*.43,-U*.46,-U*.44,-U*.81,-U*.14,-U*.99);
+    g.lineTo(-U*.08,-U*.78);g.lineTo(U*.04,-U*.97);g.lineTo(U*.14,-U*.77);
+    g.lineTo(U*.33,-U*.88);g.bezierCurveTo(U*.34,-U*.62,U*.23,-U*.39,U*.13,-U*.27);
+    g.quadraticCurveTo(0,-U*.20,-U*.15,-U*.27);break;
+   case 'hawkWing':case 'griffinWing':case 'falconBlade':
+    g.moveTo(-U*.12,-U*.27);g.bezierCurveTo(-U*.42,-U*.40,-U*.53,-U*.74,-U*.33,-U*.98);
+    g.quadraticCurveTo(-U*.12,-U*.88,U*.04,-U*.62);g.lineTo(U*.17,-U*.42);
+    g.lineTo(U*.31,-U*.04);g.lineTo(U*.10,-U*.23);g.quadraticCurveTo(0,-U*.19,-U*.12,-U*.27);break;
+   case 'chimeraHead':
+    g.moveTo(-U*.16,-U*.27);g.bezierCurveTo(-U*.37,-U*.47,-U*.31,-U*.78,-U*.19,-U*.94);
+    g.lineTo(-U*.07,-U*.78);g.lineTo(U*.02,-U*.96);g.lineTo(U*.13,-U*.78);
+    g.lineTo(U*.28,-U*.94);g.bezierCurveTo(U*.38,-U*.72,U*.25,-U*.43,U*.13,-U*.27);
+    g.quadraticCurveTo(0,-U*.20,-U*.16,-U*.27);break;
+   case 'auroraRibbon':case 'windCrest':case 'oceanWave':
+    g.moveTo(-U*.15,-U*.27);g.bezierCurveTo(-U*.43,-U*.46,-U*.25,-U*.69,U*.02,-U*.68);
+    g.bezierCurveTo(U*.24,-U*.68,U*.31,-U*.84,U*.40,-U*1.0);
+    g.bezierCurveTo(U*.38,-U*.70,U*.22,-U*.54,U*.02,-U*.57);
+    g.bezierCurveTo(-U*.20,-U*.60,-U*.20,-U*.42,U*.15,-U*.27);g.quadraticCurveTo(0,-U*.19,-U*.15,-U*.27);break;
+   case 'seaSerpent':case 'basiliskCoil':case 'medusaSnake':case 'nagaCoil':case 'krakenTentacle':
+    g.moveTo(-U*.14,-U*.27);g.bezierCurveTo(-U*.42,-U*.42,-U*.42,-U*.66,-U*.17,-U*.75);
+    g.bezierCurveTo(U*.06,-U*.84,U*.30,-U*.67,U*.31,-U*.88);
+    g.quadraticCurveTo(U*.40,-U*1.0,U*.23,-U*1.02);
+    g.bezierCurveTo(U*.08,-U*.91,U*.11,-U*.81,-U*.10,-U*.81);
+    g.bezierCurveTo(-U*.38,-U*.79,-U*.30,-U*.49,U*.13,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.14,-U*.27);break;
+   case 'orbit':case 'hourglass':
+    g.moveTo(-U*.22,-U*.27);g.bezierCurveTo(-U*.48,-U*.47,-U*.36,-U*.93,-U*.04,-U*1.02);
+    g.bezierCurveTo(U*.25,-U*.92,U*.39,-U*.65,U*.24,-U*.42);
+    g.bezierCurveTo(U*.14,-U*.27,-U*.01,-U*.23,-U*.22,-U*.27);break;
+   case 'skeletonFrame':
+    g.moveTo(-U*.14,-U*.27);g.lineTo(-U*.26,-U*.45);g.lineTo(-U*.14,-U*.58);
+    g.lineTo(-U*.23,-U*.76);g.lineTo(-U*.07,-U*.98);g.lineTo(U*.08,-U*.98);
+    g.lineTo(U*.23,-U*.76);g.lineTo(U*.14,-U*.58);g.lineTo(U*.26,-U*.45);
+    g.lineTo(U*.14,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.14,-U*.27);break;
+   case 'jackalSnout':case 'rhinoHorn':case 'rocBeak':
+    g.moveTo(-U*.18,-U*.27);g.lineTo(-U*.28,-U*.55);g.lineTo(-U*.15,-U*.78);
+    g.lineTo(0,-U*1.03);g.lineTo(U*.15,-U*.78);g.lineTo(U*.28,-U*.55);
+    g.lineTo(U*.18,-U*.27);g.quadraticCurveTo(0,-U*.19,-U*.18,-U*.27);break;
+   case 'mantisScythe':
+    g.moveTo(-U*.12,-U*.27);g.bezierCurveTo(-U*.43,-U*.42,-U*.45,-U*.81,-U*.16,-U*1.0);
+    g.bezierCurveTo(-U*.03,-U*.88,-U*.17,-U*.71,-U*.24,-U*.61);
+    g.bezierCurveTo(-U*.09,-U*.64,U*.08,-U*.78,U*.22,-U*.93);
+    g.bezierCurveTo(U*.30,-U*.67,U*.23,-U*.43,U*.12,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.12,-U*.27);break;
+   case 'scorpionTail':
+    g.moveTo(-U*.16,-U*.27);g.bezierCurveTo(-U*.41,-U*.46,-U*.27,-U*.70,-U*.02,-U*.72);
+    g.bezierCurveTo(U*.22,-U*.74,U*.26,-U*.59,U*.15,-U*.49);g.lineTo(U*.31,-U*.55);
+    g.lineTo(U*.43,-U*.76);g.lineTo(U*.31,-U*.88);g.quadraticCurveTo(U*.51,-U*1.03,U*.47,-U*.80);
+    g.bezierCurveTo(U*.40,-U*.55,U*.20,-U*.34,U*.12,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.16,-U*.27);break;
+   case 'balanceScale':
+    g.moveTo(-U*.16,-U*.27);g.lineTo(-U*.16,-U*.70);g.lineTo(-U*.35,-U*.70);
+    g.quadraticCurveTo(-U*.42,-U*.90,-U*.25,-U*.96);g.quadraticCurveTo(-U*.09,-U*.90,-U*.17,-U*.70);
+    g.lineTo(U*.17,-U*.70);g.quadraticCurveTo(U*.09,-U*.90,U*.25,-U*.96);
+    g.quadraticCurveTo(U*.42,-U*.90,U*.35,-U*.70);g.lineTo(U*.16,-U*.27);
+    g.quadraticCurveTo(0,-U*.20,-U*.16,-U*.27);break;
+   case 'spineCrown':
+    g.moveTo(-U*.15,-U*.27);g.bezierCurveTo(-U*.38,-U*.50,-U*.30,-U*.83,-U*.12,-U*.99);
+    g.lineTo(-U*.05,-U*.75);g.lineTo(U*.04,-U*.91);g.lineTo(U*.10,-U*.72);
+    g.lineTo(U*.22,-U*.89);g.bezierCurveTo(U*.33,-U*.65,U*.24,-U*.39,U*.13,-U*.27);
+    g.quadraticCurveTo(0,-U*.20,-U*.15,-U*.27);break;
+   case 'owl':
+    g.moveTo(-U*.20,-U*.27);g.lineTo(-U*.32,-U*.62);g.lineTo(-U*.18,-U*.99);
+    g.quadraticCurveTo(0,-U*.86,U*.18,-U*.99);g.lineTo(U*.32,-U*.62);
+    g.lineTo(U*.20,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.20,-U*.27);break;
+   case 'argosEye':
+    g.moveTo(-U*.14,-U*.27);g.lineTo(-U*.24,-U*.48);g.lineTo(-U*.13,-U*.65);
+    g.lineTo(0,-U*1.0);g.lineTo(U*.13,-U*.65);g.lineTo(U*.24,-U*.48);
+    g.lineTo(U*.14,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.14,-U*.27);break;
+   case 'mantaWing':
+    g.moveTo(-U*.12,-U*.27);g.bezierCurveTo(-U*.40,-U*.40,-U*.58,-U*.69,-U*.49,-U*.96);
+    g.quadraticCurveTo(-U*.20,-U*.87,0,-U*.62);g.quadraticCurveTo(U*.20,-U*.87,U*.49,-U*.96);
+    g.bezierCurveTo(U*.58,-U*.69,U*.40,-U*.40,U*.12,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.12,-U*.27);break;
+   case 'mastodonTusk':case 'boarTusk':
+    g.moveTo(-U*.14,-U*.27);g.bezierCurveTo(-U*.38,-U*.43,-U*.38,-U*.76,-U*.21,-U*.94);
+    g.bezierCurveTo(-U*.07,-U*.81,-U*.14,-U*.61,0,-U*.50);
+    g.bezierCurveTo(U*.14,-U*.61,U*.07,-U*.81,U*.21,-U*.94);
+    g.bezierCurveTo(U*.38,-U*.76,U*.38,-U*.43,U*.14,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.14,-U*.27);break;
+   case 'fourFangs':
+    g.moveTo(-U*.18,-U*.27);g.lineTo(-U*.30,-U*.52);g.lineTo(-U*.20,-U*.58);
+    g.lineTo(-U*.14,-U*1.0);g.lineTo(0,-U*.74);g.lineTo(U*.14,-U*1.0);
+    g.lineTo(U*.20,-U*.58);g.lineTo(U*.30,-U*.52);g.lineTo(U*.18,-U*.27);
+    g.quadraticCurveTo(0,-U*.20,-U*.18,-U*.27);break;
+   case 'lynxEar':
+    g.moveTo(-U*.16,-U*.27);g.lineTo(-U*.30,-U*.61);g.lineTo(-U*.22,-U*1.0);
+    g.quadraticCurveTo(0,-U*.88,U*.12,-U*.68);g.lineTo(U*.25,-U*.99);
+    g.quadraticCurveTo(U*.37,-U*.67,U*.16,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.16,-U*.27);break;
+   case 'foxTail':
+    g.moveTo(-U*.12,-U*.27);g.bezierCurveTo(-U*.44,-U*.42,-U*.43,-U*.76,-U*.19,-U*.96);
+    g.quadraticCurveTo(-U*.04,-U*.83,-U*.13,-U*.70);
+    g.bezierCurveTo(-U*.23,-U*.55,U*.02,-U*.41,U*.15,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.12,-U*.27);break;
+   case 'cloverLeaf':
+    g.moveTo(-U*.14,-U*.27);g.bezierCurveTo(-U*.40,-U*.47,-U*.28,-U*.82,0,-U*.99);
+    g.bezierCurveTo(U*.28,-U*.82,U*.40,-U*.47,U*.14,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.14,-U*.27);break;
+   case 'waterDrop':
+    g.moveTo(-U*.15,-U*.27);g.bezierCurveTo(-U*.40,-U*.51,-U*.20,-U*.83,0,-U*1.0);
+    g.bezierCurveTo(U*.20,-U*.83,U*.40,-U*.51,U*.15,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.15,-U*.27);break;
+   case 'fishScale':
+    g.moveTo(-U*.20,-U*.27);g.quadraticCurveTo(-U*.42,-U*.59,0,-U*1.0);
+    g.quadraticCurveTo(U*.42,-U*.59,U*.20,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.20,-U*.27);break;
+   case 'shellRidge':
+    g.moveTo(-U*.22,-U*.27);g.bezierCurveTo(-U*.43,-U*.58,-U*.27,-U*.91,0,-U*1.0);
+    g.bezierCurveTo(U*.27,-U*.91,U*.43,-U*.58,U*.22,-U*.27);g.quadraticCurveTo(0,-U*.19,-U*.22,-U*.27);break;
+   case 'nautilusSpiral':
+    g.moveTo(-U*.16,-U*.27);g.bezierCurveTo(-U*.42,-U*.55,-U*.29,-U*.91,U*.02,-U*1.0);
+    g.bezierCurveTo(U*.30,-U*.92,U*.40,-U*.67,U*.25,-U*.48);
+    g.bezierCurveTo(U*.14,-U*.35,U*.02,-U*.39,-U*.05,-U*.53);
+    g.bezierCurveTo(-U*.11,-U*.66,U*.07,-U*.78,U*.18,-U*.68);
+    g.quadraticCurveTo(U*.25,-U*.59,U*.10,-U*.56);g.quadraticCurveTo(0,-U*.54,-U*.16,-U*.27);break;
+   case 'moleClaw':
+    g.moveTo(-U*.20,-U*.27);g.lineTo(-U*.32,-U*.48);g.lineTo(-U*.22,-U*.68);
+    g.lineTo(-U*.36,-U*.94);g.quadraticCurveTo(-U*.13,-U*.95,-U*.02,-U*.77);
+    g.quadraticCurveTo(U*.12,-U*.95,U*.35,-U*.94);g.lineTo(U*.22,-U*.68);
+    g.lineTo(U*.32,-U*.48);g.lineTo(U*.20,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.20,-U*.27);break;
+   default:
+    g.moveTo(-U*.16,-U*.27);g.bezierCurveTo(-U*.40,-U*.48,-U*.30,-U*.83,0,-U*.99);
+    g.bezierCurveTo(U*.30,-U*.83,U*.40,-U*.48,U*.16,-U*.27);g.quadraticCurveTo(0,-U*.20,-U*.16,-U*.27);break;
   }
   g.closePath();
-  const fin=g.createLinearGradient(-scale*.16,-scale*.96,scale*.23,-scale*.28);
-  fin.addColorStop(0,'#ffffff');fin.addColorStop(.14,layer.color);fin.addColorStop(.62,layer.dark);fin.addColorStop(1,'#172033');
-  g.fillStyle=fin;g.shadowColor=tier>=2?layer.color:'transparent';g.shadowBlur=tier>=3?scale*.16:0;g.fill();
-  g.lineWidth=scale*(.026+tier*.004);g.strokeStyle=tier>=3?'#fff0c8':'#e8f4ffcf';g.stroke();
-  // Raised polished ridge following the blade's curve.
-  g.beginPath();g.moveTo(-scale*.105,-scale*.43);
-  g.bezierCurveTo(-scale*.18,-scale*.61,-scale*.12,-scale*.80,scale*.04,-scale*.88);
-  g.bezierCurveTo(scale*.16,-scale*.93,scale*.24,-scale*.78,scale*.25,-scale*.66);
-  g.strokeStyle=tier>=3?'#fff3cf':'#ffffffb8';g.lineWidth=scale*.025;g.stroke();
-  // A darker inset groove creates the machined, layered-metal look.
-  g.beginPath();g.moveTo(scale*.02,-scale*.43);
-  g.bezierCurveTo(scale*.17,-scale*.53,scale*.23,-scale*.65,scale*.19,-scale*.76);
-  g.strokeStyle=layer.dark;g.lineWidth=scale*.032;g.stroke();
+ }
+ function drawUnit(f,a,k){
+  g.save();g.rotate(a);
+  g.save();g.translate(0,U*.035+(k%2)*U*.008);motifPath(f);g.fillStyle='#050b15';g.shadowColor='#020610';g.shadowBlur=U*.07;g.fill();g.restore();
+  motifPath(f);
+  const metal=g.createLinearGradient(-U*.32,-U*1.0,U*.30,-U*.23);
+  metal.addColorStop(0,'#ffffff');metal.addColorStop(.13,layer.color);metal.addColorStop(.48,layer.color);metal.addColorStop(.80,layer.dark);metal.addColorStop(1,'#0b1422');
+  g.fillStyle=metal;g.shadowColor=tier>=2?layer.color:'#06101a';g.shadowBlur=tier>=3?U*.18:U*.025;g.fill();g.shadowBlur=0;
+  g.lineWidth=U*.04;g.strokeStyle='#081321';g.stroke();g.lineWidth=tier>=3?U*.027:U*.018;g.strokeStyle=rim;g.stroke();
+  g.beginPath();g.moveTo(-U*.08,-U*.36);g.bezierCurveTo(-U*.22,-U*.56,-U*.12,-U*.80,-U*.02,-U*.91);g.strokeStyle='#ffffffdb';g.lineWidth=U*.027;g.stroke();
+  g.beginPath();g.moveTo(U*.10,-U*.36);g.bezierCurveTo(U*.25,-U*.56,U*.22,-U*.73,U*.15,-U*.83);g.strokeStyle='#071321d9';g.lineWidth=U*.038;g.stroke();
+  if(['dragon','cerberus','jackalSnout','rocBeak','rhinoHorn','lynxEar','tigerMask'].includes(f)){
+   g.beginPath();g.arc(U*.15,-U*.80,U*.027,0,Math.PI*2);g.fillStyle='#fff4d9';g.fill();
+   g.beginPath();g.arc(U*.15,-U*.80,U*.013,0,Math.PI*2);g.fillStyle='#101827';g.fill();
+  }
+  if(['phoenix','feather','hookFeather','smallWing','hawkWing','griffinWing','falconBlade','harpyClaw','owlWing','pixieWing'].includes(f)){
+   for(let j=0;j<3;j++){g.beginPath();g.moveTo(-U*(.09+j*.02),-U*(.47+j*.07));g.quadraticCurveTo(U*(.03+j*.04),-U*(.65+j*.07),U*(.18+j*.03),-U*(.80+j*.03));g.strokeStyle=j===0?'#ffffffdc':rim;g.lineWidth=U*.018;g.stroke();}
+  }
+  if(['tigerMask','atlasShield','castleWall','scarabShell','badgerPlate','bearPaw'].includes(f)){
+   for(let j=0;j<3;j++){g.beginPath();g.moveTo(-U*.17,-U*(.50+j*.095));g.quadraticCurveTo(0,-U*(.57+j*.095),U*.17,-U*(.50+j*.095));g.strokeStyle=j===1?layer.dark:'#ffffffc9';g.lineWidth=j===1?U*.036:U*.020;g.stroke();}
+  }
+  if(['seaSerpent','basiliskCoil','medusaSnake','nagaCoil','krakenTentacle','fishScale','crocodileArmor'].includes(f)){
+   for(let j=0;j<3;j++){g.beginPath();g.arc(-U*.01,-U*(.51+j*.105),U*.065,Math.PI*.10,Math.PI*.92);g.strokeStyle=j%2?rim:layer.color;g.lineWidth=U*.024;g.stroke();}
+  }
+  if(['nautilusSpiral','shellRidge'].includes(f)){
+   g.beginPath();g.arc(U*.015,-U*.67,U*.13,-Math.PI*.28,Math.PI*1.22);g.strokeStyle='#ffffffdc';g.lineWidth=U*.028;g.stroke();
+  }
+  if(f==='dragon'){
+   g.beginPath();g.moveTo(-U*.18,-U*.86);g.lineTo(-U*.30,-U*1.02);g.lineTo(-U*.07,-U*.93);
+   g.moveTo(U*.08,-U*.91);g.lineTo(U*.22,-U*1.015);g.lineTo(U*.24,-U*.84);g.strokeStyle=rim;g.lineWidth=U*.035;g.stroke();
+   g.beginPath();g.moveTo(U*.21,-U*.73);g.lineTo(U*.34,-U*.77);g.strokeStyle='#071321';g.lineWidth=U*.023;g.stroke();
+  }else if(f==='scorpionTail'){
+   g.beginPath();g.arc(U*.34,-U*.80,U*.085,Math.PI*.05,Math.PI*1.75);g.strokeStyle=rim;g.lineWidth=U*.05;g.stroke();
+   g.beginPath();g.moveTo(U*.31,-U*.84);g.lineTo(U*.46,-U*1.02);g.lineTo(U*.50,-U*.82);g.closePath();g.fillStyle=layer.color;g.fill();g.strokeStyle=rim;g.stroke();
+  }else if(['starOrbit','novaCore','starBow','hourglass'].includes(f)){
+   g.beginPath();g.arc(0,-U*.68,U*.11,0,Math.PI*2);g.fillStyle='#ffffffdf';g.fill();g.beginPath();g.arc(0,-U*.68,U*.18,0,Math.PI*2);g.strokeStyle=rim;g.lineWidth=U*.02;g.stroke();
+  }else if(['obelisk','minotaurMaze'].includes(f)){
+   g.beginPath();g.moveTo(-U*.10,-U*.55);g.lineTo(U*.10,-U*.55);g.moveTo(-U*.10,-U*.72);g.lineTo(U*.10,-U*.72);g.strokeStyle='#ffffffce';g.lineWidth=U*.024;g.stroke();
+  }else if(['argosEye','owlWing','tigerMask'].includes(f)){
+   g.beginPath();g.arc(-U*.12,-U*.31,U*.035,0,Math.PI*2);g.arc(U*.12,-U*.31,U*.035,0,Math.PI*2);g.fillStyle='#fff4dc';g.fill();
+   g.beginPath();g.arc(-U*.12,-U*.31,U*.014,0,Math.PI*2);g.arc(U*.12,-U*.31,U*.014,0,Math.PI*2);g.fillStyle=layer.dark;g.fill();
+  }
   if(tier>=2){
-   g.beginPath();g.arc(scale*.27,-scale*.58,scale*.027,0,Math.PI*2);
-   g.fillStyle=tier===4?'#fff0fd':tier===3?'#ffe4a6':'#e7d6ff';g.fill();
-   g.strokeStyle=layer.dark;g.lineWidth=scale*.012;g.stroke();
+   g.beginPath();g.moveTo(-U*.12,-U*.47);g.quadraticCurveTo(U*.015,-U*.66,U*.13,-U*.78);
+   g.strokeStyle=layerAccent;g.lineWidth=U*.02;g.stroke();g.beginPath();g.arc(U*.21,-U*.68,U*.027,0,Math.PI*2);g.fillStyle=rim;g.fill();
+  }
+  if(tier>=3){
+   g.beginPath();g.moveTo(-U*.18,-U*.55);g.quadraticCurveTo(-U*.02,-U*.75,U*.16,-U*.85);
+   g.strokeStyle='#ffffffc4';g.lineWidth=U*.04;g.stroke();
+   g.beginPath();g.moveTo(-U*.18,-U*.55);g.quadraticCurveTo(-U*.02,-U*.75,U*.16,-U*.85);
+   g.strokeStyle=layer.color;g.lineWidth=U*.016;g.stroke();
+  }
+  if(tier>=4){
+   for(let j=0;j<3;j++){g.beginPath();g.moveTo(-U*.12,-U*(.59+j*.07));g.lineTo(U*.11,-U*(.64+j*.07));g.strokeStyle='#fff2fb';g.lineWidth=U*.013;g.stroke();}
+   g.beginPath();g.arc(0,-U*.93,U*.045,0,Math.PI*2);g.fillStyle='#fff7ff';g.shadowColor=layer.color;g.shadowBlur=U*.18;g.fill();g.shadowBlur=0;
   }
   g.restore();
  }
- // Concentric precision rings make the layer read as a machined metal component.
- g.beginPath();g.arc(0,0,scale*.86,0,Math.PI*2);g.lineWidth=scale*.025;g.strokeStyle=layer.color;g.stroke();
- g.beginPath();g.arc(0,0,scale*.73,0,Math.PI*2);g.lineWidth=scale*.018;g.strokeStyle='#ffffff70';g.stroke();
- if(tier>=1){
-  g.beginPath();g.arc(0,0,scale*.64,0,Math.PI*2);g.lineWidth=scale*.019;
-  g.strokeStyle=tier>=3?'#fff0c8':'#ffffffa8';g.stroke();
+ if(spec){for(let k=0;k<count;k++)drawUnit(form,phase+k*Math.PI*2/count,k);}
+ else{
+  const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
+  for(let k=0;k<blades;k++){g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);g.beginPath();
+   if(profile===0){g.moveTo(-U*.17,-U*.34);g.bezierCurveTo(-U*.39,-U*.56,-U*.30,-U*.87,-U*.05,-U*.97);g.bezierCurveTo(U*.12,-U*1.02,U*.31,-U*.86,U*.34,-U*.68);g.bezierCurveTo(U*.38,-U*.49,U*.27,-U*.37,U*.15,-U*.30);g.bezierCurveTo(U*.01,-U*.23,-U*.09,-U*.27,-U*.17,-U*.34);}
+   else if(profile===1){g.moveTo(-U*.19,-U*.36);g.bezierCurveTo(-U*.31,-U*.59,-U*.23,-U*.86,U*.02,-U*.96);g.bezierCurveTo(U*.24,-U*1.02,U*.43,-U*.76,U*.32,-U*.56);g.bezierCurveTo(U*.25,-U*.42,U*.12,-U*.31,-U*.19,-U*.36);}
+   else if(profile===2){g.moveTo(-U*.20,-U*.34);g.bezierCurveTo(-U*.42,-U*.52,-U*.34,-U*.86,-U*.10,-U*.95);g.bezierCurveTo(U*.08,-U*1.02,U*.21,-U*.91,U*.29,-U*.76);g.bezierCurveTo(U*.39,-U*.57,U*.32,-U*.39,U*.12,-U*.29);g.bezierCurveTo(0,-U*.23,-U*.11,-U*.27,-U*.20,-U*.34);}
+   else{g.moveTo(-U*.20,-U*.36);g.bezierCurveTo(-U*.40,-U*.65,-U*.17,-U*.97,U*.07,-U*.94);g.bezierCurveTo(U*.24,-U*.92,U*.35,-U*.77,U*.31,-U*.62);g.bezierCurveTo(U*.27,-U*.47,U*.12,-U*.40,U*.04,-U*.34);g.bezierCurveTo(-U*.03,-U*.28,-U*.12,-U*.29,-U*.20,-U*.36);}
+   g.closePath();const fin=g.createLinearGradient(-U*.16,-U*.96,U*.23,-U*.28);fin.addColorStop(0,'#fff');fin.addColorStop(.14,layer.color);fin.addColorStop(.62,layer.dark);fin.addColorStop(1,'#172033');g.fillStyle=fin;g.fill();g.lineWidth=U*.03;g.strokeStyle=rim;g.stroke();g.beginPath();g.moveTo(-U*.10,-U*.43);g.bezierCurveTo(-U*.18,-U*.61,-U*.12,-U*.80,U*.04,-U*.88);g.strokeStyle='#ffffffc9';g.lineWidth=U*.025;g.stroke();g.restore();}
  }
+ // Epic gets layered engravings; legendary gets armor crowns; mythic gets luminous jewelwork.
+ if(tier>=1){g.beginPath();g.arc(0,0,U*.83,0,Math.PI*2);g.strokeStyle=layer.color;g.lineWidth=U*.024;g.stroke();}
  if(tier>=2){
-  const rivets=tier===2?4:tier===3?6:8;
-  for(let k=0;k<rivets;k++){
-   const a=k*Math.PI*2/rivets+(ls%9)*.03,x=Math.cos(a)*scale*.86,y=Math.sin(a)*scale*.86;
-   g.beginPath();g.arc(x,y,scale*(tier===4?.042:.032),0,Math.PI*2);
-   g.fillStyle=tier===4?'#fff0fd':tier===3?'#ffe4a6':'#f3ddff';g.fill();
-   g.strokeStyle=layer.dark;g.lineWidth=scale*.016;g.stroke();
-  }
+  g.beginPath();g.arc(0,0,U*.88,.12,Math.PI*1.82);g.strokeStyle=rim;g.lineWidth=U*.03;g.stroke();
+  for(let k=0;k<count;k++){const a=phase+k*Math.PI*2/count,x=Math.cos(a)*U*.80,y=Math.sin(a)*U*.80;g.beginPath();g.arc(x,y,U*.035,0,Math.PI*2);g.fillStyle=rim;g.fill();g.strokeStyle=layer.dark;g.lineWidth=U*.014;g.stroke();}
  }
- if(tier===4){
-  g.globalAlpha=.78;g.strokeStyle='#ffb7ed';g.lineWidth=scale*.018;
-  for(let k=0;k<12;k++){g.save();g.rotate(k*Math.PI/6);g.beginPath();g.moveTo(0,-scale*.98);g.lineTo(0,-scale*1.055);g.stroke();g.restore()}
+ if(tier>=3){
+  g.save();g.rotate(.18);g.beginPath();g.ellipse(0,0,U*.94,U*.75,.18,.12,Math.PI*1.88);g.strokeStyle='#fff0c7';g.lineWidth=U*.035;g.stroke();
+  g.beginPath();g.ellipse(0,0,U*.90,U*.69,.18,Math.PI,Math.PI*2);g.strokeStyle=layer.color;g.lineWidth=U*.023;g.stroke();g.restore();
+  for(let k=0;k<count;k++){g.save();g.rotate(phase+k*Math.PI*2/count);g.beginPath();g.moveTo(-U*.13,-U*.75);g.lineTo(0,-U*.92);g.lineTo(U*.13,-U*.75);g.closePath();g.fillStyle=layer.color;g.fill();g.strokeStyle='#fff0c7';g.lineWidth=U*.019;g.stroke();g.restore();}
  }
+ if(tier>=4){
+  g.save();g.globalAlpha=.84;g.shadowColor=layer.color;g.shadowBlur=U*.22;g.strokeStyle=layer.color;g.lineWidth=U*.05;g.beginPath();g.arc(0,0,U*.98,.2,Math.PI*1.88);g.stroke();g.shadowBlur=0;
+  g.beginPath();g.arc(0,0,U*.91,Math.PI*1.08,Math.PI*1.95);g.strokeStyle='#fff4fc';g.lineWidth=U*.02;g.stroke();g.restore();
+  for(let k=0;k<Math.max(6,count);k++){const a=phase+k*Math.PI*2/Math.max(6,count),x=Math.cos(a)*U*.91,y=Math.sin(a)*U*.91;g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-U*.075);g.lineTo(U*.05,0);g.lineTo(0,U*.075);g.lineTo(-U*.05,0);g.closePath();g.fillStyle='#fff4fb';g.shadowColor=layer.color;g.shadowBlur=U*.14;g.fill();g.restore();}
+ }
+ const layerHub=g.createRadialGradient(-U*.12,-U*.15,U*.015,0,0,U*.40);
+ layerHub.addColorStop(0,'#ffffff');layerHub.addColorStop(.18,layer.color);layerHub.addColorStop(.60,layer.dark);layerHub.addColorStop(1,'#081321');
+ g.beginPath();g.arc(0,0,U*.405,0,Math.PI*2);g.fillStyle=layerHub;g.fill();g.lineWidth=U*.045;g.strokeStyle=rim;g.stroke();
+ g.beginPath();g.arc(0,0,U*.32,0,Math.PI*2);g.strokeStyle=layerAccent;g.lineWidth=U*.022;g.stroke();
+ g.beginPath();g.arc(-U*.085,-U*.095,U*.105,0,Math.PI*2);g.fillStyle='#ffffffa8';g.fill();
  g.restore();
  // DRIVER: the centre is not a generic dot; each driver class has a distinct contact profile.
  const rt=Math.max(4,Math.min(9,driver.shape));g.save();
