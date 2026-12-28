@@ -2263,4 +2263,52 @@ document.addEventListener('keydown',e=>{
 })();
 </script>
 
+<script>
+/* SPIN CLASH universal soft-volume finish: shared by every Bey preview and battle render. */
+(function(){
+ const previous=drawAssembledTop;
+ drawAssembledTop=function(g,layer,disk,driver,scale,angle,accent){
+  previous(g,layer,disk,driver,scale,angle,accent);
+  if(!Number.isFinite(scale)||scale<=0)return;
+  g.save();
+  g.rotate(angle);
+
+  // A restrained diagonal light gives the assembled parts a rounded metal surface.
+  const surface=g.createLinearGradient(-scale*.86,-scale*.86,scale*.84,scale*.88);
+  surface.addColorStop(0,'rgba(255,255,255,.105)');
+  surface.addColorStop(.30,'rgba(255,255,255,.035)');
+  surface.addColorStop(.66,'rgba(5,13,27,.018)');
+  surface.addColorStop(1,'rgba(2,8,19,.105)');
+  g.beginPath();
+  g.ellipse(0,0,scale*1.035,scale*.925,0,0,Math.PI*2);
+  g.fillStyle=surface;
+  g.fill();
+
+  // Soft upper-left sheen: broad enough to read as volume, not a sharp white glare.
+  const sheen=g.createRadialGradient(-scale*.24,-scale*.40,scale*.015,-scale*.18,-scale*.34,scale*.72);
+  sheen.addColorStop(0,'rgba(255,255,255,.085)');
+  sheen.addColorStop(.42,'rgba(255,255,255,.027)');
+  sheen.addColorStop(1,'rgba(255,255,255,0)');
+  g.beginPath();
+  g.ellipse(-scale*.18,-scale*.33,scale*.56,scale*.25,-.28,0,Math.PI*2);
+  g.fillStyle=sheen;
+  g.fill();
+
+  // Fine bevel: light on the upper rim, a faint contact shade on the lower rim.
+  g.beginPath();
+  g.ellipse(0,0,scale*.965,scale*.865,0,Math.PI*1.10,Math.PI*1.90);
+  g.strokeStyle='rgba(255,255,255,.27)';
+  g.lineWidth=scale*.016;
+  g.stroke();
+  g.beginPath();
+  g.ellipse(0,0,scale*.965,scale*.865,0,Math.PI*.10,Math.PI*.90);
+  g.strokeStyle='rgba(2,8,18,.22)';
+  g.lineWidth=scale*.022;
+  g.stroke();
+
+  g.restore();
+ };
+})();
+</script>
+
 </body></html>
