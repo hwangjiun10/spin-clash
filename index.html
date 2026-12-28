@@ -566,18 +566,30 @@ html[data-theme="light"] .online-prep-footnote{color:#667d94}
 
 
 /* BOOST CHARGE RING · 3-second directional hold */
-.joystick.left{--joy-accent:#43e5ff}#boost1{--joy-accent:#43e5ff}.joystick.right{--joy-accent:#ff6b98}#boost2{--joy-accent:#ff6b98}.joy-charge-status.ready{animation:boostReadyPulse .9s ease-in-out infinite}
+.joystick.left{--joy-accent:#43e5ff}#boost1{--joy-accent:#43e5ff}.joystick.right{--joy-accent:#ff6b98}#boost2{--joy-accent:#ff6b98}
 .joy-charge-ring{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);overflow:visible;z-index:1;pointer-events:none;transform:rotate(-90deg)}
 .joy-charge-track,.joy-charge-fill{fill:none;stroke-width:3.4}
 .joy-charge-track{stroke:#ffffff25}
 .joy-charge-fill{stroke:var(--joy-accent);stroke-linecap:round;stroke-dasharray:295.31;stroke-dashoffset:295.31;filter:drop-shadow(0 0 3px var(--joy-accent));transition:stroke-dashoffset .045s linear,filter .12s ease}
-.joy-charge-status{position:absolute;z-index:3;top:10%;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--joy-accent);font-size:8px;font-weight:1000;letter-spacing:.08em;text-shadow:0 0 8px var(--joy-accent);pointer-events:none}
+
 .joystick .stick{position:relative;z-index:2}
 .joystick.boost-ready{border-color:var(--joy-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--joy-accent) 35%,transparent),0 0 22px color-mix(in srgb,var(--joy-accent) 42%,transparent),inset 0 0 24px #ffffff16}
-.joystick.boost-ready .joy-charge-fill{filter:drop-shadow(0 0 5px var(--joy-accent)) drop-shadow(0 0 10px var(--joy-accent));}
-.action.boost-ready{border-color:var(--joy-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--joy-accent) 30%,transparent),0 0 20px color-mix(in srgb,var(--joy-accent) 48%,transparent),inset 0 1px 7px #ffffff66;animation:boostReadyPulse 1.15s ease-in-out infinite}
+
+
 @keyframes boostReadyPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
-@media(prefers-reduced-motion:reduce){.action.boost-ready{animation:none}}
+@media(prefers-reduced-motion:reduce){}
+
+/* Automatic boost cycle: charge ring only, with a one-second hold then a three-second drain */
+.joystick.left{--joy-accent:#43e5ff}.joystick.right{--joy-accent:#ff6b98}
+.joy-charge-ring{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);overflow:visible;z-index:1;pointer-events:none;transform:rotate(-90deg)}
+.joy-charge-track,.joy-charge-fill{fill:none;stroke-width:3.4}
+.joy-charge-track{stroke:#ffffff25}
+.joy-charge-fill{stroke:var(--joy-accent);stroke-linecap:round;stroke-dasharray:295.31;stroke-dashoffset:295.31;filter:drop-shadow(0 0 3px var(--joy-accent));transition:stroke-dashoffset .045s linear,filter .12s ease}
+.joystick .stick{position:relative;z-index:2}
+.joystick.boost-waiting{border-color:var(--joy-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--joy-accent) 30%,transparent),0 0 16px color-mix(in srgb,var(--joy-accent) 38%,transparent),inset 0 0 20px #ffffff12}
+.joystick.boost-waiting .joy-charge-fill{filter:drop-shadow(0 0 5px var(--joy-accent)) drop-shadow(0 0 10px var(--joy-accent))}
+.joystick.boost-active{border-color:var(--joy-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--joy-accent) 38%,transparent),0 0 22px color-mix(in srgb,var(--joy-accent) 48%,transparent),inset 0 0 24px #ffffff18}
+.joystick.boost-active .joy-charge-fill{filter:drop-shadow(0 0 6px var(--joy-accent)) drop-shadow(0 0 12px var(--joy-accent))}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -607,7 +619,7 @@ html[data-theme="light"] .online-prep-footnote{color:#667d94}
 <div class="topbar" id="battleTopbar"><div class="brand" style="font-size:14px">SPIN <em>CLASH</em></div><div class="stadium-badge" id="stadiumBadge">STADIUM</div><button class="top-btn theme-quick-btn" type="button" data-theme-choice="dark" aria-label="다크모드" title="다크모드">🌙</button><button class="top-btn theme-quick-btn" type="button" data-theme-choice="light" aria-label="화이트모드" title="화이트모드">☀️</button><button class="top-btn" id="backLobby">LOBBY</button><button class="top-btn" id="pauseBtn">Ⅱ PAUSE</button></div>
 <div class="hud left" id="hud1"><div class="player-title"><i class="dot"></i><span>PLAYER 1</span></div><div class="subname" id="hudName1">CYCLONE FANG</div><div class="hud-buildline" id="hudBuild1"></div><div class="meter-label"><span>STAMINA</span><span id="staminaText1">100%</span></div><div class="meter"><div class="fill" id="stamina1Hud"></div></div><div class="meter-label"><span>BURST RISK</span><span id="burstText1">0%</span></div><div class="meter"><div class="fill burst-fill" id="burst1Hud"></div></div><div class="home-label"><span>CENTER CLAIM</span><span id="homeText1">HOLD CENTER 3.0s</span></div><div class="home-meter"><div id="homeFill1"></div></div></div>
 <div class="hud right" id="hud2"><div class="player-title"><span>PLAYER 2</span><i class="dot"></i></div><div class="subname" id="hudName2">IRON BASTION</div><div class="hud-buildline" id="hudBuild2"></div><div class="meter-label"><span>STAMINA</span><span id="staminaText2">100%</span></div><div class="meter"><div class="fill" id="stamina2Hud"></div></div><div class="meter-label"><span>BURST RISK</span><span id="burstText2">0%</span></div><div class="meter"><div class="fill burst-fill" id="burst2Hud"></div></div><div class="home-label"><span>CENTER CLAIM</span><span id="homeText2">HOLD CENTER 3.0s</span></div><div class="home-meter"><div id="homeFill2"></div></div></div>
-<div class="joystick left" id="joy1"><svg class="joy-charge-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="joy-charge-track" cx="50" cy="50" r="47"></circle><circle class="joy-charge-fill" id="boostRingFill1" cx="50" cy="50" r="47"></circle></svg><div class="joy-charge-status" id="joyChargeStatus1"></div><div class="stick"></div><div class="joy-label" id="joyLabel1">P1 CONTROL</div></div><button class="action left" id="boost1">CHARGE</button><button class="skill-action left" id="skill1" type="button" aria-label="플레이어 1 신화 베이 고유 능력">고유 능력</button><div class="joystick right" id="joy2"><svg class="joy-charge-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="joy-charge-track" cx="50" cy="50" r="47"></circle><circle class="joy-charge-fill" id="boostRingFill2" cx="50" cy="50" r="47"></circle></svg><div class="joy-charge-status" id="joyChargeStatus2"></div><div class="stick"></div><div class="joy-label" id="joyLabel2">P2 CONTROL</div></div><button class="action right" id="boost2">CHARGE</button><button class="skill-action right" id="skill2" type="button" aria-label="플레이어 2 신화 베이 고유 능력">고유 능력</button><div class="center-hint" id="centerHint">P1: WASD · P2: ARROWS · HOLD ONE DIRECTION 3s TO CHARGE · BOOST: SHIFT / ENTER</div>
+<div class="joystick left" id="joy1"><svg class="joy-charge-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="joy-charge-track" cx="50" cy="50" r="47"></circle><circle class="joy-charge-fill" id="boostRingFill1" cx="50" cy="50" r="47"></circle></svg><div class="stick"></div><div class="joy-label" id="joyLabel1">P1 CONTROL</div></div><button class="skill-action left" id="skill1" type="button" aria-label="플레이어 1 신화 베이 고유 능력">고유 능력</button><div class="joystick right" id="joy2"><svg class="joy-charge-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="joy-charge-track" cx="50" cy="50" r="47"></circle><circle class="joy-charge-fill" id="boostRingFill2" cx="50" cy="50" r="47"></circle></svg><div class="stick"></div><div class="joy-label" id="joyLabel2">P2 CONTROL</div></div><button class="skill-action right" id="skill2" type="button" aria-label="플레이어 2 신화 베이 고유 능력">고유 능력</button><div class="center-hint" id="centerHint">P1: WASD · P2: ARROWS · HOLD ONE DIRECTION 3s TO CHARGE · BOOST ACTIVATES AUTOMATICALLY</div>
 
 <!-- Full visual parts customizer -->
 <div class="overlay hidden" id="customDialog"><div class="dialog custom-dialog">
@@ -966,7 +978,7 @@ function resize(){
 }
 function isCompactPortrait(){return window.matchMedia&&window.matchMedia('(orientation: portrait) and (max-width: 850px)').matches}
 addEventListener('resize',()=>{resize();if(pendingBattleStart&&!isCompactPortrait())startBattle()});resize();
-function createTop(id,build){const st=calcStats(build);return {id,x:id===0?-.42:.42,y:id===0?-.02:.02,vx:0,vy:0,angle:Math.random()*6,spin:1,spinDirection:Number(build.spinDirection)||(id===0?1:-1),stamina:100,burst:0,burstRecoverWait:0,boost:0,boostCharge:0,boostChargeDirX:0,boostChargeDirY:0,boostReadyPinged:false,boostConsumedUntilRelease:false,ring:0,flash:0,outTime:0,knock:0,build:JSON.parse(JSON.stringify(build)),beyId:build.beyId||null,stats:st,hitCd:0,boosting:false,overFinishTime:0,homeHold:0,centerBuff:0,centerLocked:false,setType:getSetType(build),trail:[],trailClock:0,launchPower:launchPower[id],floor:0,skillUsed:false,skillTime:0,counterFlash:0,burstExploded:false};}
+function createTop(id,build){const st=calcStats(build);return {id,x:id===0?-.42:.42,y:id===0?-.02:.02,vx:0,vy:0,angle:Math.random()*6,spin:1,spinDirection:Number(build.spinDirection)||(id===0?1:-1),stamina:100,burst:0,burstRecoverWait:0,boost:0,boostCharge:0,boostChargeDirX:0,boostChargeDirY:0,boostReadyDelay:0,boostWindow:0,boostLockedUntilRelease:false,boostReadyPinged:false,ring:0,flash:0,outTime:0,knock:0,build:JSON.parse(JSON.stringify(build)),beyId:build.beyId||null,stats:st,hitCd:0,boosting:false,overFinishTime:0,homeHold:0,centerBuff:0,centerLocked:false,setType:getSetType(build),trail:[],trailClock:0,launchPower:launchPower[id],floor:0,skillUsed:false,skillTime:0,counterFlash:0,burstExploded:false};}
 const MYTHIC_SKILLS={dragon:{name:'드래곤 브레이크',desc:'3초 동안 돌진 속도와 충돌력이 크게 증가해.',duration:3},monster:{name:'크림슨 카운터',desc:'4초 동안 방어 태세를 취하고 피격 시 반격해.',duration:4},phoenix:{name:'솔라 리바이브',desc:'스태미나를 회복하고 5초 동안 소모를 줄여.',duration:5},tiger:{name:'에메랄드 가드',desc:'5초 동안 버스트 피해와 밀려남을 줄여.',duration:5}};
 function abilityForBuild(build){return build&&MYTHIC_SKILLS[build.beyId]?{id:build.beyId,...MYTHIC_SKILLS[build.beyId]}:null}
 function refreshSkillButtons(){for(let i=0;i<2;i++){const btn=$('skill'+(i+1));if(!btn)continue;const t=tops[i],skill=t&&abilityForBuild(t.build);const onlineHidden=(onlineRole==='host'&&i===1)||(onlineRole==='guest'&&i===0)||(cpuMode&&i===1);btn.style.display=skill&&!onlineHidden?'flex':'none';if(!skill){btn.disabled=true;continue;}btn.textContent=t.skillUsed?'능력 사용 완료':skill.name;btn.title=skill.desc;btn.disabled=t.skillUsed||state!=='fight';btn.classList.toggle('used',!!t.skillUsed);}}
@@ -1157,8 +1169,8 @@ function playBeyUnlockFx(bey){const el=document.createElement('div');el.classNam
 function showBurstWords(){const el=document.createElement('div');el.className='burst-announcement';el.textContent='BURST FINISH';document.body.appendChild(el);setTimeout(()=>el.remove(),1250);}
 function buildHudDetails(i){const b=builds[i],dir=(Number(b.spinDirection)||(i===0?1:-1))>0?'우회전 ↻':'좌회전 ↺';return `${TYPE[b.type]?.label||'타입'} · L ${getPart(b.layer).name} · D ${getPart(b.disk).name} · DR ${getPart(b.driver).name} · ${dir}`;}
 function renderHudBuildDetails(){for(let i=0;i<2;i++){const el=$('hudBuild'+(i+1));if(el){el.textContent=buildHudDetails(i);el.title=buildHudDetails(i);}}}
-function showBattleUI(){document.body.classList.add('battle-live');$('lobby').classList.add('hidden');$('battleTopbar').style.display='flex';$('stadiumBadge').textContent=STADIUMS.find(x=>x.id===activeStadium)?.name||'STADIUM';['hud1','hud2','centerHint'].forEach(id=>$(id).style.display='block');$('joy1').style.display=onlineRole==='guest'?'none':'grid';$('boost1').style.display=onlineRole==='guest'?'none':'block';$('joy2').style.display=(onlineRole==='host'||cpuMode)?'none':'grid';$('boost2').style.display=(onlineRole==='host'||cpuMode)?'none':'block';$('hudName1').textContent=getBuildName(builds[0]);$('hudName2').textContent=cpuMode?'CPU · '+getBuildName(builds[1]):getBuildName(builds[1]);renderHudBuildDetails();refreshSkillButtons();}
-function hideBattleUI(){document.body.classList.remove('battle-live','landscape-required');pendingBattleStart=false;$('lobby').classList.remove('hidden');$('customDialog').classList.add('hidden');$('battleTopbar').style.display='none';['hud1','hud2','joy1','joy2','boost1','boost2','skill1','skill2','centerHint'].forEach(id=>$(id).style.display='none');$('gameDialog').classList.add('hidden');}
+function showBattleUI(){document.body.classList.add('battle-live');$('lobby').classList.add('hidden');$('battleTopbar').style.display='flex';$('stadiumBadge').textContent=STADIUMS.find(x=>x.id===activeStadium)?.name||'STADIUM';['hud1','hud2','centerHint'].forEach(id=>$(id).style.display='block');$('joy1').style.display=onlineRole==='guest'?'none':'grid';$('joy2').style.display=(onlineRole==='host'||cpuMode)?'none':'grid';$('hudName1').textContent=getBuildName(builds[0]);$('hudName2').textContent=cpuMode?'CPU · '+getBuildName(builds[1]):getBuildName(builds[1]);renderHudBuildDetails();refreshSkillButtons();}
+function hideBattleUI(){document.body.classList.remove('battle-live','landscape-required');pendingBattleStart=false;$('lobby').classList.remove('hidden');$('customDialog').classList.add('hidden');$('battleTopbar').style.display='none';['hud1','hud2','joy1','joy2','skill1','skill2','centerHint'].forEach(id=>$(id).style.display='none');$('gameDialog').classList.add('hidden');}
 function startBattle(){if(onlineMode&&!networkConnected){$('networkStatus').textContent='상대가 연결될 때까지 기다려줘.';return}if(isCompactPortrait()){pendingBattleStart=true;document.body.classList.add('landscape-required');return}pendingBattleStart=false;document.body.classList.remove('landscape-required');$('launcherOverlay').classList.add('hidden');$('onlineDialog').classList.add('hidden');$('gachaDialog').classList.add('hidden');$('collectionDialog').classList.add('hidden');['beyCodexDialog','beyGachaDialog','launcherGachaDialog','storeDialog'].forEach(id=>$(id).classList.add('hidden'));$('gameDialog').classList.add('hidden');if(onlineRole!=='guest'||!STADIUMS.some(x=>x.id===activeStadium))activeStadium=STADIUMS[Math.floor(Math.random()*STADIUMS.length)].id;doubleStage=false;resize();tops=[createTop(0,builds[0]),createTop(1,builds[1])];burstPieces=[];tops.forEach((t,i)=>{const power=Math.max(0,Math.min(1,launchPower[i]??0));t.stamina=Math.round(power*100);t.spin=t.stamina/100;t.vx=(i===0?1:-1)*(.06+.70*power);t.vy=(i===0?-.035:.035)*(.12+.88*power);t.angle=Math.random()*6;});centerClaimUsed=false;centerClaimOwner=-1;centerClaimBanner=0;stadiumBanner=3;state='countdown';elapsed=0;countdown=3.1;contactCooldown=0;winnerIndex=-1;shake=0;particles=[];showBattleUI();updateHud();playMusic(activeStadium);if(onlineRole==='host')sendNet({type:'matchStart',builds,launchPower,activeStadium});$('centerHint').textContent='발사 당김 % = 시작 스태미나 % · 이중 스타디움은 두 층 동시 표시 · 저속 피니시 주의';last=performance.now();}
 function launcherTravelPx(i){return 46+(Math.max(90,Math.min(180,launchMaxPull[i]))-90)*.45;}
 function renderLaunchPull(i){const px=Math.round(launchPull[i]*100);$('launcherPercent'+(i+1)).textContent=px+'%';$('launcherPower'+(i+1)).textContent=px>=85?'MAX POWER':px>=55?'STRONG LAUNCH':px>=25?'MEDIUM LAUNCH':'WEAK LAUNCH';const handle=$('launcherGrip'+(i+1)),cord=$('launcherCord'+(i+1));const y=38+launchPull[i]*launcherTravelPx(i);handle.style.top=y+'px';cord.style.height=(y-20)+'px';}
@@ -1177,44 +1189,64 @@ function showGameDialog(title,msg){$('gameDialogTitle').textContent=title;$('gam
 $('resumeBtn').onclick=()=>{if(state==='paused'){state='fight';$('gameDialog').classList.add('hidden')}else if(state==='ended'){if(onlineMode&&onlineRole){beginOnlineRematch()}else{ $('gameDialog').classList.add('hidden');openLauncherSequence();}}};
 $('pauseBtn').onclick=()=>{if(state==='fight'){state='paused';showGameDialog('PAUSED','잠시 멈췄어. 준비되면 다시 이어서 플레이해.')}else if(state==='paused'){state='fight';$('gameDialog').classList.add('hidden')}};
 // controls
-const sticks=[{el:$('joy1'),knob:$('joy1').querySelector('.stick'),x:0,y:0,pointer:null},{el:$('joy2'),knob:$('joy2').querySelector('.stick'),x:0,y:0,pointer:null}],boosts=[false,false];
+const sticks=[{el:$('joy1'),knob:$('joy1').querySelector('.stick'),x:0,y:0,pointer:null},{el:$('joy2'),knob:$('joy2').querySelector('.stick'),x:0,y:0,pointer:null}];
 function setStick(i,e){const s=sticks[i],r=s.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.31,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max}s.x=dx/max;s.y=dy/max;s.knob.style.transform=`translate(${dx}px,${dy}px)`}
 function releaseStick(i){const s=sticks[i];s.x=s.y=0;s.pointer=null;s.knob.style.transform='translate(0,0)'}
 sticks.forEach((s,i)=>{s.el.addEventListener('pointerdown',e=>{e.preventDefault();s.pointer=e.pointerId;s.el.setPointerCapture(e.pointerId);setStick(i,e)});s.el.addEventListener('pointermove',e=>{if(s.pointer===e.pointerId)setStick(i,e)});['pointerup','pointercancel'].forEach(ev=>s.el.addEventListener(ev,()=>releaseStick(i)))});
-[1,2].forEach(n=>{const b=$('boost'+n),i=n-1;b.addEventListener('pointerdown',e=>{e.preventDefault();boosts[i]=true;b.classList.add('active')});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{boosts[i]=false;b.classList.remove('active')}))});
+
 $('skill1').onclick=()=>useBeyAbility(0);$('skill2').onclick=()=>{if(onlineRole==='guest')sendNet({type:'skill',player:1});else useBeyAbility(1)};
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key==='Escape'&&state==='fight')$('pauseBtn').click()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function getInput(i){let x=sticks[i].x,y=sticks[i].y;if(i===0){x+=(keys.d?1:0)-(keys.a?1:0);y+=(keys.s?1:0)-(keys.w?1:0)}else{x+=(keys.arrowright?1:0)-(keys.arrowleft?1:0);y+=(keys.arrowdown?1:0)-(keys.arrowup?1:0)}const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return{x,y,boost:boosts[i]||(i===0&&keys.shift)||(i===1&&keys.enter)}}
-const BOOST_CHARGE_SECONDS=3,BOOST_USE_SECONDS=3,BOOST_DIRECTION_DOT=.90,BOOST_MIN_DIRECTION=.72;
+function getInput(i){let x=sticks[i].x,y=sticks[i].y;if(i===0){x+=(keys.d?1:0)-(keys.a?1:0);y+=(keys.s?1:0)-(keys.w?1:0)}else{x+=(keys.arrowright?1:0)-(keys.arrowleft?1:0);y+=(keys.arrowdown?1:0)-(keys.arrowup?1:0)}const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}return{x,y}}
+const BOOST_CHARGE_SECONDS=3,BOOST_READY_DELAY=1,BOOST_WINDOW_SECONDS=3,BOOST_DIRECTION_DOT=.90,BOOST_MIN_DIRECTION=.72;
 function updateBoostCharge(t,inp,dt,i){
+ const magnitude=Math.hypot(inp.x,inp.y),hasDirection=magnitude>=BOOST_MIN_DIRECTION&&!t.centerLocked;
+ // Once the 3-second boost window is spent, release the joystick before charging again.
+ if(t.boostLockedUntilRelease){
+  if(!hasDirection)t.boostLockedUntilRelease=false;
+  else return;
+ }
+ // The full ring waits for one second, then automatically begins its 3-second drain.
+ if(t.boostReadyDelay>0){
+  t.boostReadyDelay=Math.max(0,t.boostReadyDelay-dt);
+  if(t.boostReadyDelay===0)t.boostWindow=BOOST_WINDOW_SECONDS;
+  return;
+ }
+ if(t.boostWindow>0){
+  t.boostWindow=Math.max(0,t.boostWindow-dt);
+  t.boostCharge=t.boostWindow/BOOST_WINDOW_SECONDS;
+  if(t.boostWindow===0){
+   t.boostCharge=0;t.boostLockedUntilRelease=true;t.boostReadyPinged=false;
+   t.boostChargeDirX=0;t.boostChargeDirY=0;
+  }
+  return;
+ }
  if(t.boostCharge>=1)return;
- if(t.boostConsumedUntilRelease){if(inp.boost)return;t.boostConsumedUntilRelease=false;}
- const magnitude=Math.hypot(inp.x,inp.y);
- if(t.centerLocked||magnitude<BOOST_MIN_DIRECTION){t.boostCharge=0;t.boostChargeDirX=0;t.boostChargeDirY=0;return;}
+ if(!hasDirection){
+  t.boostCharge=0;t.boostChargeDirX=0;t.boostChargeDirY=0;
+  return;
+ }
  const dx=inp.x/magnitude,dy=inp.y/magnitude;
- const hasDirection=Math.hypot(t.boostChargeDirX,t.boostChargeDirY)>.1;
- if(!hasDirection||t.boostChargeDirX*dx+t.boostChargeDirY*dy<BOOST_DIRECTION_DOT){
+ const hasDirectionLock=Math.hypot(t.boostChargeDirX,t.boostChargeDirY)>.1;
+ if(!hasDirectionLock||t.boostChargeDirX*dx+t.boostChargeDirY*dy<BOOST_DIRECTION_DOT){
   t.boostCharge=0;t.boostChargeDirX=dx;t.boostChargeDirY=dy;
  }
  t.boostCharge=Math.min(1,t.boostCharge+dt/BOOST_CHARGE_SECONDS);
  if(t.boostCharge>=1){
-  t.boostCharge=1;t.boostChargeDirX=0;t.boostChargeDirY=0;
+  t.boostCharge=1;t.boostReadyDelay=BOOST_READY_DELAY;
+  t.boostChargeDirX=0;t.boostChargeDirY=0;
   if(!t.boostReadyPinged){t.boostReadyPinged=true;if(onlineRole!=='host'||i===0)playSfx('boostReady');}
  }
 }
 function updateBoostControls(){
  const circumference=295.31;
  for(let i=0;i<2;i++){
-  const t=tops[i],fill=$('boostRingFill'+(i+1)),status=$('joyChargeStatus'+(i+1)),joy=$('joy'+(i+1)),button=$('boost'+(i+1));
-  const charge=t?Math.max(0,Math.min(1,Number(t.boostCharge)||0)):0,ready=charge>=1,active=!!(t&&t.boosting);
+  const t=tops[i],fill=$('boostRingFill'+(i+1)),joy=$('joy'+(i+1));
+  const charge=t?Math.max(0,Math.min(1,Number(t.boostCharge)||0)):0;
+  const waiting=!!(t&&t.boostReadyDelay>0),active=!!(t&&t.boostWindow>0);
   if(fill)fill.style.strokeDashoffset=String(circumference*(1-charge));
-  if(status){status.textContent=active?'BOOSTING':ready?'BOOST READY':charge>0?('CHARGING '+(charge*3).toFixed(1)+'/3.0s'):'';status.classList.toggle('ready',ready&&!active);}
-  if(joy)joy.classList.toggle('boost-ready',ready&&!active);
-  if(button){button.textContent=active?'BOOST':ready?'READY':'CHARGE';button.classList.toggle('boost-ready',ready&&!active);}
+  if(joy){joy.classList.toggle('boost-waiting',waiting);joy.classList.toggle('boost-active',active);}
  }
 }
-function getCpuInput(){const self=tops[1],target=tops[0];if(!self||!target)return{x:0,y:0,boost:false};const dx=target.x-self.x,dy=target.y-self.y,dist=Math.max(.001,Math.hypot(dx,dy));const orbit=cpuDifficulty==='hard'?.24:cpuDifficulty==='normal'?.12:.04;const phase=elapsed*(cpuDifficulty==='hard'?2.2:1.25);let x=dx/dist-Math.sin(phase)*dy/dist*orbit,y=dy/dist+Math.sin(phase)*dx/dist*orbit;const boost=cpuDifficulty==='hard'?self.stamina>28&&dist>.34&&Math.sin(elapsed*2.1)>.12:cpuDifficulty==='normal'?self.stamina>38&&dist>.5&&Math.sin(elapsed*1.5)>.68:false;return{x,y,boost};}
-function inputFor(i){if(i===1&&cpuMode)return getCpuInput();if(onlineRole==='host'&&i===1)return remoteInput;return getInput(i)}
 function addBurst(x,y,color,count=15,power=1){for(let k=0;k<count;k++){const a=Math.random()*Math.PI*2,s=(.25+Math.random()*1.2)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.35+Math.random()*.55,size:2+Math.random()*4,color})}}
 function arenaForFloor(floor=0){return activeStadium==='double'?(floorArenas[floor]||floorArenas[0]||arena):arena}
 function world(t){const a=arenaForFloor(t?.floor||0);return{x:a.cx+t.x*a.rx,y:a.cy+t.y*a.ry}}
@@ -1258,8 +1290,8 @@ function update(dt){if(state==='countdown'){countdown-=dt;if(countdown<=0){state
  if(state==='fight'){
   elapsed+=dt;contactCooldown=Math.max(0,contactCooldown-dt);
   if(onlineRole!=='guest'){
-   for(let i=0;i<2;i++){const t=tops[i],inp=inputFor(i),baseSpeed=t.stats.speed/20;t.angle+=(8+t.spin*5)*dt*t.spinDirection;t.flash=Math.max(0,t.flash-dt*2.7);t.hitCd=Math.max(0,t.hitCd-dt);t.burstRecoverWait=Math.max(0,t.burstRecoverWait-dt);if(t.burstRecoverWait<=0&&t.burst>0)t.burst=Math.max(0,t.burst-2.8*dt);updateBoostCharge(t,inp,dt,i);t.boosting=!!(!t.centerLocked&&inp.boost&&t.stamina>2&&t.boostCharge>=1);const boosting=t.boosting;const drainScale=centerGuarded(t)?.5:1;const strength=(boosting?2.0:1.12)*(0.78+baseSpeed*.018);if(!t.centerLocked){t.vx+=inp.x*strength*dt;t.vy+=inp.y*strength*dt;}
-    if(boosting){t.boostCharge=Math.max(0,t.boostCharge-dt/BOOST_USE_SECONDS);if(t.boostCharge<=0){t.boostCharge=0;t.boostConsumedUntilRelease=!!inp.boost;t.boostReadyPinged=false;t.boostChargeDirX=0;t.boostChargeDirY=0;}t.stamina-=9.2*dt*drainScale;t.burst=Math.min(100,t.burst+.5*dt);if(Math.random()<dt*20){const p=world(t);addBurst(p.x,p.y,getPart(t.build.layer).color,1,.22)}}
+   for(let i=0;i<2;i++){const t=tops[i],inp=inputFor(i),baseSpeed=t.stats.speed/20;t.angle+=(8+t.spin*5)*dt*t.spinDirection;t.flash=Math.max(0,t.flash-dt*2.7);t.hitCd=Math.max(0,t.hitCd-dt);t.burstRecoverWait=Math.max(0,t.burstRecoverWait-dt);if(t.burstRecoverWait<=0&&t.burst>0)t.burst=Math.max(0,t.burst-2.8*dt);updateBoostCharge(t,inp,dt,i);t.boosting=!!(!t.centerLocked&&Math.hypot(inp.x,inp.y)>=BOOST_MIN_DIRECTION&&t.boostWindow>0&&t.stamina>2);const boosting=t.boosting;const drainScale=centerGuarded(t)?.5:1;const strength=(boosting?2.0:1.12)*(0.78+baseSpeed*.018);if(!t.centerLocked){t.vx+=inp.x*strength*dt;t.vy+=inp.y*strength*dt;}
+    if(boosting){t.stamina-=9.2*dt*drainScale;t.burst=Math.min(100,t.burst+.5*dt);if(Math.random()<dt*20){const p=world(t);addBurst(p.x,p.y,getPart(t.build.layer).color,1,.22)}}
     if(!t.centerLocked&&Math.hypot(t.vx,t.vy)<.055){const sign=i===0?1:-1;t.vx+=sign*.04*dt;t.vy+=Math.sin(elapsed*1.5+i)*.06*dt}
     const drag=Math.pow(.989,dt*60);t.vx*=drag;t.vy*=drag;
     if(activeStadium==='rotating'&&!t.centerLocked){const cd=Math.hypot(t.x,t.y);if(cd>.006&&cd<.22){const repulse=(.20+.08*Math.sin(elapsed*4.2))*dt;t.vx+=(t.x/cd)*repulse;t.vy+=(t.y/cd)*repulse;}}
@@ -2100,7 +2132,7 @@ const tutorialSteps=[
  {icon:'⚙️',title:'나만의 팽이 만들기',text:'플레이어 1과 플레이어 2가 각각 사용할 팽이를 준비해. 기본 팽이가 이미 장착되어 있으니 바로 시작해도 돼.',items:['각 플레이어 카드에서 팽이 조립하기를 눌러.','레이어·디스크·드라이버 카드를 눌러 장착하거나 길게 눌러 드래그해.','어택형·디펜스형·밸런스형·스태미나형은 서로 다른 전투 특성을 가져.']},
  {icon:'🎯',title:'베이와 부품 수집하기',text:'새로운 팽이와 장비를 모으면 조합을 바꾸고 플레이 스타일을 넓힐 수 있어.',items:['베이 랜덤 부스터는 완성된 베이 세트를, 파츠 뽑기는 개별 부품을 얻는 기능이야.','부스터의 확률은 남아 있는 미보유 베이를 기준으로 표시돼. 등급 안에서는 미보유 베이 중 하나를 균등하게 뽑아.','도감에서 수집 현황을 확인하고, 원하는 베이는 상점의 확정권으로 선택할 수 있어.']},
  {icon:'🏟️',title:'대전 모드 선택하기',text:'한 기기 2인 대전, CPU 도전, 온라인 대전 중에서 골라.',items:['CPU 도전은 난이도를 선택해 혼자 연습하고 연승 기록을 쌓는 모드야.','온라인 대전은 각자 다른 기기에서 같은 HTTPS 게임 주소를 열고 방 코드로 연결해.','대전은 2분 동안 진행되며 경기장 종류에 따라 중앙 점령 등 추가 요소가 등장할 수 있어.']},
- {icon:'🕹️',title:'발사하고 승부하기',text:'런처 줄을 당겨 발사하고 조이스틱으로 이동해.',items:['줄을 더 길게 당길수록 시작 스태미나가 높아져.','조이스틱을 한 방향으로 3초간 유지하면 원형 네온 게이지가 충전돼. 완충 후 BOOST 버튼을 눌러 게이지가 소진될 때까지 부스트할 수 있어.','신화 베이는 전투 중 고유 능력 버튼을 한 번 사용할 수 있어.','뱀파이어는 약한 발사일수록 접촉 시 상대의 스태미나를 더 많이 흡수해.']}
+ {icon:'🕹️',title:'발사하고 승부하기',text:'런처 줄을 당겨 발사하고 조이스틱으로 이동해.',items:['줄을 더 길게 당길수록 시작 스태미나가 높아져.','조이스틱을 한 방향으로 3초간 유지하면 원형 네온 게이지가 충전돼. 완충 후 1초가 지나면 게이지가 3초 동안 줄어들고, 이 시간 동안 방향을 조작하면 자동으로 부스트가 발동해.','신화 베이는 전투 중 고유 능력 버튼을 한 번 사용할 수 있어.','뱀파이어는 약한 발사일수록 접촉 시 상대의 스태미나를 더 많이 흡수해.']}
 ];
 let tutorialIndex=0;
 function renderTutorialStep(){
