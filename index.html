@@ -1197,9 +1197,18 @@ function collision(a,b,dt){if((a.floor||0)!==(b.floor||0))return;const dx=b.x-a.
  // Small recoil cost to the attacker; the center holder also takes only half stamina loss and no burst damage.
  attacker.stamina=Math.max(0,attacker.stamina-impact*.045*(centerGuarded(attacker)?.5:1)*spinMatchFactor);addBurstDamage(attacker,impact*.035*(sameSpin?.84:1));
  const push=impact*.006/(defender.stats.mass||1)*(defender.beyId==='tiger'&&defender.skillTime>0?.5:1);if(!defender.centerLocked){defender.vx+=nx*(attacker===a?1:-1)*push;defender.vy+=ny*(attacker===a?1:-1)*push;}
- // Low-speed finish: a very slow top can destabilize a much faster top on a sharp collision.
- const fastTop=a.spin>b.spin?a:b,slowTop=fastTop===a?b:a,spinGap=fastTop.spin-slowTop.spin;
- if(slowTop.spin<.48&&spinGap>.36){addBurstDamage(fastTop,Math.min(25,9+spinGap*24+impact*.12));fastTop.flash=.9;}
+ // Low-speed finish: the impact still raises the faster top's burst risk,
+ // but the slower top absorbs half of the stamina gap to prevent an easy finish.
+ const fastTop=a.stamina>b.stamina?a:b,slowTop=fastTop===a?b:a,spinGap=(fastTop.stamina-slowTop.stamina)/100;
+ if(slowTop.stamina<48&&spinGap>.36){
+  const staminaGap=fastTop.stamina-slowTop.stamina;
+  addBurstDamage(fastTop,Math.min(25,9+spinGap*24+impact*.12));fastTop.flash=.9;
+  const absorbed=staminaGap*.5;
+  fastTop.stamina=Math.max(0,fastTop.stamina-absorbed);
+  slowTop.stamina=Math.min(100,slowTop.stamina+absorbed);
+  fastTop.spin=fastTop.stamina/100;slowTop.spin=slowTop.stamina/100;
+  const receiverPos=world(slowTop);addBurst(receiverPos.x,receiverPos.y,colors[slowTop.id].glow,8,.55);
+ }
  defender.flash=1;attacker.flash=.3;contactCooldown=.28;shake=Math.min(13,shake+impact*.3);playSfx('hit',Math.min(1.4,.7+impact*.035));const pa=world(a),pb=world(b),px=(pa.x+pb.x)/2,py=(pa.y+pb.y)/2;addBurst(px,py,attacker.build?getPart(attacker.build.layer).color:colors[attacker.id].main,Math.floor(8+impact),.8+impact*.04);
 }
 function update(dt){if(state==='countdown'){countdown-=dt;if(countdown<=0){state='fight';elapsed=0}}
