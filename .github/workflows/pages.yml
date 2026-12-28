@@ -5,6 +5,7 @@ on:
     paths:
       - 'SPIN_CLASH_GITHUB_PACKAGE.zip'
       - '.github/workflows/pages.yml'
+      - 'patch_spin_clash_site.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,6 +34,8 @@ jobs:
           test -s dist/sw.js
           test -s dist/icons/icon-192.png
           test -s dist/icons/icon-512.png
+      - name: Apply game balance and UI updates
+        run: python patch_spin_clash_site.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
