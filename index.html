@@ -1368,7 +1368,7 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
   ignis:['flameHook',4,.10],
   obelisk:['obelisk',4,.785],
   astrion:['starOrbit',5,.18],
-  vampire:['vampireFang',2,0],
+  vampire:['doubleBlade',2,0],
   selene:['moonCrescent',2,1.57],
   granite:['rockArmor',5,.13],
   atlas:['atlasShield',4,.785],
@@ -1474,6 +1474,12 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
     g.moveTo(-U*.13,-U*.27);g.lineTo(-U*.25,-U*.55);g.lineTo(-U*.10,-U*.51);
     g.lineTo(0,-U*1.03);g.lineTo(U*.13,-U*.55);g.lineTo(U*.29,-U*.70);
     g.lineTo(U*.16,-U*.35);g.quadraticCurveTo(0,-U*.20,-U*.13,-U*.27);break;
+   case 'doubleBlade':
+    // Twin opposing blades: a slim pointed blade with two sharpened edges and a raised central ridge.
+    g.moveTo(-U*.095,-U*.29);
+    g.quadraticCurveTo(-U*.13,-U*.57,-U*.015,-U*1.035);
+    g.quadraticCurveTo(U*.16,-U*.69,U*.115,-U*.43);
+    g.quadraticCurveTo(U*.08,-U*.31,-U*.095,-U*.29);break;
    case 'vampireFang':case 'moonCrescent':
     g.moveTo(-U*.23,-U*.25);g.bezierCurveTo(-U*.48,-U*.53,-U*.30,-U*.94,U*.08,-U*1.0);
     g.bezierCurveTo(-U*.10,-U*.76,-U*.11,-U*.53,U*.20,-U*.34);g.quadraticCurveTo(0,-U*.18,-U*.23,-U*.25);break;
@@ -1751,7 +1757,8 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    g.restore();
   }
  }
- else{
+ else if(!spec){
+  // Named Beys already have their own silhouette; keep radial petals only for custom builds.
   const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
   for(let k=0;k<blades;k++){g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);g.beginPath();
    if(profile===0){g.moveTo(-U*.17,-U*.34);g.bezierCurveTo(-U*.39,-U*.56,-U*.30,-U*.87,-U*.05,-U*.97);g.bezierCurveTo(U*.12,-U*1.02,U*.31,-U*.86,U*.34,-U*.68);g.bezierCurveTo(U*.38,-U*.49,U*.27,-U*.37,U*.15,-U*.30);g.bezierCurveTo(U*.01,-U*.23,-U*.09,-U*.27,-U*.17,-U*.34);}
