@@ -1693,7 +1693,64 @@ function drawAssembledTop(g,layer,disk,driver,scale,angle,accent){
    g.restore();
   }
  }
- if(spec){if(form==='dragon')drawDragonFeature();else for(let k=0;k<count;k++)drawUnit(form,phase+k*Math.PI*2/count,k);}
+ if(spec && !(tier===4&&['monster','phoenix','tiger'].includes(beyId))){if(form==='dragon')drawDragonFeature();else for(let k=0;k<count;k++)drawUnit(form,phase+k*Math.PI*2/count,k);}
+ // Bespoke mythic silhouettes: no eyes, jewels or repeated generic petals.
+ if(tier===4 && ['monster','phoenix','tiger'].includes(beyId)){
+  const N=beyId==='monster'?3:beyId==='phoenix'?2:4;
+  const paint=(path,light,mid,dark)=>{
+   g.save();g.translate(0,U*.04);path();g.fillStyle='#080f1d';g.shadowColor='#030711';g.shadowBlur=U*.045;g.fill();g.restore();
+   path();const m=g.createLinearGradient(-U*.35,-U*.95,U*.3,-U*.25);
+   m.addColorStop(0,light);m.addColorStop(.28,layer.color);m.addColorStop(.62,mid);m.addColorStop(1,dark);
+   g.fillStyle=m;g.fill();g.strokeStyle=dark;g.lineWidth=U*.035;g.stroke();
+   g.strokeStyle=light;g.lineWidth=U*.012;g.stroke();
+  };
+  for(let k=0;k<N;k++){
+   g.save();g.rotate(phase+k*2*Math.PI/N);
+   if(beyId==='monster'){
+    // Broad three-pronged hooked claw, with a heavy asymmetric striking edge.
+    const claw=()=>{g.beginPath();g.moveTo(-U*.32,-U*.32);
+     g.bezierCurveTo(-U*.50,-U*.51,-U*.46,-U*.79,-U*.30,-U*.98);
+     g.quadraticCurveTo(-U*.31,-U*.76,-U*.18,-U*.70);
+     g.quadraticCurveTo(-U*.16,-U*.91,-U*.04,-U*1.02);
+     g.quadraticCurveTo(-U*.08,-U*.76,U*.06,-U*.70);
+     g.quadraticCurveTo(U*.14,-U*.89,U*.30,-U*.94);
+     g.bezierCurveTo(U*.42,-U*.70,U*.36,-U*.45,U*.22,-U*.30);
+     g.quadraticCurveTo(0,-U*.20,-U*.32,-U*.32);g.closePath();};
+    paint(claw,'#ffb0a3','#9e1838','#290e23');
+    g.beginPath();g.moveTo(-U*.31,-U*.52);g.quadraticCurveTo(-U*.13,-U*.41,U*.21,-U*.51);
+    g.strokeStyle='#ff8e88';g.lineWidth=U*.035;g.stroke();
+   }else if(beyId==='phoenix'){
+    // Two sweeping wings, each made of four overlapping long feather plates.
+    const wing=()=>{g.beginPath();g.moveTo(-U*.30,-U*.25);
+     g.bezierCurveTo(-U*.72,-U*.30,-U*.99,-U*.58,-U*.91,-U*.77);
+     g.bezierCurveTo(-U*.59,-U*.62,-U*.35,-U*.94,U*.18,-U*1.01);
+     g.bezierCurveTo(U*.10,-U*.75,U*.45,-U*.61,U*.34,-U*.36);
+     g.quadraticCurveTo(0,-U*.17,-U*.30,-U*.25);g.closePath();};
+    paint(wing,'#fff1a3','#e78718','#74300d');
+    for(let j=0;j<4;j++){
+     const x=-.55+j*.20,y=-.67-j*.075;
+     g.beginPath();g.moveTo(U*(x-.10),U*(y+.11));
+     g.quadraticCurveTo(U*(x-.08),U*(y-.09),U*(x+.13),U*(y-.19));
+     g.quadraticCurveTo(U*(x+.03),U*(y+.02),U*(x+.10),U*(y+.15));
+     g.quadraticCurveTo(U*x,U*(y+.22),U*(x-.10),U*(y+.11));g.closePath();
+     const f=g.createLinearGradient(0,U*(y-.19),0,U*(y+.2));f.addColorStop(0,'#fff4bb');f.addColorStop(.5,'#ffbd38');f.addColorStop(1,'#a44b0e');g.fillStyle=f;g.fill();g.strokeStyle='#a95b18';g.lineWidth=U*.015;g.stroke();
+    }
+   }else{
+    // Four broad angular tiger armour blocks with bold tapered stripe cuts.
+    const plate=()=>{g.beginPath();g.moveTo(-U*.27,-U*.30);g.lineTo(-U*.38,-U*.59);
+     g.lineTo(-U*.30,-U*.87);g.lineTo(-U*.13,-U*.98);g.lineTo(U*.18,-U*.94);
+     g.lineTo(U*.34,-U*.76);g.lineTo(U*.31,-U*.47);g.lineTo(U*.18,-U*.29);
+     g.quadraticCurveTo(0,-U*.23,-U*.27,-U*.30);g.closePath();};
+    paint(plate,'#c6ffb4','#14784d','#092c26');
+    for(let j=0;j<3;j++){
+     let y=-.79+j*.13;
+     g.beginPath();g.moveTo(-U*.28,U*y);g.quadraticCurveTo(-U*.08,U*(y+.02),U*.14,U*(y+.10));
+     g.quadraticCurveTo(-U*.04,U*(y+.10),-U*.26,U*(y+.065));g.closePath();g.fillStyle='#092e24';g.fill();
+    }
+   }
+   g.restore();
+  }
+ }
  else{
   const blades=Math.max(5,Math.min(13,layer.shape)),profile=ls%4;
   for(let k=0;k<blades;k++){g.save();g.rotate(k*Math.PI*2/blades+(ls%17)*.009);g.beginPath();
