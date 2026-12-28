@@ -39,5 +39,5 @@ sw = Path("dist/sw.js")
 sw_source = sw.read_text(encoding="utf-8")
 if "spin-clash-shell-v3" not in sw_source:
     raise SystemExit("Expected service-worker cache version v3 not found")
-sw.write_text(sw_source.replace("spin-clash-shell-v3", "spin-clash-shell-v4", 1), encoding="utf-8")
+sw.write_text(sw_source.replace("spin-clash-shell-v3", "spin-clash-shell-v5", 1), encoding="utf-8")
 print("Applied CPU rewards, local-versus no-reward rule, readable HUD, larger joysticks, and cache v4.")
