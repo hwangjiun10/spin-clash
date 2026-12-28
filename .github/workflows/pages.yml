@@ -6,6 +6,7 @@ on:
       - 'SPIN_CLASH_GITHUB_PACKAGE.zip'
       - '.github/workflows/pages.yml'
       - 'patch_spin_clash_site.py'
+      - 'index.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +35,10 @@ jobs:
           test -s dist/sw.js
           test -s dist/icons/icon-192.png
           test -s dist/icons/icon-512.png
+      - name: Use updated editable game source
+        run: |
+          test -s index.html
+          cp index.html dist/index.html
       - name: Apply game balance and UI updates
         run: python patch_spin_clash_site.py
       - name: Configure Pages
