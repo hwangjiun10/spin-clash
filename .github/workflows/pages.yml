@@ -39,8 +39,7 @@ jobs:
         run: |
           test -s index.html
           cp index.html dist/index.html
-      - name: Apply game balance and UI updates
-        run: python patch_spin_clash_site.py
+          cp sw.js dist/sw.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
