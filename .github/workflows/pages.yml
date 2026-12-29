@@ -7,6 +7,9 @@ on:
       - '.github/workflows/pages.yml'
       - 'patch_spin_clash_site.py'
       - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icons/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,7 +42,11 @@ jobs:
         run: |
           test -s index.html
           cp index.html dist/index.html
+          cp manifest.webmanifest dist/manifest.webmanifest
           cp sw.js dist/sw.js
+          mkdir -p dist/icons
+          cp icons/spin-clash-icon.svg dist/icons/spin-clash-icon.svg
+          test -s dist/icons/spin-clash-icon.svg
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
