@@ -1,5 +1,5 @@
-const CACHE_NAME = 'spin-clash-shell-v21';
-const APP_SHELL = ['./','./index.html','./manifest.webmanifest','./icons/spin-clash-icon.svg','./icons/spin-clash-192.png?v=20','./icons/spin-clash-512.png?v=20'];
+const CACHE_NAME = 'spin-clash-shell-v22';
+const APP_SHELL = ['./','./index.html','./manifest.webmanifest','./icons/spin-clash-icon.svg','./icons/spin-flat-192.png?v=22','./icons/spin-flat-512.png?v=22'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
