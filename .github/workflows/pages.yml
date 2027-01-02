@@ -8,6 +8,7 @@ on:
       - 'patch_spin_clash_site.py'
       - 'index.html'
       - 'spin.html'
+      - 'spin.html2.html'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icons/**'
@@ -41,9 +42,10 @@ jobs:
           test -s dist/icons/icon-512.png
       - name: Use updated editable game source
         run: |
-          test -s spin.html
-          cp spin.html dist/index.html
-          cp spin.html dist/spin.html
+          test -s spin.html2.html
+          cp spin.html2.html dist/index.html
+          cp spin.html2.html dist/spin.html
+          cp spin.html2.html dist/spin.html2.html
           cp manifest.webmanifest dist/manifest.webmanifest
           cp sw.js dist/sw.js
           mkdir -p dist/icons
